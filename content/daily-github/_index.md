@@ -6,6 +6,12 @@ title: "Daily Github"
 > 点击任意卡片，直达当期的完整图文报告（含五维评分与 30 分钟验证路径）。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-github/2026-11-29-1958.html">
+    <div class="da-card-date">2026-11-29 · 19:58</div>
+    <div class="da-card-title">把大模型和操作面板一起搬到便宜硬件上</div>
+    <div class="da-card-main">本期收了在单张 24GB 显卡上跑 145B 的 Edge0、把旧安卓机变成桌面控制台的 PhoneBox、国产边缘芯片上的视频分析引擎 CosmoEdge、三美元芯片上出声的 sanoTTS，以及 MIT 许可的视觉库 LibreYOLO；共同点是把模型与界面压到具体硬件上，收入退到认证设备、商业模型包与授权。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-github/2026-11-28-1720.html">
     <div class="da-card-date">2026-11-28 · 17:20</div>
     <div class="da-card-title">智能体跑长之后，成本与卡点落在哪</div>
