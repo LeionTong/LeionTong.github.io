@@ -203,3 +203,8 @@
 - 2026-11-28 · jgravelle/jcodemunch-mcp · 本地 MCP 按符号取代码，商用一次买断授权
 - 2026-11-28 · zilliztech/memsearch · 记忆落 Markdown，Milvus 当影子索引，六个编码客户端共用
 - 2026-11-28 · StartLuxLabs/StartLux-Decision · 决策模型一次前向出校准概率，拿不准才短推理
+- 2026-11-29 · Edge0-AI/Edge0 · 4bit 原生训练的稀疏专家模型，145B 在单张 24GB 卡跑 121 token/s
+- 2026-11-29 · ersinkoc/phonebox · 闲置安卓机当桌面面板与触控台，124 个小组件一条脚本装完
+- 2026-11-29 · cosmo-wander-ai/cosmo-edge · 国产边缘 SoC 上的视频分析引擎加控制台，收费在认证设备与加密模型包
+- 2026-11-29 · Ampixa/sanoTTS · 三美元芯片上实时出声的语音合成，单音色 2.8 MB
+- 2026-11-29 · LibreYOLO/libreyolo · MIT 视觉库，151 个模型家族导出到 RKNN/MNN/ncnn 等十二种后端
