@@ -6,6 +6,12 @@ title: "Daily AI"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-ai/2026-11-29-1946.html">
+    <div class="da-card-date">2026-11-29 · 19:46</div>
+    <div class="da-card-title">千亿模型的训练手册与工业本体参数同期公开，智能体向语音与座舱入口延伸</div>
+    <div class="da-card-main">中国电信用 8192 张昇腾 910C 训出 2850 亿参数模型并公开 32 页训练报告；优必选 Walker S3 把自由度、续航与国产化率写进参数表；腾讯语音助手 Chatterfly 内置编程提示词技能；Hugging Face 给出四个智能体共用 0.6B 模型的训练教程；支付宝把声纹支付授权接进 80 多个品牌的座舱。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-ai/2026-11-28-1654.html">
     <div class="da-card-date">2026-11-28 · 16:54</div>
     <div class="da-card-title">真实岗位考卷给出零交付，具身智能转向空间记忆与系统底座</div>
