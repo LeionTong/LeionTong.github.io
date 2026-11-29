@@ -263,3 +263,9 @@
 - 2026-11-28 · yjeanrenaud/yj_nearbyglasses · 安卓扫蓝牙广播提示附近智能眼镜，三处商店可装
 - 2026-11-28 · DresdenGman/QuietFrame · 35 美元助视 AI 眼镜加全天记忆应用，不确定就不出声
 - 2026-11-28 · Seeed-Projects/reBot-DevArm · OSHWA 认证的开源桌面六轴臂，硬件软件分开授权
+- 2026-11-29 · jxlarrea/kiosk-satellite · 安卓平板改成 Home Assistant 自助屏，语音视觉可推给同门服务端（CC BY-NC-ND）
+- 2026-11-29 · WarpKVM/rk628-bridge-boards · 三块 RK628H HDMI 转 CSI-2 桥板，图纸贴片文件与主机驱动全开
+- 2026-11-29 · jonasniesner/epaper-lut-research · 电子纸波形表逆向与工具链，7.3 寸全刷 22.4 秒降到 16.3 秒
+- 2026-11-29 · Roboparty/PartyMimic · 单卡 28 分钟训人形全身追踪，41 小时动作库带地形推断
+- 2026-11-29 · robodeltas/inspect-robots · 物理智能评测框架，同一基准跨本体跑策略并留审计日志
+- 2026-11-29 · uptime-lab/orchestrator · 树莓派空盘网络引导与机队管理，设备配额由签名授权控制

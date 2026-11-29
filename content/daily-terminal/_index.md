@@ -7,6 +7,12 @@ title: "Daily Terminal"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-terminal/2026-11-29-2003.html">
+    <div class="da-card-date">2026-11-29 · 20:03</div>
+    <div class="da-card-title">从 HDMI 转 CSI 的桥板到人形动作配方，都能直接复现</div>
+    <div class="da-card-main">Kiosk Satellite 拿 3099 星把安卓平板变成 Home Assistant 专用屏，语音与视觉交给同门服务端；WarpKVM 放出三块 RK628H 桥板图纸，单条四通道 CSI 跑 4K30；电子纸波形表把 7.3 寸全刷从 22.4 秒压到 16.3 秒；PartyMimic 单卡 28 分钟训人形全身追踪；Uptime Orchestrator 让树莓派空盘从网络引导回装。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-terminal/2026-11-28-1731.html">
     <div class="da-card-date">2026-11-28 · 17:31</div>
     <div class="da-card-title">语音终端、智能眼镜与桌面机械臂各自把固件和图纸放开</div>
