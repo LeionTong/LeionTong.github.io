@@ -208,3 +208,8 @@
 - 2026-11-29 · cosmo-wander-ai/cosmo-edge · 国产边缘 SoC 上的视频分析引擎加控制台，收费在认证设备与加密模型包
 - 2026-11-29 · Ampixa/sanoTTS · 三美元芯片上实时出声的语音合成，单音色 2.8 MB
 - 2026-11-29 · LibreYOLO/libreyolo · MIT 视觉库，151 个模型家族导出到 RKNN/MNN/ncnn 等十二种后端
+- 2026-11-30 · alibaba/open-code-review · 阿里开源 AI 代码审查命令行，token 约为通用 Agent 九分之一
+- 2026-11-30 · n8n-io/nod · 桌面个人智能体在真实网站上跑腿，动手前先要一次同意
+- 2026-11-30 · DIYgod/pinky · 让 MCP 智能体操作真手机，支付类按钮由网关拦下待批
+- 2026-11-30 · Ephemeral-AI-Lab/layerfs · 每个智能体一套可写工作区，工具调用落成一次提交
+- 2026-11-30 · ovg-project/kvcached · KV cache 改成虚拟显存，多模型共用一张卡
