@@ -6,6 +6,12 @@ title: "Daily Github"
 > 点击任意卡片，直达当期的完整图文报告（含五维评分与 30 分钟验证路径）。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-github/2026-11-30-1007.html">
+    <div class="da-card-date">2026-11-30 · 10:07</div>
+    <div class="da-card-title">智能体审代码、跑网页、点手机，开销落在 token 与显存</div>
+    <div class="da-card-main">本期收了把审查 token 压到通用 Agent 九分之一的 OpenCodeReview、在真实网站上跑腿且动手前先问的 Nod、让智能体操作真手机的 Pinky、给每个智能体一套可写工作区的 LayerFS，和共用一个卡显存的 kvcached；五项都在处理动手之后的权限与开销。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-github/2026-11-29-1958.html">
     <div class="da-card-date">2026-11-29 · 19:58</div>
     <div class="da-card-title">把大模型和操作面板一起搬到便宜硬件上</div>
