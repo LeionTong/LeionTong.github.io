@@ -6,6 +6,12 @@ title: "Daily AI"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-ai/2026-11-30-0946.html">
+    <div class="da-card-date">2026-11-30 · 09:46</div>
+    <div class="da-card-title">OpenAI 关掉智能体画布，AWS 把智能体放进受管云桌面</div>
+    <div class="da-card-main">OpenAI 今日关停 Agent Builder 与评估接口；AWS WorkSpaces 让智能体随首次登录进入受管桌面；流形空间世界动作模型在 RoboDojo-Sim 拿到 36.05 分第一；小米 AI 眼镜二代定在 12 月中旬并首次增加显示版本；韩国 KT 用 120B 总参模型跑单张 B200。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-ai/2026-11-29-1946.html">
     <div class="da-card-date">2026-11-29 · 19:46</div>
     <div class="da-card-title">千亿模型的训练手册与工业本体参数同期公开，智能体向语音与座舱入口延伸</div>
