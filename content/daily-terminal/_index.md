@@ -7,6 +7,12 @@ title: "Daily Terminal"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-terminal/2026-11-30-1055.html">
+    <div class="da-card-date">2026-11-30 · 10:55</div>
+    <div class="da-card-title">对讲走 SIP 进家庭自动化，ESP32 这边补上 LE Audio</div>
+    <div class="da-card-main">Home Assistant 里的开源 SIP 交换机把门禁与房间对讲接成一套电话系统；ESP32-P4 加 C6 的双芯片固件给 Tab5 补上 LE Audio 立体声与蓝牙经典音频；Galaxy Fit3 靠工具链装上自有应用；StackChan 加一副四脚底座就会走；两块 ESP32 小屏专职显示电脑状态与编程智能体的额度。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-terminal/2026-11-29-2003.html">
     <div class="da-card-date">2026-11-29 · 20:03</div>
     <div class="da-card-title">从 HDMI 转 CSI 的桥板到人形动作配方，都能直接复现</div>
