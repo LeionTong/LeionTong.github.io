@@ -269,3 +269,9 @@
 - 2026-11-29 · Roboparty/PartyMimic · 单卡 28 分钟训人形全身追踪，41 小时动作库带地形推断
 - 2026-11-29 · robodeltas/inspect-robots · 物理智能评测框架，同一基准跨本体跑策略并留审计日志
 - 2026-11-29 · uptime-lab/orchestrator · 树莓派空盘网络引导与机队管理，设备配额由签名授权控制
+- 2026-11-30 · n-IA-hane/esphome-intercom · Home Assistant 里的开源 SIP 交换机，ESP32 板子当门禁与房间分机
+- 2026-11-30 · ernimen7/esp32-p4-c6-le-audio · 给 P4 加 C6 补 LE Audio 立体声与蓝牙经典 A2DP
+- 2026-11-30 · yksen/fit3-toolkit · Galaxy Fit3 从原厂包生成固件装自有应用，蓝牙一秒装包
+- 2026-11-30 · Yeq6X/stackchan-strider · StackChan 加 3D 打印四脚底座，偏航舵机靠 Jansen 连杆走路
+- 2026-11-30 · Kaayoos/ClawPal · ESP32-S3 触摸屏做电脑负载、媒体与编程智能体额度的桌边小屏
+- 2026-11-30 · niclasvestlund-YT/vibepulse · 键盘边小屏盯编程智能体额度与待答，附电子纸 USB 版
