@@ -9,7 +9,7 @@ title: "Daily AI"
   <a class="da-card" href="/daily-ai/2026-12-01-0938.html">
     <div class="da-card-date">2026-12-01 · 09:38</div>
     <div class="da-card-title">Anthropic 公开四篇格密码论文，证明由模型写出并经 Lean 内核核验</div>
-    <div class="da-card-main">接下来要看的 Anthropic 四篇论文的同行评议进展，以及常数改进后是否影响 NIST 的后量子标准路线。 提示词框架影响产出的复现范围是否扩展到训练后、数据标注与代码评审任务族。 RoboChallenge Zero 每月更换任务后的排名稳定性，以及原生 VLA 模型入场后的对照结果。 豆包工作在工作台内混用第三方模型后的质量差异，以及额度计量规则是否公开。 处方镜片方案在波导显示上的实际清晰度、漏光与加工周期。 今天这几条里，可核验的部分都在被量化：证明过 Lean 内核、内核过公开基准、真机按次数与耗时计分。剩下不可核验的那部分，只能靠控制变量的实验一步步逼近。</div>
+    <div class="da-card-main">Anthropic 放出四篇格密码论文与完整 Lean 形式化；独立复现显示改述提示词后 Claude Code 的 GPU 内核质量掉 25 点；RoboChallenge Zero 首期真机评测 11 个模型整体成功率 44.85%；豆包工作开 21 个职业工作台；MemoMind 给显示眼镜配上蔡司处方镜片。</div>
     <div class="da-card-go">阅读完整报告 →</div>
   </a>
   <a class="da-card" href="/daily-ai/2026-11-30-0946.html">
