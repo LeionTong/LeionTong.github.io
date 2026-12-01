@@ -275,3 +275,10 @@
 - 2026-11-30 · Yeq6X/stackchan-strider · StackChan 加 3D 打印四脚底座，偏航舵机靠 Jansen 连杆走路
 - 2026-11-30 · Kaayoos/ClawPal · ESP32-S3 触摸屏做电脑负载、媒体与编程智能体额度的桌边小屏
 - 2026-11-30 · niclasvestlund-YT/vibepulse · 键盘边小屏盯编程智能体额度与待答，附电子纸 USB 版
+- 2026-12-01 · zacharyinserra/deskhub · Waveshare 4.3 寸触摸屏做电脑副屏，Windows 伴侣进程推负载与编程智能体额度
+- 2026-12-01 · Rekalyptus/rekadeck · 7.5 寸电子纸抽认卡设备，四键评分同步 Rekalyptus 记忆服务
+- 2026-12-01 · Open-RUA/uni-robot-agent · 机器人使用智能体的统一 harness，Codex/Claude Code 运行时与多本体集成
+- 2026-12-01 · google-deepmind/robotics-antigravity-plugin · Antigravity 机器人插件，智能体写控制器经 MuJoCo 上真机
+- 2026-12-01 · ArcheOne-AI/RoboScript · 世界上下文学习做操作，单次示范建任务记忆，RoboTwin 2.0 达 83.4%
+- 2026-12-01 · gpustack/gpustack · GPU 集群管理器，纳管 vLLM/SGLang 与按需 GPU 实例
+- 2026-12-01 · NightMean/OlliteRT · 安卓手机变 OpenAI 兼容推理服务，LiteRT-LM 在本机 GPU/CPU 跑
