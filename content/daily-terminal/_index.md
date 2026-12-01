@@ -7,6 +7,12 @@ title: "Daily Terminal"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-terminal/2026-12-01-1038.html">
+    <div class="da-card-date">2026-12-01 · 10:38</div>
+    <div class="da-card-title">桌面副屏读起智能体额度，电子纸抽认卡把复习做成一件硬件</div>
+    <div class="da-card-main">Waveshare 触摸屏被做成电脑副屏，显示 CPU 与编程智能体额度；电子纸抽认卡把记忆服务装进独立设备；机器人一侧是统一智能体 harness、DeepMind 的仿真转真机插件与单次示范的任务记忆；服务端一侧是 GPU 集群管理与旧手机改推理服务。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-terminal/2026-11-30-1055.html">
     <div class="da-card-date">2026-11-30 · 10:55</div>
     <div class="da-card-title">对讲走 SIP 进家庭自动化，ESP32 这边补上 LE Audio</div>
