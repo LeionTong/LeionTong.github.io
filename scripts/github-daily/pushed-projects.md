@@ -213,3 +213,8 @@
 - 2026-11-30 · DIYgod/pinky · 让 MCP 智能体操作真手机，支付类按钮由网关拦下待批
 - 2026-11-30 · Ephemeral-AI-Lab/layerfs · 每个智能体一套可写工作区，工具调用落成一次提交
 - 2026-11-30 · ovg-project/kvcached · KV cache 改成虚拟显存，多模型共用一张卡
+- 2026-12-01 · NVIDIA/warp · 用 Python 写 GPU 求解内核，v1.20 加前向模式求导的 jet
+- 2026-12-01 · Genesis-Embodied-AI/genesis-world · 生成式机器人仿真平台，v1.5.0 加动态纹理与第三方渲染后端
+- 2026-12-01 · openrobokit/robokit · 逆解/规划/抓取合成/重定向的并行可微优化库，官方基准快数倍至数十倍
+- 2026-12-01 · eust-w/opengeniemaster · 多机器人持续作业 harness，MCP 派工跨中断续做并反思进记忆
+- 2026-12-01 · Hebbian-Robotics/rua · 机械臂智能体接入 SDK，工具集/观测/执行由它供给
