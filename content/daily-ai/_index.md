@@ -6,6 +6,12 @@ title: "Daily AI"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-ai/2026-12-01-0938.html">
+    <div class="da-card-date">2026-12-01 · 09:38</div>
+    <div class="da-card-title">Anthropic 公开四篇格密码论文，证明由模型写出并经 Lean 内核核验</div>
+    <div class="da-card-main">接下来要看的 Anthropic 四篇论文的同行评议进展，以及常数改进后是否影响 NIST 的后量子标准路线。 提示词框架影响产出的复现范围是否扩展到训练后、数据标注与代码评审任务族。 RoboChallenge Zero 每月更换任务后的排名稳定性，以及原生 VLA 模型入场后的对照结果。 豆包工作在工作台内混用第三方模型后的质量差异，以及额度计量规则是否公开。 处方镜片方案在波导显示上的实际清晰度、漏光与加工周期。 今天这几条里，可核验的部分都在被量化：证明过 Lean 内核、内核过公开基准、真机按次数与耗时计分。剩下不可核验的那部分，只能靠控制变量的实验一步步逼近。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-ai/2026-11-30-0946.html">
     <div class="da-card-date">2026-11-30 · 09:46</div>
     <div class="da-card-title">OpenAI 关掉智能体画布，AWS 把智能体放进受管云桌面</div>
