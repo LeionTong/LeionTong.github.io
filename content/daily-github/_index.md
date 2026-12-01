@@ -6,6 +6,12 @@ title: "Daily Github"
 > 点击任意卡片，直达当期的完整图文报告（含五维评分与 30 分钟验证路径）。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-github/2026-12-01-1001.html">
+    <div class="da-card-date">2026-12-01 · 10:01</div>
+    <div class="da-card-title">机器人动手前的求解、派工与接线</div>
+    <div class="da-card-main">本期收了 Warp 的前向求导与新求解能力、Genesis 的动态纹理与第三方渲染后端、比 cuRobo 快三倍半的并行优化库 RoboKit、靠 MCP 派工并跨中断续接的 OpenGenieMaster，以及 YC 团队的机械臂操作 SDK；五项都在机器人反复跑任务之前的底座位置。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-github/2026-11-30-1007.html">
     <div class="da-card-date">2026-11-30 · 10:07</div>
     <div class="da-card-title">智能体审代码、跑网页、点手机，开销落在 token 与显存</div>
