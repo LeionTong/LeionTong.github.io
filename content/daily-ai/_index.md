@@ -6,6 +6,12 @@ title: "Daily AI"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-ai/2026-12-02-0926.html">
+    <div class="da-card-date">2026-12-02 · 09:26</div>
+    <div class="da-card-title">科技部发布智能机器人研发伦理指引，情感交互与自主决策单列要求</div>
+    <div class="da-card-main">《智能机器人研发伦理指引》把身份标识、人类监督与可中止控制写入一般要求，并对情感交互与高自主性研发单设条款；Cursor 桌面端改名 Grok Build 并重写 Agents Window；Copilot 代码审查改为多智能体投票与汇总；阶跃 Step 5 把输出 Token 压掉约四成；Anthropic 把下一代模型预训练推迟到一月。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-ai/2026-12-01-0938.html">
     <div class="da-card-date">2026-12-01 · 09:38</div>
     <div class="da-card-title">Anthropic 公开四篇格密码论文，证明由模型写出并经 Lean 内核核验</div>
