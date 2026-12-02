@@ -218,3 +218,8 @@
 - 2026-12-01 · openrobokit/robokit · 逆解/规划/抓取合成/重定向的并行可微优化库，官方基准快数倍至数十倍
 - 2026-12-01 · eust-w/opengeniemaster · 多机器人持续作业 harness，MCP 派工跨中断续做并反思进记忆
 - 2026-12-01 · Hebbian-Robotics/rua · 机械臂智能体接入 SDK，工具集/观测/执行由它供给
+- 2026-12-02 · zhouxiaoka/autoclip · 本地跑的长视频切片，一条链接按平台出十条竖屏成片
+- 2026-12-02 · backnotprop/plannotator · 给编码智能体的计划与 diff 加批注层，反馈结构化送回
+- 2026-12-02 · jo-duchan/tapflow · 自托管模拟器串流，浏览器里开 iOS 与安卓模拟器
+- 2026-12-02 · clipy-recorder/clipy · 录屏存本地并输出 agent 可读格式，云端按席位收费
+- 2026-12-02 · sous-labs/songe · 本地模型前的代理，闲置时用自家对话训 LoRA

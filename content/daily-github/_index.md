@@ -6,6 +6,12 @@ title: "Daily Github"
 > 点击任意卡片，直达当期的完整图文报告（含五维评分与 30 分钟验证路径）。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-github/2026-12-02-1004.html">
+    <div class="da-card-date">2026-12-02 · 10:04</div>
+    <div class="da-card-title">本地跑的软件，收费挪到了协作与托管</div>
+    <div class="da-card-main">本期收了把长访谈切成竖屏成片的 AutoClip、给编码智能体做计划与代码批注的 Plannotator、自托管模拟器串流的 tapflow、能被智能体读屏的 Clipy，以及趁空闲微调本地模型的 Songe；共同点是执行留在本地，收费落在协作与托管。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-github/2026-12-01-1001.html">
     <div class="da-card-date">2026-12-01 · 10:01</div>
     <div class="da-card-title">机器人动手前的求解、派工与接线</div>
