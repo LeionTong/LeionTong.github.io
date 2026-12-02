@@ -282,3 +282,9 @@
 - 2026-12-01 · ArcheOne-AI/RoboScript · 世界上下文学习做操作，单次示范建任务记忆，RoboTwin 2.0 达 83.4%
 - 2026-12-01 · gpustack/gpustack · GPU 集群管理器，纳管 vLLM/SGLang 与按需 GPU 实例
 - 2026-12-01 · NightMean/OlliteRT · 安卓手机变 OpenAI 兼容推理服务，LiteRT-LM 在本机 GPU/CPU 跑
+- 2026-12-02 · MicYou-Dev/MicYou · 手机当电脑麦克风，Rust 桌面服务端配 Wi-Fi/USB/网页三种推流
+- 2026-12-02 · locvel/voite · 离线语音记录与日记，本机 Whisper 经 sherpa-onnx 转写不上传
+- 2026-12-02 · timschneeb/GalaxyBudsClient · 三星耳机非官方管理端，含诊断与固件刷写降级
+- 2026-12-02 · the-momentum/open-wearables · 自托管穿戴健康数据层，八家来源归一成一套接口
+- 2026-12-02 · MINT-SJTU/Evo-RL · SO-101 与 AgileX 上的真机离线强化学习，代码模型数据全开
+- 2026-12-02 · espkvm/espkvm · ESP32-P4 加 HDMI 采集桥做 IP-KVM，浏览器里管 BIOS 与装机
