@@ -7,6 +7,12 @@ title: "Daily Terminal"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-terminal/2026-12-02-1038.html">
+    <div class="da-card-date">2026-12-02 · 10:38</div>
+    <div class="da-card-title">手机顶替桌面麦克风，耳机固件被第三方接管，机械臂开始跑真机离线强化学习</div>
+    <div class="da-card-main">MicYou 用 Wi-Fi 与 USB 把手机变成电脑麦克风，Voite 把录音和转写都留在本机；Galaxy Buds Client 接管三星耳机的电量、诊断与固件，Open Wearables 把八家穿戴数据收成一套接口；Evo-RL 在 SO-101 与 AgileX 上开源真机离线强化学习，ESP-KVM 用 ESP32-P4 做机房带外管理。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-terminal/2026-12-01-1038.html">
     <div class="da-card-date">2026-12-01 · 10:38</div>
     <div class="da-card-title">桌面副屏读起智能体额度，电子纸抽认卡把复习做成一件硬件</div>
