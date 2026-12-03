@@ -7,6 +7,12 @@ title: "Daily Terminal"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-terminal/2026-12-03-1035.html">
+    <div class="da-card-date">2026-12-03 · 10:35</div>
+    <div class="da-card-title">手机一碰写进无电池墨水屏徽章，人形仿真与机器人中间件同周更新</div>
+    <div class="da-card-main">Magic ePaper 让手机经 NFC 给无电池墨水屏徽章写图，HueLeaf 让 ESP32-C5 六色屏默认断网常驻；ProtoMotions 放出人形全身策略，Weld 用 Go 重写 ROS 2 数据面，AmberSight 与 XiaomiHub 补上录像与中枢容灾。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-terminal/2026-12-02-1038.html">
     <div class="da-card-date">2026-12-02 · 10:38</div>
     <div class="da-card-title">手机顶替桌面麦克风，耳机固件被第三方接管，机械臂开始跑真机离线强化学习</div>

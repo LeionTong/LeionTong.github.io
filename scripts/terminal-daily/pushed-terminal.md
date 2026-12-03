@@ -288,3 +288,10 @@
 - 2026-12-02 · the-momentum/open-wearables · 自托管穿戴健康数据层，八家来源归一成一套接口
 - 2026-12-02 · MINT-SJTU/Evo-RL · SO-101 与 AgileX 上的真机离线强化学习，代码模型数据全开
 - 2026-12-02 · espkvm/espkvm · ESP32-P4 加 HDMI 采集桥做 IP-KVM，浏览器里管 BIOS 与装机
+- 2026-12-03 · fossasia/magic-epaper-app · 手机排版经 NFC 写进无电池墨水屏徽章的 Flutter 应用
+- 2026-12-03 · tankey33/ESP32-C5-display-epd-3.7inch-480x720 · 鱼鹰光电 3.7 寸六色墨水屏改离线桌面信息屏的社区固件
+- 2026-12-03 · NVlabs/ProtoMotions · GPU 仿真与学习框架，四个物理后端加 G1 全身策略
+- 2026-12-03 · ianhequn/agent-home-robot-hub · 具身传感器接入的 Agent Skill 与观测校验器
+- 2026-12-03 · podomy/weld · Go 重写的机器人中间件，ROS 2 线上兼容并原生跑 DDS 与 MQTT
+- 2026-12-03 · HuskerMinion/AmberSight · Rust 自托管录像与 AI 检测服务端，接 RTSP 与 ONVIF
+- 2026-12-03 · elvin-li/xiaomihub · 小米中枢备网关与本地蓝牙直连网关，27 MB 侧车
