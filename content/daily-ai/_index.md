@@ -6,6 +6,12 @@ title: "Daily AI"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-ai/2026-12-03-0925.html">
+    <div class="da-card-date">2026-12-03 · 09:25</div>
+    <div class="da-card-title">开源编码模型在 DeepSWE 上超过同代闭源旗舰，语音首字延迟压到 0.39 秒</div>
+    <div class="da-card-main">Amazon 开源 1.1T 参数编码模型 Ergo，DeepSWE 74.2 高于 Opus 5.5 与 GPT-6 Astra；Google 把实时语音首字延迟压到 0.39 秒并接入 12 月 10 日的智能眼镜；Ai2 公开网页智能体的权重与强化学习配方；Bret Taylor 的 Truss 要求代码随附证明；中国邮政杭州分拣场跑起 45 台人形机器人。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-ai/2026-12-02-0926.html">
     <div class="da-card-date">2026-12-02 · 09:26</div>
     <div class="da-card-title">科技部发布智能机器人研发伦理指引，情感交互与自主决策单列要求</div>
