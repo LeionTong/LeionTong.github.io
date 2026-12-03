@@ -6,6 +6,12 @@ title: "Daily Github"
 > 点击任意卡片，直达当期的完整图文报告（含五维评分与 30 分钟验证路径）。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-github/2026-12-03-1014.html">
+    <div class="da-card-date">2026-12-03 · 10:14</div>
+    <div class="da-card-title">屏幕按投放、渲染、接管拆成几层，各自单卖</div>
+    <div class="da-card-main">本期收了标牌平台 Anthias 的年末版本、墨水屏渲染服务 tesserae、桌面用量小屏 Clawdmeter、给智能体开隐形屏的 agent-vscreen，以及把手机接到显示器的 ExtBridge；共同点是屏幕这块正被拆成可以单独计价的环节。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-github/2026-12-02-1004.html">
     <div class="da-card-date">2026-12-02 · 10:04</div>
     <div class="da-card-title">本地跑的软件，收费挪到了协作与托管</div>
