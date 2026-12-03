@@ -216,3 +216,8 @@
 - 2026-12-02 · Copilot 代码审查多智能体 · Lite/Balanced 重建与 Max 档 8 个审查者，ReviewBench 关键缺陷召回 61.3% 到 66.2%
 - 2026-12-02 · 阶跃 Step 5 · 600B 总参 27B 激活稀疏 MoE，AA 智能指数 40，输出 Token 减 38%、API 成本降 36%
 - 2026-12-02 · Anthropic 推迟下一代预训练 · 从 11 月推到 1 月至少六周，OpenAI 同日提出超级智能可演进上限
+- 2026-12-03 · Amazon Ergo 开放权重 · 1.1T 总参 55B 激活 MoE，DeepSWE 74.2 超 Opus 5.5，每百万输入 1 美元
+- 2026-12-03 · Gemini 4 Live 与 Live Translate · 首字音频 0.39 秒、Tau Voice v2 79.6%，活跃音频每分钟 0.023 美元
+- 2026-12-03 · Ai2 MolmoWeb 2 · 4B/8B/27B 网页智能体开源，Odysseys 完美完成 46.0%，拒绝率 95.5%
+- 2026-12-03 · Bret Taylor Truss 语言 · 智能体写的代码须随附 contract 证明，下游只做核验
+- 2026-12-03 · ROBOTERA 中国邮政分拣 · 45 台人形机器人每小时 1,200 件，准确率超 90%
