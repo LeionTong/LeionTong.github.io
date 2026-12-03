@@ -223,3 +223,8 @@
 - 2026-12-02 · jo-duchan/tapflow · 自托管模拟器串流，浏览器里开 iOS 与安卓模拟器
 - 2026-12-02 · clipy-recorder/clipy · 录屏存本地并输出 agent 可读格式，云端按席位收费
 - 2026-12-02 · sous-labs/songe · 本地模型前的代理，闲置时用自家对话训 LoRA
+- 2026-12-03 · Screenly/Anthias · 树莓派标牌系统 v2026.12.0，双授权留免费自托管入口
+- 2026-12-03 · HermannBjorgvin/Clawdmeter · ESP32 小屏常驻显示编码会话与周额度
+- 2026-12-03 · dmellok/tesserae · 墨水屏看板服务端，服务端按面板实测色板调色后推帧
+- 2026-12-03 · kilolonion/agent-vscreen · 安卓隐形虚拟屏，CLI 与 MCP 给智能体开应用
+- 2026-12-03 · duppjuzo/ExtBridge · 单 APK 把手机接 Type-C 显示器做扩展桌面
