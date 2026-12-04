@@ -7,6 +7,12 @@ title: "Daily Terminal"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-terminal/2026-12-04-1037.html">
+    <div class="da-card-date">2026-12-04 · 10:37</div>
+    <div class="da-card-title">端侧语音跑进旧音箱与眼镜，桌面小机与双臂把价格压到两千五</div>
+    <div class="da-card-main">Android 手机上离线跑五类语音模型并做音色克隆，纯 Rust 语音大脑直接接管 Echo Dot 与小米音箱，ESP32-S3 墨水屏做按住即记的口袋备忘；Apple Watch 无 Xcode 侧载工具与 Ray-Ban Meta 眼镜接第三方模型；Waveshare 条屏桌面小机，以及两千五百元以内的轮式升降双臂。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-terminal/2026-12-03-1035.html">
     <div class="da-card-date">2026-12-03 · 10:35</div>
     <div class="da-card-title">手机一碰写进无电池墨水屏徽章，人形仿真与机器人中间件同周更新</div>
