@@ -228,3 +228,8 @@
 - 2026-12-03 · dmellok/tesserae · 墨水屏看板服务端，服务端按面板实测色板调色后推帧
 - 2026-12-03 · kilolonion/agent-vscreen · 安卓隐形虚拟屏，CLI 与 MCP 给智能体开应用
 - 2026-12-03 · duppjuzo/ExtBridge · 单 APK 把手机接 Type-C 显示器做扩展桌面
+- 2026-12-04 · dograh-hq/dograh · 自托管语音智能体全栈，工作流编排外呼，云版按用量收费
+- 2026-12-04 · Zackriya-Solutions/meetily · 本机会议转写与纪要，PRO 按席位卖说话人识别与 MCP
+- 2026-12-04 · streamcoreai/streamcore-server · 单 Go 二进制的实时语音媒体层，管打断与 NAT 穿透
+- 2026-12-04 · akdeb/ElatoAI · ESP32-S3 语音终端固件与边缘服务，面向 AI 玩具与桌面设备
+- 2026-12-04 · VUILabsAI/Luna-Translator · 自托管实时同传前后端，社区版免费、API 按量计费
