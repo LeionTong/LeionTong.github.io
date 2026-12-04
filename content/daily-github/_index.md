@@ -6,6 +6,12 @@ title: "Daily Github"
 > 点击任意卡片，直达当期的完整图文报告（含五维评分与 30 分钟验证路径）。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-github/2026-12-04-1001.html">
+    <div class="da-card-date">2026-12-04 · 10:01</div>
+    <div class="da-card-title">语音终端从设备、媒体层到平台，三层各自收费</div>
+    <div class="da-card-main">本期收了自托管语音智能体平台 Dograh、本机会议助手 Meetily、单二进制的实时语音媒体层 StreamCore、ESP32 语音硬件 ElatoAI 与自托管同传 Luna；语音从设备到成品被切成三层，每层都有单独的付费人。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-github/2026-12-03-1014.html">
     <div class="da-card-date">2026-12-03 · 10:14</div>
     <div class="da-card-title">屏幕按投放、渲染、接管拆成几层，各自单卖</div>
