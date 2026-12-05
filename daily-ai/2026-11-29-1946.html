@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEION · DAILY AI 第 119 期 2026-11-29</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="masthead">
+    <div class="mh-top">
+      <span><b>LEION · DAILY AI</b></span>
+      <span>2026-11-29 · 第 119 期</span>
+    </div>
+    <h1>千亿模型的训练手册与工业本体参数同期公开，智能体向语音与座舱入口延伸</h1>
+    <p class="mh-sub">中国电信用 8192 张昇腾 910C 训出 2850 亿参数模型并公开 32 页训练报告；优必选 Walker S3 把自由度、续航与国产化率写进参数表；腾讯语音助手 Chatterfly 内置编程提示词技能；Hugging Face 给出四个智能体共用 0.6B 模型的训练教程；支付宝把声纹支付授权接进 80 多个品牌的座舱。</p>
+  </header>
+
+  <article class="card">
+    <span class="c-num"><b>NO.01</b> · 模型开源 · 国产算力</span>
+    <h2 class="c-title">中国电信开源 285B 模型，8192 张昇腾 910C 训完并公开 32 页报告</h2>
+    <div class="c-tags"><span class="chip b">Xing4.1-Preview 采用 MoE，总参数 2850 亿、单 token 激活 170 亿，支持百万 token 上下文，权重与 API 同步开放</span><span class="chip">训练全程用 8192 张昇腾 910C 与 MindSpore，报告公开架构选型、八千卡集群方案与 Agent 后训练方法</span><span class="chip">SuperCLUE 2026 年 11 月智能体榜 96.2 分并列第三，代码榜 73.3 分第三，领先第四名 10 分</span><span class="chip">同时提供 MindSpore 与 PyTorch 权重，可用 Transformers、SGLang、vLLM 部署，内部 TeleAgent 已规模试用</span></div>
+    <div class="blk">
+      <span class="blk-k">事件简述</span>
+      <p>11 月 28 日，中国电信开源 Xing4.1-Preview。模型采用 MoE 架构，总参数 2850 亿、单 token 激活 170 亿，支持百万 token 上下文，把多头潜在注意力与稀疏注意力叠在一起处理长上下文。权重同时提供 MindSpore 原生格式与转换后的 PyTorch 格式，可用 Transformers、SGLang、vLLM 部署，API 一并开放。</p><p>团队给模型规模划了两条硬约束：总参数低于 3000 亿、单 token 激活低于 200 亿，理由是 Agent 任务要连续多次调用模型，上下文越长，串行调用的延迟越会累积。训练侧按昇腾 910C 的特点做协同设计：网络由 60 层收窄方案改为 45 层加宽方案，训练吞吐提高约 10%；用 HSDP 混合分片替掉流水线并行，吞吐再提 16.1%；对 8192 卡集群做 CPU 绑核与核隔离，又添 5% 至 10%。团队在直播中给出的口径是 910C 开箱效率为同等算力英伟达方案的 60%，调优后到 93%。</p>
+    </div>
+    <div class="blk why">
+      <span class="blk-k">关注理由</span>
+      <p>这份报告的价值在可复现的工程细节。国产算力训千亿模型此前多以「成功跑通」对外披露，架构取舍、并行策略、算子与调度分别贡献多少吞吐，这次给了分项数字，要自建集群的团队可以照着做加减法。</p><p>对编程与 Agent 场景，模型把长上下文开销压在了推理侧：256K 上下文仿真里，MLA 加稀疏注意力的组合把预填充吞吐拉高到纯 MLA 基线的 4.68 倍，块级投机解码把解码吞吐提到 2.67 至 3.77 倍。SuperCLUE 十一月智能体榜 96.2 分并列第三、代码榜 73.3 分第三，国产全栈模型的编程能力进入第一梯队，企业在内网部署多了一个完整选项。</p>
+    </div>
+    <div class="blk">
+      <span class="blk-k">来源</span>
+      <p>量子位 <a href="https://www.qbitai.com/2026/11/513535.html">https://www.qbitai.com/2026/11/513535.html</a> ｜ Hugging Face <a href="https://huggingface.co/XingChen-AGI/Xing4.1-Preview">https://huggingface.co/XingChen-AGI/Xing4.1-Preview</a></p>
+    </div>
+  </article>
+  <article class="card">
+    <span class="c-num"><b>NO.02</b> · 具身智能 · 工业本体</span>
+    <h2 class="c-title">优必选 Walker S3 发布，51 个自由度、8 小时作业、30 秒换电</h2>
+    <div class="c-tags"><span class="chip b">身高 1.74 米、整机 59.3 公斤，较上代减重 14.29%，51 个自由度，最高行走每秒 2 米，单次作业最长 8 小时</span><span class="chip">端侧算力 2070 TOPS，VLA 大模型执行任务，Thinker-RSI 自进化积累现场数据，Co-Agent 群脑网络 3.0 拆解分配任务</span><span class="chip">9 目全景矩阵加自研双目立体视觉，识别精度提升 46%，360 度主动避障；腕部十字轴关节运动精度提升 22%</span><span class="chip">零代码部署，新任务适配效率提升 50% 以上；线束减少三分之二、螺丝减半，关键零部件国产化率超 93%</span></div>
+    <div class="blk">
+      <span class="blk-k">事件简述</span>
+      <p>11 月 29 日，优必选发布新一代工业人形机器人 Walker S3。身高 1.74 米、整机 59.3 公斤，比上一代减重 14.29%，51 个自由度，最高行走速度每秒 2 米，单次作业最长 8 小时，支持不断电换电，端侧算力 2070 TOPS。</p><p>感知用 9 目分布式全景矩阵加自研双目立体视觉，识别精度提升 46%，支持 360 度主动避障；腕部改为高刚性十字轴关节，运动精度提升 22%，双臂可做亚毫米级操作；腰部可旋转 332 度，单膝跪姿能在窄工位作业。面向交付，线束数量减少三分之二、螺丝数量减半，总装复杂度降低 40%，关键零部件国产化率超过 93%，手臂与末端执行器快拆快换配自标定，故障修复时间缩短 76%。</p>
+    </div>
+    <div class="blk why">
+      <span class="blk-k">关注理由</span>
+      <p>参数表里最值得看的是维护与部署项。线束、螺丝、总装复杂度、快拆换、修复时间，直接换算成单台机器人在产线上的可用工时与现场人力，人形机器人的竞争重心正从演示动作转向这些账。</p><p>软件侧用 VLA 大模型执行任务，Thinker-RSI 机制积累现场数据迭代技能，Co-Agent 群脑网络 3.0 做任务拆解与分配，多机以毫秒级同步精度协同。多机协同的收益取决于数据回流与异常工况覆盖，这部分在单站试用里看不出来，要到整线交付才见分晓。</p>
+    </div>
+    <div class="blk">
+      <span class="blk-k">来源</span>
+      <p>澎湃新闻 <a href="https://m.thepaper.cn/newsDetail_forward_34587961">https://m.thepaper.cn/newsDetail_forward_34587961</a></p>
+    </div>
+  </article>
+  <article class="card">
+    <span class="c-num"><b>NO.03</b> · 终端智能 · 语音入口</span>
+    <h2 class="c-title">腾讯语音助手 Chatterfly 明日发布，把编程提示词写进场景技能</h2>
+    <div class="c-tags"><span class="chip b">11 月 30 日 10 时发布，主打不用键盘完成写周报、做策划、写邮件与 AI 编程，官方将直播员工语音办公一天</span><span class="chip">首期内置会议纪要、工作汇报、项目推进、营销文案、邮件润色、Vibe Coding 提示词优化六款场景技能</span><span class="chip">基于混元多模态，结合上下文理解意图并整理口语表达，快捷键调用，可在微信、QQ 内使用</span><span class="chip">已支持 macOS、Windows、安卓，iOS 待发；语音转写记录与录音文件存本机不上云</span></div>
+    <div class="blk">
+      <span class="blk-k">事件简述</span>
+      <p>11 月 29 日，腾讯宣布 AI 原生语音助手 Chatterfly 于 11 月 30 日 10 时发布，主打不用键盘完成工作，官方将直播让员工仅凭语音写周报、做策划、写邮件与做 AI 编程。</p><p>产品今年 9 月开启内测，最初支持 macOS 与 Windows，随后推出安卓版本，iOS 仍为即将发布。它不做单纯的语音转文字，而是结合上下文理解意图，把口语整理成结构化文本；首期内置会议纪要、工作汇报、项目推进、营销文案、邮件润色、Vibe Coding 提示词优化六款场景技能，快捷键调用，可在微信、QQ 内使用。语音转写记录与录音文件存放在本机，不上传云端。</p>
+    </div>
+    <div class="blk why">
+      <span class="blk-k">关注理由</span>
+      <p>语音入口的门槛在第二段，把零散口语整理成能直接使用的书面内容。意图识别加场景模板决定可用性，识别率只是入场券，Vibe Coding 提示词优化被单列成一款技能，说明编程入口开始向键盘之外的场景铺开。</p><p>录音与转写留在本机，是对企业场景的合规回应。这类工具能否进入办公流程，取决于它与编辑器、文档系统的衔接深度，以及长会话里上下文能否维持。</p>
+    </div>
+    <div class="blk">
+      <span class="blk-k">来源</span>
+      <p>快科技（新浪科技） <a href="https://finance.sina.com.cn/tech/roll/2026-11-29/doc-inkakyke8530993.shtml">https://finance.sina.com.cn/tech/roll/2026-11-29/doc-inkakyke8530993.shtml</a></p>
+    </div>
+  </article>
+  <article class="card">
+    <span class="c-num"><b>NO.04</b> · AI Agent · 多智能体训练</span>
+    <h2 class="c-title">四个智能体共用 0.6B 模型训练协作，成功率从 6.6% 升到 82.3%</h2>
+    <div class="c-tags"><span class="chip b">四个智能体共用一套 Qwen3-0.6B 权重，各持私有数字，靠定向消息与广播汇总后提交排序结果</span><span class="chip">75 次更新后训练成功率由 6.56% 升至 82.34%，第 75 步检查点在 32 道留出题上解出 26 道（81.25%）</span><span class="chip">每次团队尝试生成 Token 由 12,826.9 降至 8,026.0，减少 37.4%，同期广播数由 2.38 升至 5.73</span><span class="chip">未训练团队八次重试 37.5%、每题约 10.3 万 Token；训练后一次尝试 82.3%、约 8 千 Token</span></div>
+    <div class="blk">
+      <span class="blk-k">事件简述</span>
+      <p>11 月 26 日，Hugging Face 发布多智能体训练系列首篇，给出可复现教程。实验复现论文《s³》里的信息汇总任务：四个智能体共用一套 Qwen3-0.6B 权重，各自持有私有数字，通过定向消息与广播汇总后提交排序结果，团队按共同奖励训练，奖励里扣掉消耗的 Token。</p><p>75 次更新后，训练成功率从最初五轮均值 6.56% 升到末五轮 82.34%；第 75 步检查点在 32 道留出题上解出 26 道，即 81.25%，论文报 200 次更新后为 93.2%。每次团队尝试生成 Token 从 12,826.9 降到 8,026.0，减少 37.4%，同期广播数从 2.38 升到 5.73。原始实验用 1 张训练卡加 7 张推理卡，公开教程两卡约 5 小时、成本约 50 美元。</p>
+    </div>
+    <div class="blk why">
+      <span class="blk-k">关注理由</span>
+      <p>多智能体不会因为把上下文放到一起就变强，协作需要训练。博客给出一组对照：未训练团队八次重试成功率 37.5%、每题约 10.3 万 Token；训练后一次尝试 82.3%、约 8 千 Token，便宜约 13 倍，重试买不到协作。</p><p>方法适用范围要看任务形状，有可自动核对的答案，团队奖励才能落地；开放型任务缺少可核验的奖励，这套训练迁移过去仍待验证。对小模型团队，这条路的现实意义是用协作补单模型的能力短板，成本落在几十美元的算力上。</p>
+    </div>
+    <div class="blk">
+      <span class="blk-k">来源</span>
+      <p>Hugging Face Blog <a href="https://huggingface.co/blog/training-swarms">https://huggingface.co/blog/training-swarms</a></p>
+    </div>
+  </article>
+  <article class="card">
+    <span class="c-num"><b>NO.05</b> · 终端智能 · 座舱智能体</span>
+    <h2 class="c-title">支付宝车载助手 3.0 接入 80 多个品牌，声纹核身完成支付</h2>
+    <div class="c-tags"><span class="chip b">11 月 27 日广州车展发布，停车缴费、加油充电、高速通行、外卖点单、电影票从语音到支付一站式闭环</span><span class="chip">五项能力：车主意图体系、智能服务互联、APASS 可信授权、声纹支付、Agentic 端云一体</span><span class="chip">80 多个汽车品牌达成定点，比亚迪、理想、奇瑞、深蓝、极狐陆续量产，极氪等车展后 OTA</span><span class="chip">APASS 对服务账号与授权凭证独立加密，AI 只在授权范围调用，车主可查看、调整、撤销</span></div>
+    <div class="blk">
+      <span class="blk-k">事件简述</span>
+      <p>11 月 27 日广州车展期间，支付宝发布 AI 原生车载智能体「车载助手 3.0」，称座舱从会聊天升级到能办事。停车缴费、加油充电、高速通行、外卖点单、电影票等高频服务接入座舱，从语音提出需求到下单支付一站式完成。</p><p>产品围绕车主意图体系、智能服务互联、APASS 可信授权、声纹支付、Agentic 端云一体五项能力构建，APASS 对服务账号与授权凭证做独立加密保护，AI 只在车主授权范围内调用服务，授权可随时查看、调整、撤销。官方称已有 80 多个汽车品牌达成定点合作，比亚迪、理想、奇瑞、深蓝、极狐等车型陆续量产交付，极氪等品牌在广州车展后启动 OTA。</p>
+    </div>
+    <div class="blk why">
+      <span class="blk-k">关注理由</span>
+      <p>座舱 Agent 的卡点在支付授权，谁授权、授权范围多大、怎么撤销。把凭证与账号加密隔离、把调用限制在授权范围内，这套机制决定车厂愿不愿意把交易链路交给第三方智能体。</p><p>80 多个品牌的定点说明分发规模已经具备，剩下的变量是协同边界：车厂的主智能体与第三方 Agent 谁拥有入口、谁承担风控责任、OTA 节奏由谁定。这三项谈定之前，座舱里的 Agent 数量会继续增长，权限边界仍然分散在各家手里。</p>
+    </div>
+    <div class="blk">
+      <span class="blk-k">来源</span>
+      <p>IT之家 <a href="https://m.ithome.com/html/1033625.htm">https://m.ithome.com/html/1033625.htm</a> ｜ 中国经济网 <a href="http://auto.ce.cn/auto/gundong/202611/t20261128_3311312.shtml">http://auto.ce.cn/auto/gundong/202611/t20261128_3311312.shtml</a></p>
+    </div>
+  </article>
+
+  <div class="tail">
+    <h2>待跟踪</h2>
+    <ol>
+      <li>Xing4.1-Preview 技术报告里 Agent 后训练的具体配方，以及 TeleAgent 场景的试用规模与反馈。</li>
+      <li>Walker S3 的批量交付节奏，Co-Agent 群脑网络 3.0 在多机协同时的数据回流与异常工况处理边界。</li>
+      <li>Chatterfly 发布后的技能调用频次，Vibe Coding 提示词优化技能在真实编程任务上的完成度。</li>
+      <li>多智能体协作训练的奖励设计能否脱离可核对答案，开放型任务上的替代方案。</li>
+      <li>支付宝车载助手 3.0 与车厂主智能体的权限划分，OTA 之后的服务覆盖与风控责任归属。</li>
+    </ol>
+  </div>
+
+  <footer class="colophon">
+    <span>整理：Leion</span>
+    <span>· 2026-11-29 19:46 GMT+8</span>
+  </footer>
+</div>
+</body>
+</html>
