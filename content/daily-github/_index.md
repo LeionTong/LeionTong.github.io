@@ -6,6 +6,12 @@ title: "Daily Github"
 > 点击任意卡片，直达当期的完整图文报告（含五维评分与 30 分钟验证路径）。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-github/2026-12-05-1145.html">
+    <div class="da-card-date">2026-12-05 · 11:45</div>
+    <div class="da-card-title">agent 浏览器操作层与安全工具成形</div>
+    <div class="da-card-main">本期收录多 agent 群管理 Orca（157k）、Rust 浏览器 CLI agent-browser（56k）、LLM 文件序列化 yek（2.5k）、AI 服务路由 agent-router（2.5k）与 agent 记忆层 memanto（2.5k）；agent 操作层从浏览器到基础设施逐步成形。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-github/2026-12-04-1001.html">
     <div class="da-card-date">2026-12-04 · 10:01</div>
     <div class="da-card-title">语音终端从设备、媒体层到平台，三层各自收费</div>
