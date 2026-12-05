@@ -295,3 +295,8 @@
 - 2026-12-03 · podomy/weld · Go 重写的机器人中间件，ROS 2 线上兼容并原生跑 DDS 与 MQTT
 - 2026-12-03 · HuskerMinion/AmberSight · Rust 自托管录像与 AI 检测服务端，接 RTSP 与 ONVIF
 - 2026-12-03 · elvin-li/xiaomihub · 小米中枢备网关与本地蓝牙直连网关，27 MB 侧车
+- 2026-12-05 · Niruthiya04/echomind-voice-assistant · 本地优先语音记忆助手，实时转写加私域 RAG，不上云
+- 2026-12-05 · marselnenaj/tiny-voca-de · 德语小型对话 TTS，两音色 20MB，CPU 约 270 倍实时，Apache-2.0
+- 2026-12-05 · pookjw/Clocky · 把任意 Apple Watch 表盘呈现到别的载体的小工具，GPL-3.0
+- 2026-12-05 · lubaretsi/georgian-for-garmin · 给 Garmin 手表通知补原生格鲁吉亚字母的固件补丁
+- 2026-12-05 · FrederikHasecke/paraflex-gripper · SO-101 合拢式并行夹爪，TPU 柔性指加 STS3215 舵机，3D 打印即复现

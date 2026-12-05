@@ -7,6 +7,12 @@ title: "Daily Terminal"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-terminal/2026-12-05-1155.html">
+    <div class="da-card-date">2026-12-05 · 11:55</div>
+    <div class="da-card-title">夹爪直接打印进 LeRobot，端侧合成与语音记忆压到二十兆</div>
+    <div class="da-card-main">SO-101 可直接 3D 打印的合拢式夹爪、本地语音记忆与私域检索、二十兆的德语端侧合成、Apple Watch 表盘共享与 Garmin 手表通知本地化固件，共同点是把功能压到设备端、许可普遍偏宽松。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-terminal/2026-12-04-1037.html">
     <div class="da-card-date">2026-12-04 · 10:37</div>
     <div class="da-card-title">端侧语音跑进旧音箱与眼镜，桌面小机与双臂把价格压到两千五</div>
