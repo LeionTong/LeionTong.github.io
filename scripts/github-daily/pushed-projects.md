@@ -233,3 +233,8 @@
 - 2026-12-04 · streamcoreai/streamcore-server · 单 Go 二进制的实时语音媒体层，管打断与 NAT 穿透
 - 2026-12-04 · akdeb/ElatoAI · ESP32-S3 语音终端固件与边缘服务，面向 AI 玩具与桌面设备
 - 2026-12-04 · VUILabsAI/Luna-Translator · 自托管实时同传前后端，社区版免费、API 按量计费
+- 2026-12-05 · stablyai/orca · 自带订阅运行多 agent 群，桌面/手机/远程统一
+- 2026-12-05 · vercel-labs/agent-browser · Rust 单二进制的 agent 浏览器自动化 CLI
+- 2026-12-05 · prooflinedev/yek · Rust 高速序列化工具，把仓库文本文件转成 LLM 可消费格式
+- 2026-12-05 · theagentrouter/agent-router · 基于 Envoy Gateway 的统一 AI 服务路由
+- 2026-12-05 · moorcheh-ai/memanto · AI agent 记忆层，持久化跨会话上下文
