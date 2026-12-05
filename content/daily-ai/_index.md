@@ -6,6 +6,12 @@ title: "Daily AI"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-ai/2026-12-05-1132.html">
+    <div class="da-card-date">2026-12-05 · 11:32</div>
+    <div class="da-card-title">MiniMax M4 以 2.74 万亿参数开放权重冲长程编程，端侧 150 亿模型可本地跑 Agent</div>
+    <div class="da-card-main">M4 在长程编码基准上对标同代旗舰、定价每百万 Token 输入 0.8 美元；Drift Monitor 用 3.35B 轻量模型给便宜编码 Agent 打漂移分，超阈值才升级调用强模型；面壁 MiniCPM5 把 524288 上下文搬进手机 PC；亮源 LightNav-0.5 在 15 项具身导航基准上拿下最高成功率。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-ai/2026-12-03-0925.html">
     <div class="da-card-date">2026-12-03 · 09:25</div>
     <div class="da-card-title">开源编码模型在 DeepSWE 上超过同代闭源旗舰，语音首字延迟压到 0.39 秒</div>
