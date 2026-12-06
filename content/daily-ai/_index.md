@@ -6,6 +6,12 @@ title: "Daily AI"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-ai/2026-12-06-1656.html">
+    <div class="da-card-date">2026-12-06 · 16:56</div>
+    <div class="da-card-title">AI Daily Brief 2026-12-06</div>
+    <div class="da-card-main">本期收录了 MiniMax M4 原生多模态旗舰、Drift Monitor 漂移监控、MiniCPM5 端侧模型、LightNav-0.5 具身导航及 OpenCode/Pi 编码 agent 发布等四项重要项目。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-ai/2026-12-05-1132.html">
     <div class="da-card-date">2026-12-05 · 11:32</div>
     <div class="da-card-title">MiniMax M4 以 2.74 万亿参数开放权重冲长程编程，端侧 150 亿模型可本地跑 Agent</div>
