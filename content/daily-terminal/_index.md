@@ -7,6 +7,12 @@ title: "Daily Terminal"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-terminal/2026-12-06-1724.html">
+    <div class="da-card-date">2026-12-06 · 17:24</div>
+    <div class="da-card-title">口袋电子纸跑语音笔记，机器人技能搬进编码工具</div>
+    <div class="da-card-main">两款 ESP32 电子纸口袋设备把语音笔记与助手压到端侧，机器人技能包进编码工具让策略在真机与仿真间共用，MDM 服务端开双许可把企业版与社区版分开授权，共同点是把能力压到设备端与服务端两条路径。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-terminal/2026-12-05-1155.html">
     <div class="da-card-date">2026-12-05 · 11:55</div>
     <div class="da-card-title">夹爪直接打印进 LeRobot，端侧合成与语音记忆压到二十兆</div>

@@ -300,3 +300,8 @@
 - 2026-12-05 · pookjw/Clocky · 把任意 Apple Watch 表盘呈现到别的载体的小工具，GPL-3.0
 - 2026-12-05 · lubaretsi/georgian-for-garmin · 给 Garmin 手表通知补原生格鲁吉亚字母的固件补丁
 - 2026-12-05 · FrederikHasecke/paraflex-gripper · SO-101 合拢式并行夹爪，TPU 柔性指加 STS3215 舵机，3D 打印即复现
+- 2026-12-06 · sunsky007007-tech/sky-memo · ESP32-S3 电子纸口袋语音笔记设备，录音加转写留本地，MIT
+- 2026-12-06 · MichalZaniewicz/esphome-zectrix-note4-va · Zectrix Note 4 电子纸上的 ESPHome 语音助手，九皮肤，WIP
+- 2026-12-06 · eust-w/open-robotics-plugin · 编码工具的机器人技能插件，MuJoCo 到 sim2real，Apache-2.0
+- 2026-12-06 · fleetdm/fleet · 开源设备管理平台，MDM 加 IoT，双许可社区 MIT 加企业版商业授权
+- 2026-12-06 · micromdm/micromdm · 移动设备管理 MDM 服务端，专注 Apple，MIT
