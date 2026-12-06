@@ -238,3 +238,8 @@
 - 2026-12-05 · prooflinedev/yek · Rust 高速序列化工具，把仓库文本文件转成 LLM 可消费格式
 - 2026-12-05 · theagentrouter/agent-router · 基于 Envoy Gateway 的统一 AI 服务路由
 - 2026-12-05 · moorcheh-ai/memanto · AI agent 记忆层，持久化跨会话上下文
+- 2026-12-06 · headroomlabs-ai/headroom · 把工具输出/日志/文件/RAG 块压到 LLM 前更少，token 成本差
+- 2026-12-06 · unslothai/unsloth · 本地 UI 跑训 LLM 与扩散模型，支持 GGUF/MLX 等
+- 2026-12-06 · samanhappy/mcphub · 自托管 MCP 网关与控制平面
+- 2026-12-06 · postgres-ai/database-lab-engine · 任意 Postgres 分支与薄克隆，DB 测试进 CI/CD
+- 2026-12-06 · icereed/paperless-gpt · 给 paperless-ngx 接 LLM/LLM 视觉 OCR
