@@ -6,6 +6,12 @@ title: "Daily Github"
 > 点击任意卡片，直达当期的完整图文报告（含五维评分与 30 分钟验证路径）。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-github/2026-12-06-1718.html">
+    <div class="da-card-date">2026-12-06 · 17:18</div>
+    <div class="da-card-title">AI 工作流的开源降本切口</div>
+    <div class="da-card-main">本期收录 headroom 81k、unsloth 81k、mcphub 2.8k、database-lab-engine 2.8k 与 paperless-gpt 2.8k；共同把 token 调用、数据库测试与文档数字化三块成本做薄。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-github/2026-12-05-1145.html">
     <div class="da-card-date">2026-12-05 · 11:45</div>
     <div class="da-card-title">agent 浏览器操作层与安全工具成形</div>
