@@ -243,3 +243,8 @@
 - 2026-12-06 · samanhappy/mcphub · 自托管 MCP 网关与控制平面
 - 2026-12-06 · postgres-ai/database-lab-engine · 任意 Postgres 分支与薄克隆，DB 测试进 CI/CD
 - 2026-12-06 · icereed/paperless-gpt · 给 paperless-ngx 接 LLM/LLM 视觉 OCR
+- 2026-12-07 · andrewyng/openworker · 桌面 AI 同事加 Harness SDK，agent 循环与审批由它托管
+- 2026-12-07 · jundot/omlx · macOS 上的 MLX 推理服务端，连续批处理加内存与 SSD 两级 KV 缓存
+- 2026-12-07 · google/mantis · 漏洞威胁建模到复现打补丁出报告的技能集，附 ADK 参考实现
+- 2026-12-07 · sherwinvishesh/clara · 仓库内的需求看板，工单存 Markdown，人和 agent 经 MCP 共用
+- 2026-12-07 · Developing-Gamer/agent-sim · 普通 x86-64 Linux 上跑 iOS 模拟器，agent 读屏点击输入
