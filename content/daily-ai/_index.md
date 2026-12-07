@@ -6,6 +6,12 @@ title: "Daily AI"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-ai/2026-12-07-0923.html">
+    <div class="da-card-date">2026-12-07 · 09:23</div>
+    <div class="da-card-title">从四维球面到机器人调度，AI 产出开始附机器可核验的凭据</div>
+    <div class="da-card-main">本期收录 OpenAI 数学仓库六篇四维球面手稿及 Lean 证明、Anthropic 与 OpenAI 的损失值限速之争、Google 47 万次机器人 harness 实验、Salesforce agent 独立身份上线与鹿明机器人 A+ 轮融资。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-ai/2026-12-06-1656.html">
     <div class="da-card-date">2026-12-06 · 16:56</div>
     <div class="da-card-title">AI Daily Brief 2026-12-06</div>
