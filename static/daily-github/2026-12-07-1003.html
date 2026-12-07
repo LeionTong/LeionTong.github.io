@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEION · DAILY GITHUB NO.71 — 2026-12-07</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<div class="masthead">
+<div class="mh-top"><b>LEION · DAILY GITHUB</b><span>NO.71 · 2026-12-07 · 10:03 GMT+8</span></div>
+<h1>agent 的执行与交付正在拆成可单独采购的部件</h1>
+<p class="mh-sub">本期收录 OpenWorker、oMLX、Mantis、Clara 与 agent-sim：桌面执行、本机推理、漏洞补丁、需求看板与移动端回归各自成件，买其中一件不必买整套。</p>
+<div class="spec-strip">
+<div class="spec-cell"><span class="spec-k">日期</span><span class="spec-v">2026-12-07</span></div>
+<div class="spec-cell"><span class="spec-k">收录</span><span class="spec-v">5 项目</span></div>
+<div class="spec-cell"><span class="spec-k">主流</span><span class="spec-v">2 条（star &gt; 5k）</span></div>
+<div class="spec-cell"><span class="spec-k">小众</span><span class="spec-v">3 条（star &lt; 3k）</span></div>
+</div>
+</div>
+
+<div class="entry">
+<div class="entry-no">01</div>
+<div class="e-head">
+<h3 class="e-name">OpenWorker <span>andrewyng/openworker</span></h3>
+<div class="e-meta">
+<span class="tag star">⭐ 21,409</span>
+<span class="tag up">近 30 天 +2,443</span>
+<span class="tag">Python</span>
+<span class="tag">MIT</span>
+<span class="tag">最近提交 2026-12-04</span>
+</div>
+</div>
+<p class="e-line"><b>定位</b> 桌面 AI 同事，附带一套 Harness SDK，agent 循环、审批、沙箱与会话存储由它托管</p>
+<p class="e-line"><b>痛点</b> 个人用 agent 顺手，交给团队就散架；自研桌面与网页 agent 要重造循环、审批与会话</p>
+<p class="e-line"><b>付费</b> 桌面版开放测试免费；SDK 以 npm 包与 Rust 引擎嵌入自有产品，按产品团队授权</p>
+<p class="e-line"><b>规模化</b> 任何把 agent 放进自有桌面或网页产品的团队，需求跨行业</p>
+<p class="e-line"><b>边际成本</b> 低，纯软件与模型调用，新增客户成本近零</p>
+<pre>npm install @openworkerai/harness-sdk  # 再运行仓库里的示例</pre>
+<div class="risk"><b>风险与坑</b> Windows 版尚未签名；466 个未结 issue；同类桌面 agent 竞争密集</div>
+<div class="scores">
+<div class="sc"><span class="sc-k">商业化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+<div class="sc"><span class="sc-k">规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+<div class="sc"><span class="sc-k">边际成本</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+<div class="sc"><span class="sc-k">验证速度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+<div class="sc"><span class="sc-k">成熟度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+</div>
+<div class="wsum">加权总分 <b>4.10</b> / 5.0</div>
+</div>
+
+<div class="entry">
+<div class="entry-no">02</div>
+<div class="e-head">
+<h3 class="e-name">oMLX <span>jundot/omlx</span></h3>
+<div class="e-meta">
+<span class="tag star">⭐ 24,772</span>
+<span class="tag up">近 30 天 +1,428</span>
+<span class="tag">Python</span>
+<span class="tag">Apache-2.0</span>
+<span class="tag">最近提交 2026-12-06</span>
+</div>
+</div>
+<p class="e-line"><b>定位</b> macOS 上的 MLX 推理服务端，连续批处理加热内存、冷 SSD 两级 KV 缓存</p>
+<p class="e-line"><b>痛点</b> 编码 agent 反复改上下文，本地模型每轮重算 prefill，第二轮常等几十秒</p>
+<p class="e-line"><b>付费</b> Apache-2.0 免费分发，DMG 与 Homebrew 都能装；收费位置在团队部署与支持</p>
+<p class="e-line"><b>规模化</b> 用 Mac 做本地推理与私有化交付的团队，需求跨行业</p>
+<p class="e-line"><b>边际成本</b> 低，纯软件，无重硬件</p>
+<pre>brew tap jundot/omlx https://github.com/jundot/omlx && brew install jundot/omlx/omlx</pre>
+<div class="risk"><b>风险与坑</b> 仅 Apple Silicon 与 macOS 15 以上；509 个未结 issue；与 Ollama、LM Studio 正面竞争</div>
+<div class="scores">
+<div class="sc"><span class="sc-k">商业化</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+<div class="sc"><span class="sc-k">规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+<div class="sc"><span class="sc-k">边际成本</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+<div class="sc"><span class="sc-k">验证速度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+<div class="sc"><span class="sc-k">成熟度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+</div>
+<div class="wsum">加权总分 <b>4.05</b> / 5.0</div>
+</div>
+
+<div class="entry">
+<div class="entry-no">03</div>
+<div class="e-head">
+<h3 class="e-name">Mantis <span>google/mantis</span></h3>
+<div class="e-meta">
+<span class="tag star">⭐ 2,952</span>
+<span class="tag up">近 30 天 +243</span>
+<span class="tag">Python</span>
+<span class="tag">Apache-2.0</span>
+<span class="tag">最近提交 2026-12-06</span>
+</div>
+</div>
+<p class="e-line"><b>定位</b> 漏洞从威胁建模走到复现、打补丁、出报告的技能集，附 ADK 参考实现与 PR 扫描动作</p>
+<p class="e-line"><b>痛点</b> 漏洞报告堆积，复现与补丁吃掉安全工程师大量工时，通用编码 agent 缺少验证环节</p>
+<p class="e-line"><b>付费</b> 工具免费，成本落在模型推理；私有部署与服务商替代是其付费理由</p>
+<p class="e-line"><b>规模化</b> 有代码交付的厂商通用，不依赖行业定制</p>
+<p class="e-line"><b>边际成本</b> 低，技能与流水线是纯软件，推理按量计费</p>
+<pre>cd reference && ./install.sh  # 需 Python 3.12-3.14 与模型凭据</pre>
+<div class="risk"><b>风险与坑</b> 官方声明 PR 扫描未做端到端验证，不能当合并门禁；产出仍需安全专家复核</div>
+<div class="scores">
+<div class="sc"><span class="sc-k">商业化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+<div class="sc"><span class="sc-k">规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+<div class="sc"><span class="sc-k">边际成本</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+<div class="sc"><span class="sc-k">验证速度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+<div class="sc"><span class="sc-k">成熟度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+</div>
+<div class="wsum">加权总分 <b>3.95</b> / 5.0</div>
+</div>
+
+<div class="entry">
+<div class="entry-no">04</div>
+<div class="e-head">
+<h3 class="e-name">Clara <span>sherwinvishesh/clara</span></h3>
+<div class="e-meta">
+<span class="tag star">⭐ 974</span>
+<span class="tag up">近 30 天 +974</span>
+<span class="tag">TypeScript</span>
+<span class="tag">Apache-2.0</span>
+<span class="tag">最近提交 2026-12-04</span>
+</div>
+</div>
+<p class="e-line"><b>定位</b> 仓库内的需求看板，工单、日志与项目知识放在 .clara 目录，人和 agent 经 MCP 共用</p>
+<p class="e-line"><b>痛点</b> agent 交活缺少可审计的工单与验收边界，Jira 与 Linear 还要账号、服务器与席位费</p>
+<p class="e-line"><b>付费</b> Apache-2.0 免费，npm 安装；收入位置在托管板与企业内统一部署</p>
+<p class="e-line"><b>规模化</b> 用编码 agent 的软件团队通用，交付可标准化</p>
+<p class="e-line"><b>边际成本</b> 低，没有服务端与数据库，文件即状态</p>
+<pre>npx clara-ipm demo  # 十秒起一块演示板，不需要模型凭据</pre>
+<div class="risk"><b>风险与坑</b> 只有 3 个未结 issue，单人维护；并发冲突交给 git 解决</div>
+<div class="scores">
+<div class="sc"><span class="sc-k">商业化</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+<div class="sc"><span class="sc-k">规模化</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+<div class="sc"><span class="sc-k">边际成本</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+<div class="sc"><span class="sc-k">验证速度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+<div class="sc"><span class="sc-k">成熟度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+</div>
+<div class="wsum">加权总分 <b>3.70</b> / 5.0</div>
+</div>
+
+<div class="entry">
+<div class="entry-no">05</div>
+<div class="e-head">
+<h3 class="e-name">agent-sim <span>Developing-Gamer/agent-sim</span></h3>
+<div class="e-meta">
+<span class="tag star">⭐ 697</span>
+<span class="tag up">近 30 天 +697</span>
+<span class="tag">Rust</span>
+<span class="tag">Apache-2.0</span>
+<span class="tag">最近提交 2026-12-03</span>
+</div>
+</div>
+<p class="e-line"><b>定位</b> 在普通 x86-64 Linux 上运行 iOS 模拟器，agent 可装 ipa、读屏、点击与输入</p>
+<p class="e-line"><b>痛点</b> 移动端 agent 回归要么自建 Mac 机器池，要么按分钟买云设备农场</p>
+<p class="e-line"><b>付费</b> 替代 Mac 主机租用与云设备农场支出，也可做按并发计费的托管模拟器</p>
+<p class="e-line"><b>规模化</b> 做 iOS 应用的团队与 agent 评测方通用</p>
+<p class="e-line"><b>边际成本</b> 中，每台机器要 8 核、16 GB 内存与 60 GB 磁盘</p>
+<pre>agent-sim setup && agent-sim up && agent-sim snapshot  # setup 约半小时</pre>
+<div class="risk"><b>风险与坑</b> 构建在上游 x86Sim 之上；Apple 运行时许可存在灰区；作者自述早期版本</div>
+<div class="scores">
+<div class="sc"><span class="sc-k">商业化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+<div class="sc"><span class="sc-k">规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+<div class="sc"><span class="sc-k">边际成本</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+<div class="sc"><span class="sc-k">验证速度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+<div class="sc"><span class="sc-k">成熟度</span><div class="bar"><i style="width:40%"></i></div><span class="sc-v">2/5</span></div>
+</div>
+<div class="wsum">加权总分 <b>3.60</b> / 5.0</div>
+</div>
+
+<div class="tail">
+<h2>今日首选 · 组合观察 · 暂不建议碰</h2>
+
+<h3 class="sec-sub">今日首选</h3>
+<p><b>OpenWorker</b>（andrewyng/openworker）—— agent 循环、审批、沙箱与会话存储做成 SDK，产品团队能嵌进自己的桌面与网页应用，不必重造一套运行时。MIT 授权加 21k stars 给了分发基础，桌面端已对 macOS 签名公证，Windows 版仍在补签名。</p>
+
+<h3 class="sec-sub">组合观察</h3>
+<p>五个项目分别在执行侧（桌面、iOS 模拟器）、服务侧（Mac 本机推理）和产物侧（漏洞补丁、需求看板）各切一刀。共同点是不要求把代码、凭据与数据交给厂商云：SDK 装进自有应用，推理跑在自有机器，工单存在自己的 git 仓库。采购理由正从功能清单转向数据与凭据的存放位置。</p>
+
+<h3 class="sec-sub">暂不建议碰</h3>
+<ol>
+<li><b>icm-architect</b>（RinDig/icm-architect，⭐ 7,368，今日 +2,723，MIT）—— 交付物是把文件夹结构当 agent 架构的提示词技能，最后提交停在 2026-10-24，热度来自单日传播，没有可收费的软件形态。</li>
+<li><b>Decepticon</b>（BitterSecurity/Decepticon，⭐ 7,860，Apache-2.0）—— 自主入侵 agent，双用途工具，法律与合规风险让企业采购难以过审。</li>
+</ol>
+</div>
+
+<footer class="colophon">
+<span>整理：Leion · 2026-12-07 10:03 GMT+8</span>
+<span>LEION · DAILY GITHUB · NO.71</span>
+</footer>
+
+</div>
+</body>
+</html>

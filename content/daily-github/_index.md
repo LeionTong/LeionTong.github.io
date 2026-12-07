@@ -6,6 +6,12 @@ title: "Daily Github"
 > 点击任意卡片，直达当期的完整图文报告（含五维评分与 30 分钟验证路径）。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-github/2026-12-07-1003.html">
+    <div class="da-card-date">2026-12-07 · 10:03</div>
+    <div class="da-card-title">agent 的执行与交付正在拆成可单独采购的部件</div>
+    <div class="da-card-main">本期收录 OpenWorker、oMLX、Mantis、Clara 与 agent-sim：桌面执行、本机推理、漏洞补丁、需求看板与移动端回归各自成件，买其中一件不必买整套。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-github/2026-12-06-1718.html">
     <div class="da-card-date">2026-12-06 · 17:18</div>
     <div class="da-card-title">AI 工作流的开源降本切口</div>
