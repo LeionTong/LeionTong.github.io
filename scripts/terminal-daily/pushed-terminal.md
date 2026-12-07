@@ -305,3 +305,8 @@
 - 2026-12-06 · eust-w/open-robotics-plugin · 编码工具的机器人技能插件，MuJoCo 到 sim2real，Apache-2.0
 - 2026-12-06 · fleetdm/fleet · 开源设备管理平台，MDM 加 IoT，双许可社区 MIT 加企业版商业授权
 - 2026-12-06 · micromdm/micromdm · 移动设备管理 MDM 服务端，专注 Apple，MIT
+- 2026-12-07 · huangjunsen0406/py-xiaozhi · 小智协议 Python 客户端，桌面与移动端一套代码，接 MCP 与多模态，MIT
+- 2026-12-07 · rolazd/xiaoai-doubao · 小爱音箱 Pro 改儿童英语陪练，豆包与原厂唤醒词共存，家长网页看记录
+- 2026-12-07 · yes999zc/home-mate · 纯 Rust 边端语音大脑，一套核心带 Linux/ESP32-S3/Android 网关，AGPL-3.0
+- 2026-12-07 · elsbrock/pinna · Echo 二/五代本地优先语音卫星系统，mkosi 镜像加 A/B 签名槽，MIT
+- 2026-12-07 · hmmhmmhm/blackwall · Even Realities G2 固件仿真器，Renode 虚拟 Cortex-M55 看启动与显示

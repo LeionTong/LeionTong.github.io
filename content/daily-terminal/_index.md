@@ -7,6 +7,12 @@ title: "Daily Terminal"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-terminal/2026-12-07-1041.html">
+    <div class="da-card-date">2026-12-07 · 10:41</div>
+    <div class="da-card-title">存量音箱改造成自托管语音终端，加一个眼镜固件仿真器</div>
+    <div class="da-card-main">把已有硬件换成自托管语音栈：Python 客户端接小智生态、小爱音箱做儿童英语陪练、纯 Rust 端侧语音大脑、Echo 刷机系统，另加一个眼镜固件仿真器。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-terminal/2026-12-06-1724.html">
     <div class="da-card-date">2026-12-06 · 17:24</div>
     <div class="da-card-title">口袋电子纸跑语音笔记，机器人技能搬进编码工具</div>
