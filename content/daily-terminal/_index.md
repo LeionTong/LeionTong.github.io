@@ -7,6 +7,12 @@ title: "Daily Terminal"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-terminal/2026-12-08-1036.html">
+    <div class="da-card-date">2026-12-08 · 10:36</div>
+    <div class="da-card-title">自建固件接管掌上导航、墨水屏阅读器与全屋本地控制</div>
+    <div class="da-card-main">IceNav 把 ESP32 做成离线地图掌上导航，HomePlate 给 Inkplate 系列墨水屏刷上家用看板，BookedOS 为 Boox Go 7 重写整套安卓墨水屏系统；另收 LeRobot 数据集工具链、真机到仿真再回真机的操作论文代码，以及一个本地直连多品牌家电的 Home Assistant 集成。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-terminal/2026-12-07-1041.html">
     <div class="da-card-date">2026-12-07 · 10:41</div>
     <div class="da-card-title">存量音箱改造成自托管语音终端，加一个眼镜固件仿真器</div>

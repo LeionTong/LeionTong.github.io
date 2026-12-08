@@ -310,3 +310,9 @@
 - 2026-12-07 · yes999zc/home-mate · 纯 Rust 边端语音大脑，一套核心带 Linux/ESP32-S3/Android 网关，AGPL-3.0
 - 2026-12-07 · elsbrock/pinna · Echo 二/五代本地优先语音卫星系统，mkosi 镜像加 A/B 签名槽，MIT
 - 2026-12-07 · hmmhmmhm/blackwall · Even Realities G2 固件仿真器，Renode 虚拟 Cortex-M55 看启动与显示
+- 2026-12-08 · jgauchia/IceNav-v3 · ESP32 掌上离线地图导航，瓦片与矢量双地图，航点航迹与爬升分析，GPL-3.0
+- 2026-12-08 · lanrat/homeplate · Inkplate 十一款板的墨水屏看板，内容取 HA 或 TRMNL，网页安装器加一个月续航，Apache-2.0
+- 2026-12-08 · bookedos/bookedos-go7 · Boox Go 7 的 LineageOS Android 17 重写，显示引擎按应用切波形，安装器可还原原厂，AGPL-3.0
+- 2026-12-08 · dsta022/Loop-Engineering-for-VLA · LeRobot 数据集采集与核验工具链，RGB-D 旁挂不改源数据，PolyForm Noncommercial
+- 2026-12-08 · real2worlds2real/real2worlds2real · 操作任务真机到仿真再回真机的代理式流程，仿真成功只算中间证据，MIT
+- 2026-12-08 · elvin-li/unihome · HA 里本地直连十类家电品牌的集成，多链路选优与电费统计，个人非商用许可
