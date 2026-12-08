@@ -6,6 +6,12 @@ title: "Daily AI"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-ai/2026-12-08-0928.html">
+    <div class="da-card-date">2026-12-08 · 09:28</div>
+    <div class="da-card-title">编码智能体的胜负手移到逐轮调度、执行外壳与运行时监督</div>
+    <div class="da-card-main">本期收录 Copilot Fusion 登顶编码智能体指数、微软 FreeHand 只给模型一个 shell 的外壳、OpenAI 把 MCP 服务器挂载成文件系统的 mcpfs、Anthropic 400 人随机对照试验，以及 Goodfire 为开源权重模型配的激活探针监控。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-ai/2026-12-07-0923.html">
     <div class="da-card-date">2026-12-07 · 09:23</div>
     <div class="da-card-title">从四维球面到机器人调度，AI 产出开始附机器可核验的凭据</div>

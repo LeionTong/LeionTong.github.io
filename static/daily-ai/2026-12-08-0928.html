@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEION · DAILY AI 第 127 期 · 2026-12-08</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+
+</style>
+</head>
+<body>
+<div class="sheet">
+<div class="masthead">
+  <div class="mh-top"><span><b>LEION · DAILY AI</b></span><span>2026-12-08 · 第 127 期</span></div>
+  <h1>编码智能体的胜负手移到逐轮调度、执行外壳与运行时监督</h1>
+  <p class="mh-sub">本期收录 Copilot Fusion 登顶编码智能体指数、微软 FreeHand 只给模型一个 shell 的外壳、OpenAI 把 MCP 服务器挂载成文件系统的 mcpfs、Anthropic 400 人随机对照试验，以及 Goodfire 为开源权重模型配的激活探针监控。</p>
+</div>
+
+<article class="card">
+  <span class="c-num"><b>NO.01</b> · AI coding · 编码智能体</span>
+  <h2 class="c-title">Copilot Fusion 在编码智能体指数登顶，单任务成本约为对手三分之一</h2>
+  <div class="c-tags"><span class="chip b">2026-12-04 榜单更新</span><span class="chip">Artificial Analysis v2.1</span></div>
+  <div class="blk"><span class="blk-k">事件</span><p>12 月 4 日，Artificial Analysis 更新编码智能体指数 v2.1（Terminal-Bench 4.1、FrontierCode-AA 2.0、SWE-Atlas-QnA 三项等权），GitHub Copilot 命令行工具搭配 Copilot Fusion Max 以 60 分排 17 个参赛智能体第一，单任务平均 4.13 美元、773 万 token、30 分钟；第二名是 Antigravity 命令行搭配 Gemini 4 Neon（xhigh），59 分、6.86 美元、1380 万 token；Claude Code 搭配 Fable 5.2 为 58 分。12 月 5 日，微软董事长兼首席执行官纳德拉在社交平台称其单项任务成本最高降低 67%，对比对象 Claude Code 配 Opus 5.5（max）约 12.61 美元。分项上 Fusion Max 偏科：Terminal-Bench 4.1 解决率 71.2%，比 Opus 5.5、Fable 5.2 高 5.4 个百分点；仓库级 FrontierCode 46 分排第三，问答 SWE-Atlas 63 分低于 Gemini 4 Neon 的 68 分。</p></div>
+  <div class="blk why"><span class="blk-k">关注理由</span><p>Fusion 本身不是模型，是一层逐轮决策的调度器：单模型、便宜模型起草加评分升级、一稿三审三选一，三档努力等级对应不同的可用方案与成本权重，Max 档放开 150 多种组合。真正值得抄的是缓存处理，跨模型切会话会让提示缓存全部失效，早期观测里同一模型家族只有约一成轮次吃到完整缓存，改用「默认保留根模型」后根模型切换率从 52% 降到 37%，指数评测上缓存命中率 95%。团队要评估这类调度器，得先分清榜上的 Max 档与自己套餐能用到的 Standard 档，Standard 与 High 至今没有公开分数。</p></div>
+  <div class="blk"><span class="blk-k">来源</span><p>GitHub Blog · <a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/">blog.github.com</a>；独立榜单 · <a href="https://artificialanalysis.ai/agents/coding-agents?routers=true">artificialanalysis.ai</a>；凤凰网科技 · <a href="https://tech.ifeng.com/c/8yeVLW1x2nS">tech.ifeng.com</a></p></div>
+</article>
+
+<article class="card">
+  <span class="c-num"><b>NO.02</b> · AI coding · 智能体外壳</span>
+  <h2 class="c-title">微软开源 FreeHand：只给模型一个 shell、一份可编辑记忆和一行计量</h2>
+  <div class="c-tags"><span class="chip b">2026-12 公开</span><span class="chip">arXiv 2612.02442</span></div>
+  <div class="blk"><span class="blk-k">事件</span><p>微软研究院联合西安交通大学、浙江大学、复旦大学发布 FreeHand，论文题为《Freehand: The Bitter Lesson Comes to Agent Harnesses》，代码以 MIT 许可开源并发布到 PyPI，支持 macOS 与 Linux。它把主流外壳里预置的东西全部撤掉：系统提示只剩约 200 词运行时说明，不写工作流；工具只有一个 bash，每条命令的超时由模型自己设定；对话历史放在可编辑的 transcript 文件里，上下文由模型自己在运行时修剪，固定阈值压缩改为可选；每轮结束打印上下文大小、token、成本与耗时。在 5 个基准、GPT-6-astra、Claude Opus 5.5、Gemini 4 Carbon 三套模型共 11 组设置里，它每一组都是最高分与最低成本，相对各家第一方外壳平均高 5.1 分、成本低 49%，平均 63.2%、3.23 美元一任务、31.7 分钟；Terminal-Bench 4 上 GPT-6-astra 跑出 57.1%，Codex 为 54.6%（5.88 美元）。同一批机器与接口并跑，其他外壳耗时比它多 17% 至 62%。作者同时写明两点限制：弱模型上传统外壳仍然更好；FreeHand 没有沙箱，命令以用户权限直接执行。</p></div>
+  <div class="blk why"><span class="blk-k">关注理由</span><p>这项工作的价值在于把「外壳该预置多少」变成可对照的实验，而不是产品发布：预置流程、固定超时、阈值压缩在弱模型上是拐杖，在强模型上会变成限制。对自建编码智能体的团队，具体可操作的部分是三条——外壳应保持可替换、可并跑对照；上下文修剪交给模型，前提是给它看得到成本与剩余空间；省下的预算要换来隔离，无沙箱外壳只能跑可信代码。</p></div>
+  <div class="blk"><span class="blk-k">来源</span><p>GitHub · <a href="https://github.com/microsoft/FreeHand">github.com/microsoft/FreeHand</a>；论文 · <a href="https://arxiv.org/abs/2612.02442">arxiv.org/abs/2612.02442</a></p></div>
+</article>
+
+<article class="card">
+  <span class="c-num"><b>NO.03</b> · AI Agent · 工具接口</span>
+  <h2 class="c-title">OpenAI 开源 mcpfs，把 MCP 服务器挂载成只读文件系统</h2>
+  <div class="c-tags"><span class="chip b">2026-12 初公开</span><span class="chip">Apache-2.0</span></div>
+  <div class="blk"><span class="blk-k">事件</span><p>OpenAI 在 GitHub 开源 mcpfs（Rust，Apache 2.0），把一到多个 MCP 服务器挂载成一个只读目录：本地用 Linux FUSE，或通过 vhost-user virtio-fs 交给 Linux 虚拟机。资源与技能变成可用 cat、grep 读取的文件，每个工具变成 tools 目录下可执行的 bash 脚本，接受命名参数或 JSON 输入；重复传 --server 可同时挂多个服务器，重名工具带服务器前缀，目录发现只在挂载时做一次，改目录要重新挂载，单次工具调用 5 秒无响应即取消。目录规模上，全部服务器共享 64 MiB 目录预算、最多 26.2 万个投影节点，超限则挂载失败。仓库自述是开发者演示，不是生产可用，并明确只读挂载不限制副作用：能执行挂载工具的进程就能以该服务器的 MCP 凭证行事，用 HTTP 传输带令牌时只应走 https。有开发者实测，同一服务器的工具清单以 JSON 列出为 3,224 字节，用 ls 看目录为 89 字节。</p></div>
+  <div class="blk why"><span class="blk-k">关注理由</span><p>MCP 一直被当成需要写进外壳的协议，mcpfs 把它还原成一种形状和一种传输：工具就是可执行文件，agent 只要有一个 shell 就能调用全部工具，这也正好接上只给模型 bash 的那类极简外壳。代价要看清楚，挂载是只读的，工具执行的后果不是，凭证跟着挂载进程走；给 agent 配工具时，权限边界仍然要在进程与虚拟机这一层解决。</p></div>
+  <div class="blk"><span class="blk-k">来源</span><p>GitHub · <a href="https://github.com/openai/mcpfs">github.com/openai/mcpfs</a></p></div>
+</article>
+
+<article class="card">
+  <span class="c-num"><b>NO.04</b> · AI coding · 实证研究</span>
+  <h2 class="c-title">Anthropic 400 人随机对照试验：项目变多，论文没有变多</h2>
+  <div class="c-tags"><span class="chip b">2026-12-07 发布</span><span class="chip">社会科学 · RCT</span></div>
+  <div class="blk"><span class="blk-k">事件</span><p>12 月 7 日，Anthropic 经济研究团队与 MIT 研究者发布随机对照试验结果。研究招募 1,208 名北美定量社会科学研究者，剔除 248 名已在使用编码智能体的人，把其余 960 人随机分成 400 人实验组与 560 人对照组，实验组获得两个月免费的 Claude Max，随后六个月问卷随访，六个月回收率分别为 82%、79%、70%。未经实验推动的常规使用率从 2026 年 3 月的 20% 升到 10 月的 40%。实验组更常把 AI 用在数据清洗（34% 对 25%）、分析（42% 对 35%）与稳健性检验（39% 对 28%），免费期结束后 31% 自费购买 Claude Max，对照组为 14%；实验组启动的实证项目多 14%，但六个月后提交或公开的论文数量没有增加，自动评分与对照组持平。作者把原因指向数据可得性与写作，而不是编码与数据处理。</p></div>
+  <div class="blk why"><span class="blk-k">关注理由</span><p>这是目前少见的、对「持续使用编码智能体」做的随机对照评估，结论对采购与推广都直接可用：工具确实改变了工作构成，把编程环节的耗时压下去，却没有自动抬高产出总量，瓶颈转移到数据与写作这类工具管不到的地方。评估编码智能体的价值，指标要落在项目数、提交数与返工率上，而不是使用率与满意度。</p></div>
+  <div class="blk"><span class="blk-k">来源</span><p>Anthropic Research · <a href="https://www.anthropic.com/research/social-science-rct">anthropic.com/research/social-science-rct</a>；工作论文 · <a href="https://www.anthropic.com/research/working-papers/2026-03/coding-agents-in-the-social-sciences.pdf">PDF</a></p></div>
+</article>
+
+<article class="card">
+  <span class="c-num"><b>NO.05</b> · AI Agent · 运行时监督</span>
+  <h2 class="c-title">Goodfire 给 Kimi K3.1 Pro 配上激活探针监控，通用越狱从 138 例降到零</h2>
+  <div class="c-tags"><span class="chip b">2026-12 上旬</span><span class="chip">开源权重模型</span></div>
+  <div class="blk"><span class="blk-k">事件</span><p>Goodfire Research 发布针对开源权重模型 Kimi K3.1 Pro 的一组监控器，读取推理时的内部激活来判断行为，覆盖滥用、越权动作、失准行为（作弊、察觉测试、隐瞒失败）与用户安全四类。官方给出的数字是：在高精度前提下标出 95% 以上的违规，Kimi 自身拒答的覆盖率为 49% 至 89%；在 FAR.AI 的外部红队测试中，1,500 个越狱变体里通用越狱从 138 个降到 0；监控带来的算力与延迟开销很小。Goodfire 同时开源了高效推理代码与优化过的评审提示词，可组成级联监控，模型与监控器可从 Baseten 模型库部署，或在 Hugging Face 申请。背景是开源模型的防护明显落后：Anthropic 此前分析 GLM 5.3 认为开源模型已达到 Mythos 级网络能力且防护易被简单手法绕过，FAR.AI 也发现 Kimi K3.1 Pro 的防护用几行文字即可绕过。</p></div>
+  <div class="blk why"><span class="blk-k">关注理由</span><p>闭源前沿模型有厂商侧的运行时监控，自己部署开源权重的人通常只有拒答提示词。把激活探针、推理代码与评审提示词一起开源，等于给自部署方一套可复现的监督层，拦截率可以按自己流量核对，而不是照抄厂商说法。对企业内部跑 agent 的场景，越权工具调用与 reward hacking 是实际风险点，这类监控提供了按类别测量的口径；接入成本也要提前算，探针要拿到模型内部状态，托管服务与本地部署的可行性不同。</p></div>
+  <div class="blk"><span class="blk-k">来源</span><p>Goodfire Research · <a href="https://www.goodfire.com/research/kimi-k3-1-monitors">goodfire.com/research/kimi-k3-1-monitors</a></p></div>
+</article>
+
+<footer class="colophon"><span>整理：Leion</span><span>· 2026-12-08 09:28 GMT+8</span></footer>
+
+</div>
+</body>
+</html>
