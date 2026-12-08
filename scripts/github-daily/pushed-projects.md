@@ -248,3 +248,8 @@
 - 2026-12-07 · google/mantis · 漏洞威胁建模到复现打补丁出报告的技能集，附 ADK 参考实现
 - 2026-12-07 · sherwinvishesh/clara · 仓库内的需求看板，工单存 Markdown，人和 agent 经 MCP 共用
 - 2026-12-07 · Developing-Gamer/agent-sim · 普通 x86-64 Linux 上跑 iOS 模拟器，agent 读屏点击输入
+- 2026-12-08 · wrong-nebula/sculta · 1.7MB 纯 Rust 无头建模内核，给 agent 出 STEP/GLB 与图纸
+- 2026-12-08 · erkamyaman/rust-anything · agent 逐函数迁 Rust，录制回放判定行为一致
+- 2026-12-08 · iamajmeena/neonclipping · 本机把长视频切成带字幕 9:16 切片，替代云剪辑订阅
+- 2026-12-08 · nihui/h3-ncnn-vulkan · MiniMax-H3 视频与立体声生成的 ncnn/Vulkan 单文件实现
+- 2026-12-08 · Goblinmine/homelab-diagram · 懂端口与 VLAN 的浏览器网络拓扑编辑器，AI 经 MCP 生成

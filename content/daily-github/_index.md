@@ -6,6 +6,12 @@ title: "Daily Github"
 > 点击任意卡片，直达当期的完整图文报告（含五维评分与 30 分钟验证路径）。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-github/2026-12-08-1004.html">
+    <div class="da-card-date">2026-12-08 · 10:04</div>
+    <div class="da-card-title">专业软件的席位费正在被本机小工具顶掉</div>
+    <div class="da-card-main">本期收录 Sculta、Rust Anything、NeonClipping、h3-ncnn-vulkan 与 homelab-diagram：3D 建模、Rust 迁移、竖屏切片、视频生成与网络拓扑都放回本机，各自附上通过率、耗时或字节比对。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-github/2026-12-07-1003.html">
     <div class="da-card-date">2026-12-07 · 10:03</div>
     <div class="da-card-title">agent 的执行与交付正在拆成可单独采购的部件</div>
