@@ -6,6 +6,12 @@ title: "Daily AI"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-ai/2026-12-09-0925.html">
+    <div class="da-card-date">2026-12-09 · 09:25</div>
+    <div class="da-card-title">智能体外壳开始比成本，端侧具身出现纯视觉方案</div>
+    <div class="da-card-main">本期收录 MiniMax 开源智能体外壳 MiniMax Code、Meta 下调 Muse Ember 1.1 价格、雷鸟创新跨过百万台出货、极目天舒的纯视觉端侧大脑，以及人形机器人九项强制性国标的征求意见截止。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-ai/2026-12-08-0928.html">
     <div class="da-card-date">2026-12-08 · 09:28</div>
     <div class="da-card-title">编码智能体的胜负手移到逐轮调度、执行外壳与运行时监督</div>
