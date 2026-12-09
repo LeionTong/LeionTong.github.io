@@ -6,6 +6,12 @@ title: "Daily Github"
 > 点击任意卡片，直达当期的完整图文报告（含五维评分与 30 分钟验证路径）。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-github/2026-12-09-1000.html">
+    <div class="da-card-date">2026-12-09 · 10:00</div>
+    <div class="da-card-title">显存不够的设备正在靠运行时接住大模型</div>
+    <div class="da-card-main">本期收录 Magnitude、unkernel、CPUI、VoiceBag 与 Anvil-1：权重在显存、内存与 SSD 之间分流，Linux 内核编进浏览器，界面交给 CPU 画，语音落在手机 NPU，π0.5 在 249 美元的 Jetson 上跑到 323 毫秒。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-github/2026-12-08-1004.html">
     <div class="da-card-date">2026-12-08 · 10:04</div>
     <div class="da-card-title">专业软件的席位费正在被本机小工具顶掉</div>

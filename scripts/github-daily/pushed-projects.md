@@ -253,3 +253,8 @@
 - 2026-12-08 · iamajmeena/neonclipping · 本机把长视频切成带字幕 9:16 切片，替代云剪辑订阅
 - 2026-12-08 · nihui/h3-ncnn-vulkan · MiniMax-H3 视频与立体声生成的 ncnn/Vulkan 单文件实现
 - 2026-12-08 · Goblinmine/homelab-diagram · 懂端口与 VLAN 的浏览器网络拓扑编辑器，AI 经 MCP 生成
+- 2026-12-09 · magnitudedev/magnitude · MoE 权重按显存/内存/SSD 三层分流并按 token 预取的本机推理引擎
+- 2026-12-09 · pithings/unkernel · Linux 7.x 编成单个 wasm 模块，浏览器里 0.3 秒出 shell
+- 2026-12-09 · DEEIX-AI/cpui · 纯 CPU 渲染的 Rust 原生桌面 UI 框架，空窗口 27MB
+- 2026-12-09 · Renakoni/VoiceBag · 安卓端离线多模型 TTS 与音色克隆，走骁龙 GPU/NPU
+- 2026-12-09 · Aryan95614/anvil-rt · π0.5 的 Rust+CUDA 运行时，8GB Jetson 上 323ms 出动作
