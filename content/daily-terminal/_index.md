@@ -7,6 +7,12 @@ title: "Daily Terminal"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-terminal/2026-12-09-1034.html">
+    <div class="da-card-date">2026-12-09 · 10:34</div>
+    <div class="da-card-title">端侧语音从唤醒词扩到整链合成，墙面平板与掌上探测板跟着本地化</div>
+    <div class="da-card-main">本期四条：安卓墙面平板接进家庭自动化兼作语音卫星、桌面音色克隆工具、手机端离线 TTS 工作台、ESP32 掌上无线探测器。共同点是模型、配对与音频都不出局域网。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-terminal/2026-12-08-1036.html">
     <div class="da-card-date">2026-12-08 · 10:36</div>
     <div class="da-card-title">自建固件接管掌上导航、墨水屏阅读器与全屋本地控制</div>
