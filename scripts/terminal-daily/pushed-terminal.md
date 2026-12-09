@@ -316,3 +316,7 @@
 - 2026-12-08 · dsta022/Loop-Engineering-for-VLA · LeRobot 数据集采集与核验工具链，RGB-D 旁挂不改源数据，PolyForm Noncommercial
 - 2026-12-08 · real2worlds2real/real2worlds2real · 操作任务真机到仿真再回真机的代理式流程，仿真成功只算中间证据，MIT
 - 2026-12-08 · elvin-li/unihome · HA 里本地直连十类家电品牌的集成，多链路选优与电费统计，个人非商用许可
+- 2026-12-09 · panel-assistant/ha-integration · 安卓墙面平板接家庭自动化，兼作带唤醒词的语音卫星，集成内完成安装与修复
+- 2026-12-09 · tarpetos/mimvox · 本机音色克隆与多语配音桌面工具，60 多种语言，三平台安装包
+- 2026-12-09 · Renakoni/VoiceBag · 安卓离线多模型 TTS 与音色克隆，三运行时加高通 QNN 加速
+- 2026-12-09 · skizzophrenic/SquachWatch-CYD · ESP32 掌上无线探测器，按特征识别监控相机、拍摄眼镜与定位标签
