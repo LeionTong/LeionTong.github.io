@@ -7,6 +7,12 @@ title: "Daily Terminal"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-terminal/2026-12-10-1030.html">
+    <div class="da-card-date">2026-12-10 · 10:30</div>
+    <div class="da-card-title">触屏面板与电子纸相机走红，具身侧补上动作重定向与闭环校验</div>
+    <div class="da-card-main">本期七条：家庭自动化的 ESP32 触屏编辑器与单张电子纸相机、人形动作重定向求解器、具身智能体框架与构图数据集，以及边缘异常检测库和可嵌入的消息代理。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-terminal/2026-12-09-1034.html">
     <div class="da-card-date">2026-12-09 · 10:34</div>
     <div class="da-card-title">端侧语音从唤醒词扩到整链合成，墙面平板与掌上探测板跟着本地化</div>
