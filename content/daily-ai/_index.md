@@ -6,6 +6,12 @@ title: "Daily AI"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-ai/2026-12-10-1125.html">
+    <div class="da-card-date">2026-12-10 · 11:25</div>
+    <div class="da-card-title">大厂开始给智能体独立身份，长程机器人任务成功率仍不足两成</div>
+    <div class="da-card-main">本期收录 Google 把 Gemini agent 与 minis 推进 Workspace、OpenAI 为 dots 开通 dotmail 邮箱、微软呼吁立法约束前沿模型，以及 RoboEscape 长程机器人基准与以权重为数据的 Theta。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-ai/2026-12-09-0925.html">
     <div class="da-card-date">2026-12-09 · 09:25</div>
     <div class="da-card-title">智能体外壳开始比成本，端侧具身出现纯视觉方案</div>
