@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEION · DAILY GITHUB NO.73 — 2026-12-09</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+
+</style></head>
+<body>
+<div class="sheet">
+
+<div class="masthead">
+<div class="mh-top"><b>LEION · DAILY GITHUB</b><span>NO.73 · 2026-12-09 · 10:00 GMT+8</span></div>
+<h1>显存不够的设备正在靠运行时接住大模型</h1>
+<p class="mh-sub">本期收录 Magnitude、unkernel、CPUI、VoiceBag 与 Anvil-1：权重在显存、内存与 SSD 之间分流，Linux 内核编进浏览器，界面交给 CPU 画，语音落在手机 NPU，π0.5 在 249 美元的 Jetson 上跑到 323 毫秒。</p>
+<div class="spec-strip">
+<div class="spec-cell"><span class="spec-k">日期</span><span class="spec-v">2026-12-09</span></div>
+<div class="spec-cell"><span class="spec-k">收录</span><span class="spec-v">5 项目</span></div>
+<div class="spec-cell"><span class="spec-k">主流</span><span class="spec-v">2 条</span></div>
+<div class="spec-cell"><span class="spec-k">小众</span><span class="spec-v">3 条（设备端切口）</span></div>
+</div>
+</div>
+
+<div class="entry">
+<div class="entry-no">01</div>
+<div class="e-head">
+<h3 class="e-name">Magnitude <span>magnitudedev/magnitude</span></h3>
+<div class="e-meta">
+<span class="tag star">⭐ 13,176</span>
+<span class="tag up">近 30 天 未获取到（今日 Trending +1,026）</span>
+<span class="tag">Rust</span>
+<span class="tag">Apache-2.0</span>
+<span class="tag">最近提交 2026-12-09</span>
+</div>
+</div>
+<p class="e-line"><b>定位</b> 把 MoE 的共享层与热专家留在显存、次热放内存、其余放 NVMe，按 token 预取的本机推理引擎</p>
+<p class="e-line"><b>痛点</b> 552B 级开源 MoE 装下来 249 GB 起，普通 12–32 GB 显卡只能去租按 token 计费的 API</p>
+<p class="e-line"><b>付费</b> 引擎 Apache-2.0 免费，团队为 YC S25 公司；卖点是替代云端按量账单，付费档尚未公布</p>
+<p class="e-line"><b>规模化</b> 一份安装包覆盖 Apple Silicon、NVIDIA、AMD、Intel 与纯 CPU，用户是所有本机跑模型的开发者</p>
+<p class="e-line"><b>边际成本</b> 低，纯本地二进制，无服务端、账号与推理账单</p>
+<pre>curl -fsSL https://magnitude.dev/install.sh | sh</pre>
+<div class="risk"><b>风险与坑</b> 官方基准无第三方复现；社区实测小模型 decode 反而慢于 llama.cpp，多卡要到后续版本；模型动辄上百 GB，首次下载与磁盘占用是门槛</div>
+<div class="scores">
+    <div class="sc"><span class="sc-k">商业化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+    <div class="sc"><span class="sc-k">规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+    <div class="sc"><span class="sc-k">边际成本</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+    <div class="sc"><span class="sc-k">验证速度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+    <div class="sc"><span class="sc-k">成熟度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+</div>
+<div class="wsum">加权总分 <b>4.20</b> / 5.0</div>
+</div>
+
+<div class="entry">
+<div class="entry-no">02</div>
+<div class="e-head">
+<h3 class="e-name">unkernel <span>pithings/unkernel</span></h3>
+<div class="e-meta">
+<span class="tag star">⭐ 6,951</span>
+<span class="tag up">近 30 天 +5,868，建仓 27 天</span>
+<span class="tag">TypeScript</span>
+<span class="tag">GPL-2.0（SDK MIT）</span>
+<span class="tag">最近提交 2026-12-09</span>
+</div>
+</div>
+<p class="e-line"><b>定位</b> Linux 7.x 编成单个 wasm 模块，带真 MMU，浏览器里 0.3 秒出 Alpine shell</p>
+<p class="e-line"><b>痛点</b> 给学员或 agent 开一台隔离 Linux，要起容器或虚拟机，冷启动与运维成本都压在云端</p>
+<p class="e-line"><b>付费</b> 内核 GPL、SDK MIT，无付费档；收费位置在私有化镜像、嵌入式授权与配套支持</p>
+<p class="e-line"><b>规模化</b> 教学环境、CI 沙箱、离线演示、agent 执行环境，凡是要一次性干净 Linux 的场合都用得上</p>
+<p class="e-line"><b>边际成本</b> 低，算力在用户设备上，服务端零成本</p>
+<pre>npx unkernel --distro debian --mem 1024</pre>
+<div class="risk"><b>风险与坑</b> HN 讨论里有人质疑网络是否真在浏览器内、MMU 开销多大；单人主导、日构建版本，接口还会变；Alpine 之外的重型程序明显慢于原生</div>
+<div class="scores">
+    <div class="sc"><span class="sc-k">商业化</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+    <div class="sc"><span class="sc-k">规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+    <div class="sc"><span class="sc-k">边际成本</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+    <div class="sc"><span class="sc-k">验证速度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+    <div class="sc"><span class="sc-k">成熟度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+</div>
+<div class="wsum">加权总分 <b>3.95</b> / 5.0</div>
+</div>
+
+<div class="entry">
+<div class="entry-no">03</div>
+<div class="e-head">
+<h3 class="e-name">CPUI <span>DEEIX-AI/cpui</span></h3>
+<div class="e-meta">
+<span class="tag star">⭐ 1,664</span>
+<span class="tag up">近 30 天 +1,664，建仓 11 天</span>
+<span class="tag">Rust</span>
+<span class="tag">Apache-2.0</span>
+<span class="tag">最近提交 2026-12-08</span>
+</div>
+</div>
+<p class="e-line"><b>定位</b> 纯 CPU 渲染的 Rust 原生桌面 UI 框架，800×600 空闲窗口占 27 MB，hello 编出 2 MB 可执行文件</p>
+<p class="e-line"><b>痛点</b> Electron 空窗口就吃几百 MB 内存与一块 GPU 预算，瘦终端、工控机、自助机根本跑不动</p>
+<p class="e-line"><b>付费</b> 框架免费；替代 Qt 商业授权与 Electron 打包维护，收项目定制与咨询</p>
+<p class="e-line"><b>规模化</b> 信创终端、工控 HMI、自助设备、医疗面板，交付形态统一，都是同一套控件与主题</p>
+<p class="e-line"><b>边际成本</b> 低，编译进应用，无运行时、无许可服务器</p>
+<pre>cargo add cpui    # 控件与实时代码见 cpui.io/components</pre>
+<div class="risk"><b>风险与坑</b> 0.1.x 首发系列，40 多个控件齐但第三方生态薄；iOS 与 Android 仍是实验状态；无 GPU 渲染意味着动画与视频要另接</div>
+<div class="scores">
+    <div class="sc"><span class="sc-k">商业化</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+    <div class="sc"><span class="sc-k">规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+    <div class="sc"><span class="sc-k">边际成本</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+    <div class="sc"><span class="sc-k">验证速度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+    <div class="sc"><span class="sc-k">成熟度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+</div>
+<div class="wsum">加权总分 <b>3.80</b> / 5.0</div>
+</div>
+
+<div class="entry">
+<div class="entry-no">04</div>
+<div class="e-head">
+<h3 class="e-name">VoiceBag <span>Renakoni/VoiceBag</span></h3>
+<div class="e-meta">
+<span class="tag star">⭐ 684</span>
+<span class="tag up">近 30 天 +684，建仓 25 天</span>
+<span class="tag">Kotlin</span>
+<span class="tag">AGPL-3.0</span>
+<span class="tag">最近提交 2026-12-06</span>
+</div>
+</div>
+<p class="e-line"><b>定位</b> 安卓端离线多模型语音工作站，五秒参考音克隆音色，走骁龙 GPU 与 Hexagon NPU</p>
+<p class="e-line"><b>痛点</b> 云 TTS 按字计费、断网即废；把桌面语音模型搬到手机上要重做一整套推理后端</p>
+<p class="e-line"><b>付费</b> AGPL 免费；设备厂与 AI 玩具厂商买定制固件、模型打包与适配</p>
+<p class="e-line"><b>规模化</b> 所有骁龙安卓机，同一套运行时能复用到陪伴终端、讲解器与玩具主板</p>
+<p class="e-line"><b>边际成本</b> 低，推理全在设备侧，无云端账单</p>
+<pre>下载 v1.3.0 APK（Android 11+，arm64）：github.com/Renakoni/VoiceBag/releases/latest</pre>
+<div class="risk"><b>风险与坑</b> 只对骁龙调优，天玑机型作者直言未适配；AGPL 限制闭源分发，商用要先谈授权；单人维护，模型包各自独立下载</div>
+<div class="scores">
+    <div class="sc"><span class="sc-k">商业化</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+    <div class="sc"><span class="sc-k">规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+    <div class="sc"><span class="sc-k">边际成本</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+    <div class="sc"><span class="sc-k">验证速度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+    <div class="sc"><span class="sc-k">成熟度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+</div>
+<div class="wsum">加权总分 <b>3.80</b> / 5.0</div>
+</div>
+
+<div class="entry">
+<div class="entry-no">05</div>
+<div class="e-head">
+<h3 class="e-name">Anvil-1 <span>Aryan95614/anvil-rt</span></h3>
+<div class="e-meta">
+<span class="tag star">⭐ 156</span>
+<span class="tag up">近 30 天 未获取到，建仓 8 天</span>
+<span class="tag">Rust + CUDA</span>
+<span class="tag">MIT</span>
+<span class="tag">最近提交 2026-12-04</span>
+</div>
+</div>
+<p class="e-line"><b>定位</b> π0.5 的 Rust + CUDA 推理运行时，249 美元的 8 GB Jetson Orin Nano 上 323 ms p50 出 50 步动作</p>
+<p class="e-line"><b>痛点</b> 3.3B VLA 策略在本体上用 PyTorch 卸载跑一次要 81 秒，闭环控制根本没法用</p>
+<p class="e-line"><b>付费</b> MIT 免费；机器人厂按整机部署、算子适配与验收基准付费，替代工控 GPU 机</p>
+<p class="e-line"><b>规模化</b> 具身客户数量少、单价高，LIBERO 等公开基准可直接当验收口径</p>
+<p class="e-line"><b>边际成本</b> 低，一套 C ABI 接 ROS 2，同一二进制覆盖多档显卡</p>
+<pre>cargo build --release --manifest-path brain/rt/Cargo.toml --features cuda && ./brain/rt/target/release/brain-rt --fast doctor --device cuda</pre>
+<div class="risk"><b>风险与坑</b> 八天、单人、零 issue，issue 响应无从判断；等价性靠自建 2,000 例基准，第三方未复现；只覆盖 π0.5 一个策略，换模型要重做权重旋转</div>
+<div class="scores">
+    <div class="sc"><span class="sc-k">商业化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+    <div class="sc"><span class="sc-k">规模化</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+    <div class="sc"><span class="sc-k">边际成本</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+    <div class="sc"><span class="sc-k">验证速度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+    <div class="sc"><span class="sc-k">成熟度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+</div>
+<div class="wsum">加权总分 <b>3.85</b> / 5.0</div>
+</div>
+
+<h2>今日首选 · 组合观察 · 暂不建议碰</h2>
+
+<h3 class="sec-sub">今日首选</h3>
+<p><b>Anvil-1</b>（Aryan95614/anvil-rt）—— 它证明的是最贵那一环：机器人本体上的策略推理能不能压进 249 美元的开发板。323 ms 的中位数意味着 3 Hz 控制回路可以落地，而原先 81 秒一次的卸载方案只能做离线评估；付费方是机器人厂，验收口径现成。</p>
+
+<h3 class="sec-sub">组合观察</h3>
+<p>这五个项目没有一个在等更强的硬件，全部在改数据放在哪里、谁来画、谁来算：显存不够就把专家放 SSD，GPU 不够就让 CPU 光栅化，云端不给就用手机 NPU。共同信号是端侧交付的分界线从「模型多大」换成「运行时会不会分层」，而分层能力恰好是可工程化、可定价的那部分。</p>
+
+<h3 class="sec-sub">暂不建议碰</h3>
+<ol>
+<li><b>Decepticon</b>（BitterSecurity/Decepticon，⭐ 9,239，Apache-2.0）—— 自主渗透智能体，今日 +684 star。真实网络里误伤与责任归属没有解法，甲方采购过不了合规，团队也没有可收费的产品形态。</li>
+<li><b>larp</b>（larpcity/larp，⭐ 12,157，GPL-3.0）—— 把 Xbox Series 游戏搬到 Windows 的 D3D12 兼容层，仓库不含游戏资产。授权基础不在自己手里，一万多星换不来一份能签的合同。</li>
+</ol>
+</div>
+
+<footer class="colophon">
+<span>整理：Leion · 2026-12-09 10:00 GMT+8</span>
+<span>LEION · DAILY GITHUB · NO.73</span>
+</footer>
+
+</div>
+</body>
+</html>

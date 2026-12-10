@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEION · DAILY AI 第 122 期 2026-12-02</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="masthead">
+    <div class="mh-top">
+      <span><b>LEION · DAILY AI</b></span>
+      <span>2026-12-02 · 第 122 期</span>
+    </div>
+    <h1>科技部发布智能机器人研发伦理指引，情感交互与自主决策单列要求</h1>
+    <p class="mh-sub">《智能机器人研发伦理指引》把身份标识、人类监督与可中止控制写入一般要求，并对情感交互与高自主性研发单设条款；Cursor 桌面端改名 Grok Build 并重写 Agents Window；Copilot 代码审查改为多智能体投票与汇总；阶跃 Step 5 把输出 Token 压掉约四成；Anthropic 把下一代模型预训练推迟到一月。</p>
+  </header>
+
+  <article class="card">
+    <span class="c-num"><b>NO.01</b> · 具身智能 · 研发伦理</span>
+    <h2 class="c-title">科技部发布智能机器人研发伦理指引，要求身份标识与可中止控制</h2>
+    <div class="c-tags"><span class="chip b">科技部 11 月 30 日 17 时在官网公布，由国家科技伦理委员会人工智能伦理分委员会编制，供科研机构和科研人员参考使用</span><span class="chip">厘清智能机器人、具身智能、人—机器人交互三个概念，提出以人为本、安全可控、隐私保护、公平公正、责任担当五项基本原则</span><span class="chip">要求设置易识别的身份标识，不得隐瞒非人类属性或刻意模仿人类身份导致误认；系统须处于人类有效监督、授权与可中止控制之下，并建立控制权切换机制</span><span class="chip">情感交互类研发不得以延长使用时长、增强情感依恋作为优化目标，须设置交互退出与关系终止机制</span></div>
+    <div class="blk">
+      <span class="blk-k">事件简述</span>
+      <p>11 月 30 日 17 时，科技部官网公布《智能机器人研发伦理指引》。文件由国家科技伦理委员会人工智能伦理分委员会研究编制，供相关科研机构和科研人员参考使用，目的是防范智能机器人在研发过程中的科技伦理风险。文件先厘清智能机器人、具身智能、人—机器人交互三个概念，再提出五项基本原则：以人为本、增进福祉；安全可控、人类监督；隐私保护、最小必要；公平公正、普惠包容；责任担当、失责可溯。</p>
+      <p>一般要求覆盖合法合规与伦理审查、标识透明与人类监督、知情同意与数据合规、责任明晰与追溯问责四项。标识部分要求以显著方式表明机器人身份，不得刻意模仿人类导致误认；监督部分要求保障人类对自主决策与行为执行的必要干预和最终控制，建立人工干预与控制权切换机制，支持必要时暂停、调整或终止。使用合成数据须标注属性，不得混同真实数据或规避审查。</p>
+      <p>特殊要求锁定两类高风险研发。面向儿童、老年人、残疾人等脆弱群体或涉及情感交互的，须评估情感依恋与退出困难的风险，设置交互退出与关系终止机制，并划出红线：不得以延长使用时长、增强情感依恋作为优化目标。高自主性具身智能或发生重大变更的，须设置专门人类监督机制、明确自主决策与人工监督的权限边界，并在重大技术更新、功能扩展、自主能力提升、应用场景变化时重新开展风险评估、必要时重新审查并留存记录。</p>
+    </div>
+    <div class="blk why">
+      <span class="blk-k">关注理由</span>
+      <p>这是国内第一份针对具身智能的分层研发指引，把「人类监督」从原则落成机制：权限边界、控制权切换、可中止，都要在系统设计阶段预留接口。做陪伴、导览、零售导购一类终端的团队，条款直接约束交互设计与运营指标——在线时长与依恋强度不能再当优化目标，退出路径必须设计出来。文件属参考性指引，尚无强制力，但科技伦理审查、项目验收与政府项目申报会很快引用它作为判据。</p>
+      <p>另一层影响在研发管理。指引要求高风险研发按技术更新、功能扩展、能力提升、场景变化重新评估，这与具身模型持续学习的特性对应，意味着版本迭代要带上风险复评与记录，而不只是模型权重更新。把伦理审查委员会、记录留存与可追溯写进流程的团队，后续对接审查与投标会更省事。</p>
+    </div>
+    <div class="blk">
+      <span class="blk-k">来源</span>
+      <p>科技部 <a href="https://www.most.gov.cn/kjbgz/202611/t20261130_197735.html">most.gov.cn</a> ｜ 科技日报（专家解读）<a href="https://www.stdaily.com/web/gdxw/2026-11/30/content_621903.html">stdaily.com</a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <span class="c-num"><b>NO.02</b> · AI coding · 编程工具</span>
+    <h2 class="c-title">Cursor 桌面端改名 Grok Build，Agents Window 重写后按数百智能体并行设计</h2>
+    <div class="c-tags"><span class="chip b">11 月 30 日，SpaceX 旗下 SpaceXSI 与 Cursor 的编程产品统一到 Grok Build 品牌，Cursor 桌面应用成为 Grok Build 桌面应用</span><span class="chip">Agents Window 完全重写，重活移到独立工作线程，不再依赖 VS Code 内部实现，响应速度提升到 3 倍，面向同时管理数十到数百个智能体</span><span class="chip">终端版改用 Cursor 的 agent harness，支持 Anthropic、Google 与开放模型；/import-claude 可导入权限、环境变量、MCP 服务器与钩子</span><span class="chip">12 月 7 日起 Slack、GitHub、Linear、Jira 里的 @Cursor 改为 @Build，命令行与 API 自动化照旧</span></div>
+    <div class="blk">
+      <span class="blk-k">事件简述</span>
+      <p>11 月 30 日，Grok 官网发布《Cursor is now Grok Build》。今年 8 月 SpaceX 以 600 亿美元完成对 Cursor 的收购后，两家的编程产品正式合并成一个名字：Cursor 成为 Grok Build 桌面应用，原有的 Grok Build 终端改为 Grok Build TUI，底层换成 Cursor 的 agent harness，并加入第三方模型。产品线同时归并为 Grok（对话）、Grok Build（编程）、Grok Bot（通用知识工作）、Grok API 与 Grok Origin（以智能体为先的代码仓库）。</p>
+      <p>这一版的工程重点是重写 Agents Window。界面不再搭建在编辑器使用的 VS Code 内部实现上，耗时操作移到独立工作线程，切换长会话从数秒变成即时，按并行管理数十到数百个智能体设计，目前开放 beta。周边新增多人协作的 Projects、可分享链接的托管应用发布、Agents SDK、本地与云端的 computer use、笔记本合盖后继续运行的 SSH 智能体。终端一侧提供 code mode（把大任务拆到数百个智能体并行执行、核验后汇总成一份报告）、跨会话动态记忆、子智能体互相通信与手机端远程接管，并可用 /import-claude 导入 Claude Code 配置、/resume-claude 与 /resume-codex 续接旧会话。</p>
+    </div>
+    <div class="blk why">
+      <span class="blk-k">关注理由</span>
+      <p>编程工具的入口在收敛：一个编辑器、一个终端、一个 SDK、一个代码仓库，共用同一套 harness。对团队更实际的变化是可迁移性——配置、MCP 服务器、历史会话被当成可搬运的资产，工具选择从长期绑定变成可以随时换。竞争焦点也随之从模型分数转到谁能把多个智能体的会话管住。</p>
+      <p>界面按数百个智能体设计，意味着成本与审查压力从写代码移到看结果。并行度越高，评审与验证越容易成为瓶颈，这也是同日 Copilot 把代码审查拆成多智能体分工的同一个问题。Grok 一侧给出的答案是托管应用发布与 computer use 自检，能不能替代人工复核，要看下一季度的实际用法。</p>
+    </div>
+    <div class="blk">
+      <span class="blk-k">来源</span>
+      <p>Grok 官方公告 <a href="https://grok.com/news/cursor-is-now-grok-build">grok.com/news/cursor-is-now-grok-build</a> ｜ The Mac Observer <a href="https://www.macobserver.com/news/spacex-renames-cursor-to-grok-build-with-a-faster-interface-and-new-ai-coding-tools/">macobserver.com</a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <span class="c-num"><b>NO.03</b> · AI coding · 代码审查</span>
+    <h2 class="c-title">Copilot 代码审查改为多智能体投票与汇总，Max 档一次上 8 个审查者</h2>
+    <div class="c-tags"><span class="chip b">GitHub 11 月 30 日说明重建逻辑：单个审查智能体对某缺陷的发现率约六成，独立跑两次升到 84%，三次到 94%，成本同倍增长</span><span class="chip">三家模型混用在 ReviewBench 上按每 PR 3 美元预算，关键缺陷召回从 61.3% 升到 66.2%</span><span class="chip">Lite 为 4 个 GPT-5.6 Luna 投票，Balanced 为 3 个 GPT-6.1 Sol 加 GPT-6 Astra 汇总，Max 为 4 个 Sol、2 个 Claude Opus 5.5、2 个 Astra 由 Sol 汇总</span><span class="chip">线上实验覆盖 140 万个 PR；Lite 与 Balanced 约 4 分钟，Max 中位 12 分钟、90 分位 20 分钟，每档目标成本约为上一档 6 倍</span></div>
+    <div class="blk">
+      <span class="blk-k">事件简述</span>
+      <p>11 月 30 日，GitHub 博客公开 Copilot 代码审查的重建方法。前提是一组概率：固定提示词、模型与工具的审查智能体，对某个缺陷的发现率若为 60%，独立并行跑两次后至少有一次命中的概率为 84%，三次为 94%。同一模型跑到第三次之后收益递减，不同模型各有训练形成的盲区，混用能补上单一家族的短板。在自建的 ReviewBench 上，每 PR 3 美元预算内混用 GPT-6.1 Sol 与 Claude Opus 5.5，把关键缺陷召回从 61.3% 提到 66.2%。</p>
+      <p>多个审查者的结论用两种方式合并。投票按命中人数去重，低于阈值的发现被压制，快且便宜；智能体汇总由更强的模型逐条核对、消除重复与误报，可以打开本次未修改的文件确认上下文，质量更高但更慢更贵。文章用一段缓存过期单位写错的示例说明取舍：阈值取 1 会放行误报，取 2 能剔除误报并保住两个真缺陷，取 3 会漏掉一个真缺陷。三档的构成分别是 Lite 四个 GPT-5.6 Luna 投票、Balanced 三个 GPT-6.1 Sol 由 GPT-6 Astra 汇总、Max 四个 GPT-6.1 Sol 加两个 Claude Opus 5.5 加两个 GPT-6 Astra 再由 GPT-6.1 Sol 汇总。线上实验覆盖 140 万个拉取请求（9 月 16 日至 10 月 7 日），Max 档用 GitHub 与微软内部 3 万次评审调参。</p>
+    </div>
+    <div class="blk why">
+      <span class="blk-k">关注理由</span>
+      <p>这套结论可以搬到任何需要多智能体交叉检查的场景：在固定预算下，独立性与模型差异比单个更强的模型划算；聚合方式决定误报与漏报如何取舍，投票压噪声、汇总保召回，代价是时间与费用。阈值不能全局固定，一条发现值不值得报，取决于有没有人去读未修改的上下文。</p>
+      <p>对自建审查流水线的团队，两条硬约束来自实测：成本随档位六倍增长，耗时从 4 分钟拉到 12 分钟。这决定了它只能放在合并前的最后一道，日常迭代仍需更轻的检查。GitHub 同时透露下一步是按 PR 的不同部位分派不同审查角色，那时档位会从整体预算变成按区域分配。</p>
+    </div>
+    <div class="blk">
+      <span class="blk-k">来源</span>
+      <p>GitHub Blog <a href="https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/">github.blog</a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <span class="c-num"><b>NO.04</b> · 模型 · 智能体基座</span>
+    <h2 class="c-title">阶跃星辰 Step 5 开放，整套评测输出 Token 减少约四成、API 成本降 36%</h2>
+    <div class="c-tags"><span class="chip b">12 月 1 日发布，延续 Step 5 Preview 的稀疏 MoE 架构，总参约 600B、激活约 27B，100 万 Token 上下文</span><span class="chip">Artificial Analysis 综合智能指数 40 分（Preview 为 29 分），在已知参数低于一万亿的模型中列第一</span><span class="chip">Terminal-Bench 4.1 得 44.4%，FrontierCode-AA 2.0 较 Preview 提升一倍以上，AA-Briefcase v1.1 的 Elo 从 1421 升到 1479</span><span class="chip">单任务加权平均输出 Token 减少 53%，API 成本降低 36%，AA-Briefcase 单任务平均 Token 用量降低 47%</span></div>
+    <div class="blk">
+      <span class="blk-k">事件简述</span>
+      <p>12 月 1 日，阶跃星辰发布新一代旗舰基座模型 Step 5，此前曾以代号 HungerG 匿名上线测试。模型延续 Step 5 Preview 的稀疏 MoE 架构，总参数量约 600B、激活参数约 27B，支持 100 万 Token 上下文，针对软件工程、工具调用与专业工作流做了专项优化，官方称减少了冗余推理。Artificial Analysis 的综合智能指数为 40 分，Preview 为 29 分，在已知参数规模低于一万亿的参评模型中列第一；整套评测输出 Token 总量减少约 38%，单任务加权平均输出减少 53%，单任务加权 API 成本降低 36%。</p>
+      <p>分类评测方面，Terminal-Bench 4.1 得 44.4%，FrontierCode-AA 2.0 较 Preview 提升一倍以上，专业知识工作评测 AA-Briefcase v1.1 的 Elo 从 1421 升到 1479，单任务平均 Token 用量降低 47%。发布当日起通过阶跃开放平台、阿里云百炼、Command Code、Nous Research、OpenRouter、OpenCode、Qoder、千问办公、Step Code、腾讯云 Token Hub、TRAE、WorkBuddy 开放使用。</p>
+    </div>
+    <div class="blk why">
+      <span class="blk-k">关注理由</span>
+      <p>这一轮前沿模型的比较轴从分数转向单位任务成本。Step 5 的做法是压缩冗余推理，同一个任务少花四成 Token，对按 Token 计费的智能体流水线等于直接降价。终端与端侧场景更在意每任务耗时与调用轮次，这两项与 Token 用量同向，同样受益。</p>
+      <p>需要自己复测的地方有两处。匿名测试阶段的代号版本与正式版是否一致，要靠业务任务验证；少推理会不会牺牲长任务里的纠错轮次，也要看实际失败分布。官方给出的代码与工具调用分数已是可用水平，但离头部仍有距离，选型更适合放在成本敏感、任务边界清晰的工作流里。</p>
+    </div>
+    <div class="blk">
+      <span class="blk-k">来源</span>
+      <p>新浪财经（财联社）<a href="http://finance.sina.cn/2026-12-01/detail-inkaqzym3029557.d.html">finance.sina.cn</a> ｜ 时代周报 <a href="https://m.163.com/dy/article/LD2DI7IA0519APGA.html">163.com</a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <span class="c-num"><b>NO.05</b> · 前沿模型 · 治理节奏</span>
+    <h2 class="c-title">Anthropic 把下一代模型预训练推迟到一月，OpenAI 同日提出超级智能上限</h2>
+    <div class="c-tags"><span class="chip b">Dario Amodei 11 月 30 日发文，说明下一代模型预训练从 11 月推迟到 1 月，至少延后六周，用于加强权重安全与对齐质量</span><span class="chip">新模型越过能力前沿后的前 14 天内，不得用于改进后续模型的研究，安全与对齐工作除外</span><span class="chip">披露已修复内部系统 1.8 万余个安全问题，数十名强化学习、预训练与推理人员转入对齐与安全工作，另调百余人</span><span class="chip">OpenAI 同日发文，提出超级智能相对人类的水平设可演进上限，跨越能力阈值前须证明防护充分，并披露 9 月曾暂停最强模型训练</span></div>
+    <div class="blk">
+      <span class="blk-k">事件简述</span>
+      <p>11 月 30 日，Anthropic 首席执行官 Dario Amodei 发布《We Must Pace the Frontier, Part 2》。文中说明公司为下一代模型设定了更高的对齐与安全标准，把预训练从 11 月推迟到 1 月，至少延后六周，理由是留出时间提升模型权重的安全防护与对齐质量；若 1 月仍未达标，推迟会继续延长。同文披露已发现并修复内部系统 1.8 万余个安全问题、为最敏感的预训练搭建访问受限的算力集群，并将数十名强化学习、预训练与推理人员转入对齐、安全与监控岗位，另有百余人待转。Anthropic 还宣布一项自我约束：每个越过能力前沿的新模型训练完成后的前 14 天内，不得用于改进后续模型的研究，安全与对齐工作除外。</p>
+      <p>文章提出五项前沿立法原则：风险评估、测试与审计、具备接近员工权限的嵌入式评估员、防止完全递归自我改进的限速、对前沿节奏的控制。同日，OpenAI 发布由 Sam Altman 与 Greg Brockman 署名的《People must remain in control of the future》，提出两条原则：对超级智能相对人类智能的水平设置可演进的上限；跨越每一级能力阈值前，须证明防护措施充分。OpenAI 称 perplexity 是当前最接近模型 IQ 的近似指标，将公开其进展，并披露 9 月曾暂停最强模型的训练与评估以完成安全与防护工作。</p>
+    </div>
+    <div class="blk why">
+      <span class="blk-k">关注理由</span>
+      <p>两家在同一天给出不同的治理路径：一家写出执行机制并推迟自己的模型，另一家写出原则，未提出执行机构。对依赖前沿模型做产品的团队，六周延迟意味着下一代能力的供给时间要往后排，计划里假定的能力提升需要重算，尤其是排在一季度交付的智能体项目。</p>
+      <p>更实际的一条是 14 天窗口与能力阈值的概念正在变成厂商内部规则。模型发布与模型可用将可能分离，拿到权重或接口的时间点会晚于发布日。做评测与选型的团队需要把这类窗口写进采购与验收节奏，避免按发布会日期安排集成。</p>
+    </div>
+    <div class="blk">
+      <span class="blk-k">来源</span>
+      <p>Dario Amodei <a href="https://www.darioamodei.com/post/we-must-pace-the-frontier-part-2">darioamodei.com</a> ｜ OpenAI <a href="https://openai.com/index/people-must-remain-in-control-of-the-future/">openai.com</a></p>
+    </div>
+  </article>
+
+  <div class="tail">
+    <h2>待跟踪</h2>
+    <ol>
+      <li>伦理指引在科技伦理审查与项目验收中的引用方式，以及情感交互条款对陪伴类终端的具体约束。</li>
+      <li>Grok Build 合并后的迁移规模，/import-claude 导入的配置完整度与第三方模型可用范围。</li>
+      <li>Copilot 三档配置的第三方复测，以及按 PR 部位分派审查角色的动态审查何时上线。</li>
+      <li>Step 5 正式版与匿名测试版的一致性，长任务中的纠错轮次是否随推理压缩而减少。</li>
+      <li>Anthropic 一月预训练是否如期启动，OpenAI 公开的 perplexity 进展细到什么粒度。</li>
+    </ol>
+  </div>
+
+  <footer class="colophon">
+    <span>整理：Leion</span>
+    <span>· 2026-12-02 09:26 GMT+8</span>
+  </footer>
+</div>
+</body>
+</html>

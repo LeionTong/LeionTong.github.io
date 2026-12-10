@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEION · DAILY GITHUB NO.72 — 2026-12-08</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+
+</style></head>
+<body>
+<div class="sheet">
+
+<div class="masthead">
+<div class="mh-top"><b>LEION · DAILY GITHUB</b><span>NO.72 · 2026-12-08 · 10:04 GMT+8</span></div>
+<h1>专业软件的席位费正在被本机小工具顶掉</h1>
+<p class="mh-sub">本期收录 Sculta、Rust Anything、NeonClipping、h3-ncnn-vulkan 与 homelab-diagram：3D 建模、Rust 迁移、竖屏切片、视频生成与网络拓扑都放回本机，各自附上通过率、耗时或字节比对。</p>
+<div class="spec-strip">
+<div class="spec-cell"><span class="spec-k">日期</span><span class="spec-v">2026-12-08</span></div>
+<div class="spec-cell"><span class="spec-k">收录</span><span class="spec-v">5 项目</span></div>
+<div class="spec-cell"><span class="spec-k">主流</span><span class="spec-v">2 条</span></div>
+<div class="spec-cell"><span class="spec-k">小众</span><span class="spec-v">3 条（窄切口）</span></div>
+</div>
+</div>
+
+<div class="entry">
+<div class="entry-no">01</div>
+<div class="e-head">
+<h3 class="e-name">Sculta <span>wrong-nebula/sculta</span></h3>
+<div class="e-meta">
+<span class="tag star">⭐ 12,811</span>
+<span class="tag up">近 30 天 +12,811，建仓 6 天</span>
+<span class="tag">Rust</span>
+<span class="tag">GPL-3.0</span>
+<span class="tag">最近提交 2026-12-07</span>
+</div>
+</div>
+<p class="e-line"><b>定位</b> 给编码 agent 用的纯 Rust 无头建模内核，1.7 MB 单文件，带 CLI、WASM 与 MCP 服务</p>
+<p class="e-line"><b>痛点</b> agent 建模要先装 953 MB 的 Blender、写 bpy 脚本，跑一轮 12 个模型的评估烧掉 29 万 completion token</p>
+<p class="e-line"><b>付费</b> GPL-3.0 免费；收钱位置在批量出 STEP/3MF 的建模服务与私有化部署</p>
+<p class="e-line"><b>规模化</b> 结构件、3D 打印、游戏资产、电商建模都要参数化出件，需求跨行业</p>
+<p class="e-line"><b>边际成本</b> 低，本地二进制，不占 GPU</p>
+<pre>npx -y sculta-3d eval --strict --out flange.glb --render flange.png --draw flange.svg</pre>
+<div class="risk"><b>风险与坑</b> 入仓 6 天、v0.4.x 快速迭代，接口会变；GPL-3.0 限制闭源嵌入；曲面精度对齐 OpenCASCADE 要自测（README 自报通过率 95.5%–100%，对照 bpy 79.1%）</div>
+<div class="scores">
+<div class="sc"><span class="sc-k">商业化</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+<div class="sc"><span class="sc-k">规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+<div class="sc"><span class="sc-k">边际成本</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+<div class="sc"><span class="sc-k">验证速度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+<div class="sc"><span class="sc-k">成熟度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+</div>
+<div class="wsum">加权总分 <b>3.80</b> / 5.0</div>
+</div>
+
+<div class="entry">
+<div class="entry-no">02</div>
+<div class="e-head">
+<h3 class="e-name">Rust Anything <span>erkamyaman/rust-anything</span></h3>
+<div class="e-meta">
+<span class="tag star">⭐ 14,984</span>
+<span class="tag up">近 30 天 +14,984，建仓 22 天</span>
+<span class="tag">Rust</span>
+<span class="tag">MIT</span>
+<span class="tag">最近提交 2026-12-07</span>
+</div>
+</div>
+<p class="e-line"><b>定位</b> 让编码 agent 逐函数把应用移植到 Rust，用录制回放判定行为是否一致</p>
+<p class="e-line"><b>痛点</b> 重写变便宜之后，没人能证明新实现与原实现的输出、报错与边界行为一致</p>
+<p class="e-line"><b>付费</b> 工具 MIT 免费，官网挂迁移咨询入口；企业移植项目按人天收费</p>
+<p class="e-line"><b>规模化</b> 有 Python、TypeScript、Java 热点模块的团队都要性能迁移，方法可复制</p>
+<p class="e-line"><b>边际成本</b> 低，CLI 在本机跑，无服务端与账号体系</p>
+<pre>npm i -g rust-anything && rust-anything doctor && rust-anything go -- <原命令></pre>
+<div class="risk"><b>风险与坑</b> 结论依赖录制用例的覆盖面，未录到的路径仍会偏；22 天冲到 14.9k，热度回落待观察（README 列 Prettier 17,224/17,224 跑次字节一致）</div>
+<div class="scores">
+<div class="sc"><span class="sc-k">商业化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+<div class="sc"><span class="sc-k">规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+<div class="sc"><span class="sc-k">边际成本</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+<div class="sc"><span class="sc-k">验证速度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+<div class="sc"><span class="sc-k">成熟度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+</div>
+<div class="wsum">加权总分 <b>4.35</b> / 5.0</div>
+</div>
+
+<div class="entry">
+<div class="entry-no">03</div>
+<div class="e-head">
+<h3 class="e-name">NeonClipping <span>iamajmeena/neonclipping</span></h3>
+<div class="e-meta">
+<span class="tag star">⭐ 3,397</span>
+<span class="tag up">近 30 天 +3,397，建仓 19 天</span>
+<span class="tag">Python</span>
+<span class="tag">AGPL-3.0</span>
+<span class="tag">最近提交 2026-12-06</span>
+</div>
+</div>
+<p class="e-line"><b>定位</b> 贴一条长视频链接，本机出带字幕的 9:16 切片，全程无账号无额度</p>
+<p class="e-line"><b>痛点</b> 云端剪辑按订阅与额度收费，长直播上传还卡体积上限</p>
+<p class="e-line"><b>付费</b> AGPL-3.0 免费；代运营与剪辑工作室省下订阅费，可按条代出片</p>
+<p class="e-line"><b>规模化</b> 播客、访谈、游戏直播转短视频是通用工序，客户量大且分散</p>
+<p class="e-line"><b>边际成本</b> 低，ffmpeg 加本机 Ollama，算力成本落在用户机器</p>
+<pre>git clone https://github.com/iamajmeena/neonclipping && ./install.sh  # Windows 用 release 里的 .bat</pre>
+<div class="risk"><b>风险与坑</b> 同类拥挤，autoclip 已 22.6k 且本周新增 4.4k；AGPL 分发需评估；选段质量受本地模型影响（作者实测 85 分钟直播 97 秒出片）</div>
+<div class="scores">
+<div class="sc"><span class="sc-k">商业化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+<div class="sc"><span class="sc-k">规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+<div class="sc"><span class="sc-k">边际成本</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+<div class="sc"><span class="sc-k">验证速度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+<div class="sc"><span class="sc-k">成熟度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+</div>
+<div class="wsum">加权总分 <b>4.25</b> / 5.0</div>
+</div>
+
+<div class="entry">
+<div class="entry-no">04</div>
+<div class="e-head">
+<h3 class="e-name">h3-ncnn-vulkan <span>nihui/h3-ncnn-vulkan</span></h3>
+<div class="e-meta">
+<span class="tag star">⭐ 2,254</span>
+<span class="tag up">近 30 天 +2,254，建仓 19 天</span>
+<span class="tag">C++</span>
+<span class="tag">Apache-2.0</span>
+<span class="tag">最近提交 2026-12-05</span>
+</div>
+</div>
+<p class="e-line"><b>定位</b> MiniMax-H3 的视频加立体声生成移植到 ncnn/Vulkan，单文件可执行，不依赖 CUDA 与 PyTorch</p>
+<p class="e-line"><b>痛点</b> 云端视频生成按次计费，AMD 显卡与核显几乎没有可跑的路</p>
+<p class="e-line"><b>付费</b> Apache-2.0 免费；收钱位置是批量出片服务与 LoRA 定制</p>
+<p class="e-line"><b>规模化</b> 电商主图转视频、短视频素材需求量大，单条价值低但可批量</p>
+<p class="e-line"><b>边际成本</b> 低，消费级显卡直接跑，不产生云端调用</p>
+<pre>https://github.com/nihui/h3-ncnn-vulkan/releases  # 取 Windows ZIP，按 README 跑 832x480/124 帧</pre>
+<div class="risk"><b>风险与坑</b> 门槛在显存与内存，RTX 3060 上 DiT 每步 82.57 秒；权重需另下；画质与云端闭源模型仍有差距</div>
+<div class="scores">
+<div class="sc"><span class="sc-k">商业化</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+<div class="sc"><span class="sc-k">规模化</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+<div class="sc"><span class="sc-k">边际成本</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+<div class="sc"><span class="sc-k">验证速度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+<div class="sc"><span class="sc-k">成熟度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+</div>
+<div class="wsum">加权总分 <b>3.65</b> / 5.0</div>
+</div>
+
+<div class="entry">
+<div class="entry-no">05</div>
+<div class="e-head">
+<h3 class="e-name">homelab-diagram <span>Goblinmine/homelab-diagram</span></h3>
+<div class="e-meta">
+<span class="tag star">⭐ 2,283</span>
+<span class="tag up">近 30 天 +2,283，建仓 31 天，按全部星标计</span>
+<span class="tag">C#</span>
+<span class="tag">MIT</span>
+<span class="tag">最近提交 2026-12-06</span>
+</div>
+</div>
+<p class="e-line"><b>定位</b> 懂交换机端口、VLAN 与 Proxmox 容器的网络拓扑编辑器，跑在浏览器里</p>
+<p class="e-line"><b>痛点</b> 通用绘图工具不懂设备语义，拓扑改一次要手工挪几十个框</p>
+<p class="e-line"><b>付费</b> MIT 免费；中小企业 IT 与托管服务商替代按席位订阅的绘图工具</p>
+<p class="e-line"><b>规模化</b> 家庭实验室、中小企业、托管服务商都要维护拓扑文档，导入 CSV 即可起步</p>
+<p class="e-line"><b>边际成本</b> 低，纯前端，数据留在本地</p>
+<pre>https://goblinmine.github.io/homelab-diagram/  # 浏览器打开即用，或让 agent 经 MCP 写拓扑</pre>
+<div class="risk"><b>风险与坑</b> 个人用户付费意愿低，商业化要靠托管服务商；v0.5.0、单作者维护，长期演进待观察</div>
+<div class="scores">
+<div class="sc"><span class="sc-k">商业化</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+<div class="sc"><span class="sc-k">规模化</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+<div class="sc"><span class="sc-k">边际成本</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+<div class="sc"><span class="sc-k">验证速度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+<div class="sc"><span class="sc-k">成熟度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+</div>
+<div class="wsum">加权总分 <b>3.70</b> / 5.0</div>
+</div>
+
+
+<div class="tail">
+<h2>今日首选 · 组合观察 · 暂不建议碰</h2>
+
+<h3 class="sec-sub">今日首选</h3>
+<p><b>Rust Anything</b>（erkamyaman/rust-anything）—— 它填的是重写之后没人愿意承担的那一段：证明新旧实现行为一致。工具 MIT 免费、官网直接挂咨询入口，付费路径可见；22 天 14.9k stars、108 位贡献者，安装到出第一份对比报告不到十分钟。</p>
+
+<h3 class="sec-sub">组合观察</h3>
+<p>五条各自切走一块按席位或按次计费的功能：CAD 席位、迁移外包、剪辑订阅、云端生成、绘图工具。共同点是交付物变成了可复核的数字——通过率、字节一致的数量、秒每步、出片耗时，采购判断从看演示转向看能不能自己跑一遍。</p>
+
+<h3 class="sec-sub">暂不建议碰</h3>
+<ol>
+<li><b>larp</b>（larpcity/larp，⭐ 9,455，GPL-3.0）—— Xbox Series 到 Windows 的 D3D12 兼容层，仓库不含游戏资产，授权基础与版权风险让企业采购无法过关。</li>
+<li><b>portwatch-vi</b>（4lwayz/portwatch-vi，⭐ 8,831）—— GTA VI 能否在 PC 运行的追踪页，没有 License 即不可商用，也没有可交付的软件形态。</li>
+</ol>
+</div>
+
+<footer class="colophon">
+<span>整理：Leion · 2026-12-08 10:04 GMT+8</span>
+<span>LEION · DAILY GITHUB · NO.72</span>
+</footer>
+
+</div>
+</body>
+</html>

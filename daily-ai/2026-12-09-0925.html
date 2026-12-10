@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEION · DAILY AI 第 128 期 · 2026-12-09</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+
+</style>
+</head>
+<body>
+<div class="sheet">
+<div class="masthead">
+  <div class="mh-top"><span><b>LEION · DAILY AI</b></span><span>2026-12-09 · 第 128 期</span></div>
+  <h1>智能体外壳开始比成本，端侧具身出现纯视觉方案</h1>
+  <p class="mh-sub">本期收录 MiniMax 开源智能体外壳 MiniMax Code、Meta 下调 Muse Ember 1.1 价格、雷鸟创新跨过百万台出货、极目天舒的纯视觉端侧大脑，以及人形机器人九项强制性国标的征求意见截止。</p>
+</div>
+
+<article class="card">
+  <span class="c-num"><b>NO.01</b> · AI coding · 智能体外壳</span>
+  <h2 class="c-title">MiniMax 开源 MiniMax Code：同等得分下 token 少 57%，成本低 55%</h2>
+  <div class="c-tags"><span class="chip b">2026-12-09 发布</span><span class="chip">MIT 协议</span></div>
+  <div class="blk"><span class="blk-k">事件</span><p>12 月 9 日，MiniMax 发布智能体工具 MiniMax Code 的技术报告，核心代码以 MIT 协议开源。在覆盖软件工程、终端操作、浏览器与桌面操作、深度检索的 230 个任务上，对 8 款主流外壳按各自官方默认配置盲测，Claude Code 以 58.18% 排第一，MiniMax Code 57.59%，前六名差距在 1.31 个百分点以内，两者差异按 MiniMax 的说法统计不显著；同一底层模型下，单任务 token 消耗少 57.1%，加权成本低 55.1%。机制为 Window Freeze、Compact History、Tool Search 与 Multi-step Programs：浏览器与 Computer Use 场景用程序化工具调用，把模型请求从 132 次降到 26 次、token 从 1590 万降到 143 万；批量执行加语义差分，请求从 439 次降到 79 次、token 从 1.297 亿降到 1690 万；工具按需加载后，闲置工具几乎不占上下文，接入一项新能力的盈亏平衡点降低约 23 倍。同样机制在 M4、M3.1-Flash、DeepSeek-V4.1-Flash 上带来 1.8 到 3.5 倍效率提升。</p></div>
+  <div class="blk why"><span class="blk-k">关注理由</span><p>系统指令、工具说明与历史记录在多轮执行中被反复计费，是智能体成本的主要来源；这次给出的是一组可以复核的工程手段，代码开源可对照。自建或自托管智能体的团队值得先量三件事：每条请求携带多少重复前缀、多少工具闲置仍在计费、一次任务实际发多少次请求。另一层含义是，外壳层已经能靠调度省掉一半成本，单纯等模型降价不是唯一杠杆。</p></div>
+  <div class="blk"><span class="blk-k">来源</span><p>凤凰网科技 · <a href="https://i.ifeng.com/c/8yhviqQcLa1">i.ifeng.com</a>；观点网 · <a href="https://www.guandian.cn/article/20261209/639495.html">www.guandian.cn</a></p></div>
+</article>
+<article class="card">
+  <span class="c-num"><b>NO.02</b> · AI Agent · 模型定价</span>
+  <h2 class="c-title">Meta 推出 Muse Ember 1.1，取消长上下文溢价并下调三成价格</h2>
+  <div class="c-tags"><span class="chip b">2026-12-09 上线</span><span class="chip">试用至 12-15</span></div>
+  <div class="blk"><span class="blk-k">事件</span><p>12 月 9 日，Meta 推出轻量模型 Muse Ember 1.1，面向合同审阅、代码编写与企业智能体等日常任务。相比 11 月的 1.0，输入与输出价格下调 30%，缓存读取价格减半，并取消长上下文的额外计价；12 月 15 日前免费开放，之后定价为每百万输入 token 0.07 美元、每百万输出 0.35 美元。模型经 Muse Code 与 Meta Model API 提供，同时上线 Google Cloud、Cloudflare、Oracle、OpenCode、OpenRouter、Vercel、Box 等平台。上一代 1.0 定价为每百万输入 0.10 美元、输出 0.50 美元，提供 100 万 token 上下文，在 Artificial Analysis 综合智能指数为 36 分，与 Claude Haiku 5.5 最高档持平，单任务成本约为其三分之一。</p></div>
+  <div class="blk why"><span class="blk-k">关注理由</span><p>这次降价的着力点是长上下文的边际成本，而不是名义单价：取消溢价与缓存减半，直接改变了「为省钱反复裁剪历史」的工程取舍。多轮会话、大代码库、长文档检索这类智能体场景，成本结构决定是否保留完整记录、是否分片检索。按真实调用结构定价，也说明厂商在争夺的是高频小任务这一层，而不是榜单上的单项最高分。</p></div>
+  <div class="blk"><span class="blk-k">来源</span><p>经济通 etnet · <a href="https://www.etnet.com.hk/www/tc/us-stocks/news-article/419719/">www.etnet.com.hk</a>；CMoney · <a href="https://www.cmoney.tw/notes/note-detail.aspx?nid=1305982">www.cmoney.tw</a>；凤凰网科技 · <a href="https://tech.ifeng.com/c/8yhzNBZe3xD">tech.ifeng.com</a></p></div>
+</article>
+<article class="card">
+  <span class="c-num"><b>NO.03</b> · 终端智能 · AI 眼镜</span>
+  <h2 class="c-title">雷鸟创新完成数亿元 C 轮，智能眼镜累计出货跨过 100 万台</h2>
+  <div class="c-tags"><span class="chip b">2026-12-08 宣布</span><span class="chip">Omdia 数据</span></div>
+  <div class="blk"><span class="blk-k">事件</span><p>12 月 8 日，雷鸟创新（RayNeo）宣布完成数亿元 C 轮融资，德礼高（DE RIGO）、广发信德、香江智景参与，TCL、联通创新、容亿投资等近 10 家既有股东超额追投，公司估值达到独角兽标准。Omdia 数据显示，截至 2026 年第三季度，雷鸟智能眼镜累计出货突破 100 万台，为 Meta 之后全球第二家、中国首家达到这一规模的品牌，并连续 6 个季度居全球 AR 眼镜出货量第一，产品覆盖 40 多个国家和地区。德礼高 2025 年营收 5.20 亿欧元，旗下有 Police 等品牌及 Porsche Design、Chopard、FILA 的眼镜授权，双方将联合开发智能眼镜新品。12 月 11 日，雷鸟将发布第四代全彩 AR 显示技术，MicroLED 光引擎体积压缩至 0.15 立方厘米，比上一代缩小近 60%。Counterpoint 数据显示，2026 年上半年全球 AI 眼镜出货同比增长 263%，其中无显示产品占 96%；第三季度全球 AR 设备出货同比增长 72%，光波导产品出货占比从 2025 年第二季度的约 20% 升至 46%。</p></div>
+  <div class="blk why"><span class="blk-k">关注理由</span><p>百万台是单一品类从早期探索走向规模的分界，此前只有无屏拍摄眼镜跨过；带显示的 AR 眼镜跨过这条线，说明光波导与全彩 MicroLED 的成本曲线开始可用。传统眼镜集团入场补的是设计与全球配镜渠道，这类合作决定智能眼镜能否进入日常零售，而不只是科技产品货架。判断后续走势，看显示模组的体积、功耗与良率，以及有屏形态上 AI 功能能否形成日常使用，出货总量本身说明不了这些。</p></div>
+  <div class="blk"><span class="blk-k">来源</span><p>凤凰网财经 · <a href="https://finance.ifeng.com/c/8ygyvyPHRI2">finance.ifeng.com</a>；中国基金报 · <a href="https://www.chnfund.com/article/AR7273a1cd-e5a3-3c53-c6c8-3a256558856f">www.chnfund.com</a></p></div>
+</article>
+<article class="card">
+  <span class="c-num"><b>NO.04</b> · 具身智能 · 端侧感知</span>
+  <h2 class="c-title">极目天舒获数千万元天使轮，用 1.2 亿参数纯视觉大脑替掉测距传感器</h2>
+  <div class="c-tags"><span class="chip b">2026-12-08 宣布</span><span class="chip">成立 70 天</span></div>
+  <div class="blk"><span class="blk-k">事件</span><p>12 月 8 日，上海极目天舒（GEMTRIX）宣布获数千万元天使投资，成为资本领投、德源创投等跟投，距公司成立仅 70 天，资金用于端侧大脑模组的量产研发与模型迭代。公司由复旦大学张天资博士团队创立，路线是通用视觉大脑内核加物理技能：以 1 到 8 路普通单目相机为输入，不做高精度环境重建，在 20 瓦以内的端侧计算平台实时输出整机动作，主打零样本的跨本体、跨场景泛化。首个技能 VSIN（视觉空间智能导航）与内核合计约 1.2 亿参数，据其测算可省去激光雷达、深度相机等测距传感器及配套补盲器件，核心感知硬件成本降低 60% 至 80%。今年 10 月工博会上，搭载该方案的跑腿机器人「旦宝」在无预建图、无遥控条件下，仅凭 8 颗摄像头在动态展区自主穿行。公司称已进入量产定版与模组试制，正适配多款国产芯片，手臂与手指操作类技能同步研发。</p></div>
+  <div class="blk why"><span class="blk-k">关注理由</span><p>这条路线把成本压到感知硬件而非算力：用多目纯视觉替代测距传感器，代价是模型必须从像素直接学到几何与决策。1.2 亿参数、20 瓦以内是能装进整机的规模，也划出了端侧与云端分工的实际边界。它能否扩散要看三件事：跨本体零样本在真实场景的成功率、模组良率与国产芯片适配进度、省掉硬件后精度是否够用。</p></div>
+  <div class="blk"><span class="blk-k">来源</span><p>投资界 · <a href="https://news.pedaily.cn/202612/572968.shtml">news.pedaily.cn</a>；36氪 · <a href="https://m.36kr.com/p/4103140252796417">m.36kr.com</a></p></div>
+</article>
+<article class="card">
+  <span class="c-num"><b>NO.05</b> · 具身智能 · 标准与监管</span>
+  <h2 class="c-title">人形机器人九项强制性国标立项公示，征求意见今日截止</h2>
+  <div class="c-tags"><span class="chip b">2026-12-03 至 12-09</span><span class="chip">起草周期 18 个月</span></div>
+  <div class="blk"><span class="blk-k">事件</span><p>12 月 2 日，工信部科技司公示 9 项拟立项的人形机器人强制性国家标准，征求意见期为 12 月 3 日至 12 月 9 日，今日到期。九项分别为电气安全、机械安全、充电器安全、电磁兼容、伦理设计、密码应用技术要求、敏感个人信息保护、数据记录系统与整机管理要求，编号 GQTAQZQ0435-2026 至 0443-2026，均为新制定项目，每项起草周期 18 个月，公示未附标准正文。据新华社报道，伦理设计一项覆盖数据隐私、算法、人机交互、社会公平与责任追溯，并要求按研发、生产、运行、监管、回收做全生命周期管理；人机交互细则包括开机后持续显示机器人身份、限制过度情感陪伴、亲密身体接触须用户主动确认、情感模式可一键关闭、禁止诱导情感依赖；隐私条款要求采集前授权、私密场景自动开启保护、生物特征加密、定期清除、报废时不可逆销毁，且每台设备绑定唯一不可更改标识。整机管理一项由宇树、智元及国家地方共建人形机器人创新中心等牵头起草。此前的 11 月 16 日，工信部已发布 5 项人形机器人行业标准，覆盖训练环境、训练数据、智能化能力分级、电驱动一体化关节与灵巧手。</p></div>
+  <div class="blk why"><span class="blk-k">关注理由</span><p>这是人形机器人从推荐性行业标准走向强制性国标的起点，强制性意味着可以作为市场准入与监管依据。九项里真正影响产品定义的是伦理设计与敏感个人信息保护：身份持续可见、情感陪伴设边界、亲密接触需确认，会直接约束家用与服务类形态的交互设计。18 个月起草期意味着强制约束要到 2028 年前后才成形，现在这段窗口适合把数据留存、标识绑定、一键停机这类基础能力做进架构，而不是等到标准落地再改。</p></div>
+  <div class="blk"><span class="blk-k">来源</span><p>42HOW 机器人 · <a href="https://ai.42how.com/en/article/miit-humanoid-robot-mandatory-national-standards">ai.42how.com</a></p></div>
+</article>
+
+<footer class="colophon"><span>整理：Leion</span><span>· 2026-12-09 09:25 GMT+8</span></footer>
+
+</div>
+</body>
+</html>
