@@ -320,3 +320,10 @@
 - 2026-12-09 · tarpetos/mimvox · 本机音色克隆与多语配音桌面工具，60 多种语言，三平台安装包
 - 2026-12-09 · Renakoni/VoiceBag · 安卓离线多模型 TTS 与音色克隆，三运行时加高通 QNN 加速
 - 2026-12-09 · skizzophrenic/SquachWatch-CYD · ESP32 掌上无线探测器，按特征识别监控相机、拍摄眼镜与定位标签
+- 2026-12-10 · MaxGramser/homeassistant_espscreen · 家庭自动化整屋触屏面板编辑器，拖拽排版覆盖 2.8 到 10.1 英寸 ESP32 板
+- 2026-12-10 · kaloyaan/reframe · 一次一张的电子纸相机，树莓派零 2 W 加四英寸 Spectra 6 屏，六色抖动
+- 2026-12-10 · qiayuanl/roto · 真人动作整体重定向到 MuJoCo 人形，序列二次规划带硬约束
+- 2026-12-10 · Luban-Agents/Luban · 具身智能体框架，任务图串起规划、原子技能、校验与多尺度记忆
+- 2026-12-10 · SHAILAB-IPEC/EZCAM · 具身摄影数据集与榜单，44 万条记录加 49 个三维高斯评测场景
+- 2026-12-10 · open-edge-platform/anomalib · 工业视觉异常检测库，OpenVINO 导出直达边缘推理
+- 2026-12-10 · moscajs/aedes · 可嵌入 Node 服务的极简 MQTT 服务端，MIT，带集群与桥接方案
