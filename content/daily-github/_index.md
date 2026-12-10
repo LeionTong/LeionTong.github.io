@@ -6,6 +6,12 @@ title: "Daily Github"
 > 点击任意卡片，直达当期的完整图文报告（含五维评分与 30 分钟验证路径）。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-github/2026-12-10-1133.html">
+    <div class="da-card-date">2026-12-10 · 11:33</div>
+    <div class="da-card-title">文档、剪辑、客服与设备接入都有了可自建的实现</div>
+    <div class="da-card-main">本期收录 anydoc、wacrm、Concat、pi-webrtc 与 inspect-robots：毫秒级文档转 Markdown、自建 WhatsApp 客服台、本地 4K 剪辑、树莓派与 Jetson 相机进浏览器、机器人与仿真同口径评测。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-github/2026-12-09-1000.html">
     <div class="da-card-date">2026-12-09 · 10:00</div>
     <div class="da-card-title">显存不够的设备正在靠运行时接住大模型</div>

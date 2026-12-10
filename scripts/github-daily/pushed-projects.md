@@ -258,3 +258,8 @@
 - 2026-12-09 · DEEIX-AI/cpui · 纯 CPU 渲染的 Rust 原生桌面 UI 框架，空窗口 27MB
 - 2026-12-09 · Renakoni/VoiceBag · 安卓端离线多模型 TTS 与音色克隆，走骁龙 GPU/NPU
 - 2026-12-09 · Aryan95614/anvil-rt · π0.5 的 Rust+CUDA 运行时，8GB Jetson 上 323ms 出动作
+- 2026-12-10 · firecrawl/anydoc · Office 与 PDF 统一转 Markdown 的 Rust 库，带 node/python/wasm 绑定
+- 2026-12-10 · ArnasDon/wacrm · 自托管 WhatsApp 客服台，共享收件箱加漏斗与模板群发，MIT
+- 2026-12-10 · jub0t/Concat · 纯本地跨平台剪辑器，4K60 导出并内置 MCP 服务端
+- 2026-12-10 · mazupo/pi-webrtc · 单二进制把树莓派或 Jetson 相机推进浏览器，带控制通道
+- 2026-12-10 · robocurve/inspect-robots · 物理 AI 评测框架，策略与本体解耦，出可审计分数
