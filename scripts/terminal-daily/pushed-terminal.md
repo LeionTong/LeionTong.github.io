@@ -327,3 +327,7 @@
 - 2026-12-10 · SHAILAB-IPEC/EZCAM · 具身摄影数据集与榜单，44 万条记录加 49 个三维高斯评测场景
 - 2026-12-10 · open-edge-platform/anomalib · 工业视觉异常检测库，OpenVINO 导出直达边缘推理
 - 2026-12-10 · moscajs/aedes · 可嵌入 Node 服务的极简 MQTT 服务端，MIT，带集群与桥接方案
+- 2026-12-11 · RealDeco/xiaozhi-esphome · 小智语音整机改跑 ESPHome 的型号配置集，唤醒与管线交给家庭自动化
+- 2026-12-11 · uamphome/ikea_kallsup_voice_assistant · 宜家 Kallsup 蓝牙音箱换 ESP32-S3 主板，四层板与麦克风小板开源，MIT-0
+- 2026-12-11 · buddyh/dotdot · 二代 Echo Dot 刷 postmarketOS 后的 Rust 语音卫星，设备端本地唤醒词
+- 2026-12-11 · pullasuti/luna-clockd · 联想 Smart Clock Essential 的 Go 固件，替掉 Google Assistant 与 Cast，GPL-3.0

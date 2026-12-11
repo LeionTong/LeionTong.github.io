@@ -7,6 +7,12 @@ title: "Daily Terminal"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-terminal/2026-12-11-1110.html">
+    <div class="da-card-date">2026-12-11 · 11:10</div>
+    <div class="da-card-title">旧音箱与老闹钟被开源固件接管，语音入口退回局域网</div>
+    <div class="da-card-main">本期四条都落在语音终端：小智整机改跑 ESPHome、宜家蓝牙音箱换 ESP32-S3 主板、二代 Echo Dot 装单文件 Rust 桥、联想智能闹钟跑 Go 服务，做法一致，把原厂云服务整层换掉，唤醒与转写留在本机。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-terminal/2026-12-10-1030.html">
     <div class="da-card-date">2026-12-10 · 10:30</div>
     <div class="da-card-title">触屏面板与电子纸相机走红，具身侧补上动作重定向与闭环校验</div>
