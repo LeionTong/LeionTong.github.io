@@ -244,4 +244,8 @@
 - 2026-12-09 · RoboEscape 机器人密室基准 · 复旦清华美团自动生成可验证关卡，单房间最高 60%、多房间仅 18.8%
 - 2026-12-08 · Weight Space Labs Theta · 以 5 万个模型约 1700 亿权重 token 训练，任意网络编码进隐空间，MIT
 - 2026-12-08 · OpenAI dotmail · dots 获独立邮箱可收发外部邮件，AI 署名欧盟不可关，Plus 未开放
-- 2026-12-08 · 微软《AI Safety Can't Wait》 · 五步主张请国会 2027 上半年立法，云商需核实客户身份，agent 间 neuralese 互通
+- 2026-12-08 · 微软《AI Safety Can't Wait》 · 五步主张请国会 2027 上半年立法，云商需核实客户身份，agent 间 neuralese 互通- 2026-12-11 · 四大编程 CLI 同步迭代 · Claude Code/OpenCode/Codex/Gemini CLI 12/1–3 密集发版，Hook 边界、MCP 共享与企业守护进程管控成共同主线
+- 2026-12-11 · Proton Lumo Code 开源 · 零访问加密、本地脱敏与 lumo verify 审计日志，隐私优先的终端编码 Agent 新范式
+- 2026-12-11 · Black Forest Labs 收购 mimic robotics · 九位数欧元收购 Zurich 机器人学习公司，FLUX-mimic 视频-动作模型已在 Audi 产线验证软体操作
+- 2026-12-11 · 英国 CMA 调查 Meta WhatsApp 第三方 Agent 封锁 · 查第 II 章滥用主导地位，拟临时措施恢复接入
+- 2026-12-11 · 量子位 2026 AI 十大趋势 · Harness 开放与持续运行成基础能力，物理 AI 跨场景适配为部署关键

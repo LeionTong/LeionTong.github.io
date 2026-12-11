@@ -6,6 +6,12 @@ title: "Daily AI"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-ai/2026-12-11-0920.html">
+    <div class="da-card-date">2026-12-11 · 09:20</div>
+    <div class="da-card-title">四大编程 CLI 同周迭代 · Proton 推出隐私编码 Agent · BFL 收购 mimic 进军具身智能</div>
+    <div class="da-card-main">四大主流编程 CLI（Claude Code、OpenCode、Codex、Gemini CLI）在 12 月 1–3 日接连发布，共同指向 Hook 边界收紧、MCP 连接共享、企业级守护进程锁定——标志着 AI 编码 Agent 从「好用」进入「可管、可控、可审计」的工程化阶段。Proton 以瑞士隐私法为锚点推出开源 Lumo Code，把零访问加密、本地脱敏、审计日志做进终端 Agent 基因里，提供了除「大厂托管」之外的隐私优先范式。具身智能侧，Black Forest Labs 以九位数欧元收购 Zurich 的 mimic robotics，将 FLUX 3 视频生成骨干直接接入机器人灵巧操作与生产线部署，FLUX-mimic 已在 Audi 产线验证软体操作，视频-动作统一架构从实验室走向量产。监管层面，英国 CMA 于 12 月 9 日立案调查 Meta 利用 WhatsApp 主导地位排挤第三方 Agent，拟施加临时措施恢复接入；量子位十大趋势把「Harness 开放、持续运行成标配」列为第七项，确认智能体竞争焦点已从单次任务完成率转向长周期可靠交付。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-ai/2026-12-10-1125.html">
     <div class="da-card-date">2026-12-10 · 11:25</div>
     <div class="da-card-title">大厂开始给智能体独立身份，长程机器人任务成功率仍不足两成</div>
