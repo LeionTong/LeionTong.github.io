@@ -263,3 +263,8 @@
 - 2026-12-10 · jub0t/Concat · 纯本地跨平台剪辑器，4K60 导出并内置 MCP 服务端
 - 2026-12-10 · mazupo/pi-webrtc · 单二进制把树莓派或 Jetson 相机推进浏览器，带控制通道
 - 2026-12-10 · robocurve/inspect-robots · 物理 AI 评测框架，策略与本体解耦，出可审计分数
+- 2026-12-11 · BaaRai/ARTEX · 自托管渗透测试平台，每条发现绑定抓到的请求与响应，AGPL-3.0
+- 2026-12-11 · robbietilton/Compositor · Mac 原生修图软件，替掉 PS 订阅，开着 MCP 让智能体接画布
+- 2026-12-11 · Helldez/BigMoeOnEdge · 让 MoE 跑过内存上限的推理引擎，12GB 安卓机跑 35B-A3B
+- 2026-12-11 · tddworks/baguette · 无头驱动 iOS 模拟器、真机与安卓模拟器，一条命令起本地网页
+- 2026-12-11 · oceanbase/powercontext · 给 agent 的上下文服务，按 Scope 隔离记忆，实测 token 少三成

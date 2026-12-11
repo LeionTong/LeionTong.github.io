@@ -6,6 +6,12 @@ title: "Daily Github"
 > 点击任意卡片，直达当期的完整图文报告（含五维评分与 30 分钟验证路径）。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-github/2026-12-11-0955.html">
+    <div class="da-card-date">2026-12-11 · 09:55</div>
+    <div class="da-card-title">把订阅软件、云真机与显存上限换成本机方案</div>
+    <div class="da-card-main">本期收录 ARTEX、Compositor、Baguette、PowerContext 与 BigMoeOnEdge：自托管的渗透测试、Mac 上的原生修图软件、无头驱动苹果与安卓设备、给 agent 省 token 的上下文服务、手机上跑 35B 稀疏模型。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-github/2026-12-10-1133.html">
     <div class="da-card-date">2026-12-10 · 11:33</div>
     <div class="da-card-title">文档、剪辑、客服与设备接入都有了可自建的实现</div>
