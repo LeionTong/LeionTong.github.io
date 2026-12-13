@@ -6,6 +6,12 @@ title: "Daily Github"
 > 点击任意卡片，直达当期的完整图文报告（含五维评分与 30 分钟验证路径）。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-github/2026-12-13-1140.html">
+    <div class="da-card-date">2026-12-13 · 11:40</div>
+    <div class="da-card-title">容器、工作流、后端与智能体网关都自己维护</div>
+    <div class="da-card-main">本期收录 Kiri、FreeHand、pg_durable、Butterbase 与 AgentField：一条命令替掉 Docker Desktop 的容器运行时、只给模型一个 shell 的编码执行器、装进 Postgres 的持久化工作流、把鉴权与存储打包成一栈的自托管后端、把智能体当微服务发出去的控制面。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-github/2026-12-11-0955.html">
     <div class="da-card-date">2026-12-11 · 09:55</div>
     <div class="da-card-title">把订阅软件、云真机与显存上限换成本机方案</div>

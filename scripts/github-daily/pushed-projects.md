@@ -268,3 +268,8 @@
 - 2026-12-11 · Helldez/BigMoeOnEdge · 让 MoE 跑过内存上限的推理引擎，12GB 安卓机跑 35B-A3B
 - 2026-12-11 · tddworks/baguette · 无头驱动 iOS 模拟器、真机与安卓模拟器，一条命令起本地网页
 - 2026-12-11 · oceanbase/powercontext · 给 agent 的上下文服务，按 Scope 隔离记忆，实测 token 少三成
+- 2026-12-13 · libracoder/kiri · Rust 容器运行时，说 Docker Engine API，2.55 毫秒起容器替掉 Docker Desktop 席位
+- 2026-12-13 · microsoft/FreeHand · 只给模型一个 bash 工具与约 200 词提示的编码执行器，上下文自己裁
+- 2026-12-13 · microsoft/pg_durable · 装进 Postgres 的持久化执行扩展，SQL 步骤连图并逐段落检查点
+- 2026-12-13 · butterbase-ai/butterbase · 自托管后端平台，每应用一个 Postgres，鉴权存储函数与 AI 网关齐备
+- 2026-12-13 · Agent-Field/agentfield · 把 worker 变成带队列重试与签名记录的接口，智能体按微服务发出去
