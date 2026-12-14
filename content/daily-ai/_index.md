@@ -6,6 +6,12 @@ title: "Daily AI"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-ai/2026-12-14-0934.html">
+    <div class="da-card-date">2026-12-14 · 09:34</div>
+    <div class="da-card-title">单任务推理延至 24 小时 · 人形全身操作基准开考 · 决策模型开源</div>
+    <div class="da-card-main">OpenAI 把旗舰模型的单任务时长推到 24 小时，用成本差把长跑型编码 Agent 变成可计价的产品形态。同一周内，15 家机构联合的人形基准把评测从单项技能搬到完整工作流，前沿模型在强耦合长程任务上平均成功率只剩 3.6%，通用大模型直接充当控制器仅 4.8%。超进化智能给出的路径是让系统改进自己的研究方法，清空权重与缓存后的跨任务迁移仍有 13.38 个百分点增益，这组证据比分数上涨更有分量。Cloudflare 把 Agent 里高频的判断动作拆成可打分的开放权重接口，OpenAI 则在上海注册供应链子公司，指向设备制造与渠道。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-ai/2026-12-11-0920.html">
     <div class="da-card-date">2026-12-11 · 09:20</div>
     <div class="da-card-title">四大编程 CLI 同周迭代 · Proton 推出隐私编码 Agent · BFL 收购 mimic 进军具身智能</div>

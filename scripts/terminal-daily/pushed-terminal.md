@@ -331,3 +331,11 @@
 - 2026-12-11 · uamphome/ikea_kallsup_voice_assistant · 宜家 Kallsup 蓝牙音箱换 ESP32-S3 主板，四层板与麦克风小板开源，MIT-0
 - 2026-12-11 · buddyh/dotdot · 二代 Echo Dot 刷 postmarketOS 后的 Rust 语音卫星，设备端本地唤醒词
 - 2026-12-11 · pullasuti/luna-clockd · 联想 Smart Clock Essential 的 Go 固件，替掉 Google Assistant 与 Cast，GPL-3.0
+- 2026-12-12 · fatedier/frp · 本地服务器经 NAT 或防火墙暴露到外网的轻量级反向代理，Apache-2.0
+- 2026-12-12 · arendst/Tasmota · ESP8266 与 ESP32 设备固件，网页配置、空中更新与本地多协议控制，GPL-3.0
+- 2026-12-12 · espressif/esp-idf · Espressif 芯片官方开发框架，硬件抽象层、软件开发包与工具链，Apache-2.0
+- 2026-12-12 · zephyrproject-rtos/zephyr · 跨架构新一代实时操作系统，适配多种硬件平台，Apache-2.0
+- 2026-12-12 · ciromattia/kcc · 电子书阅读器漫画与小说转换工具，常见格式转为阅读器版本，ISC
+- 2026-12-12 · ZlibraryKO/zlibrary.koplugin · KOReader 的 Z-Library 插件仓库，AGPL-3.0
+- 2026-12-12 · usetrmnl/terminus · TRMNL 旗舰 BYOS 应用仓库，服务于 TRMNL 电子纸设备，MIT
+- 2026-12-12 · MetaCircleAI/supermimic-speedrun · 单张 H100 训练人形动作追踪的速度对标，SuperMimic 与 BONES-SEED，Apache-2.0

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEION · DAILY AI 第 131 期 · 2026-12-14</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+<header class="masthead">
+<div class="mh-top"><b>LEION · DAILY AI</b><span>2026-12-14 · 第 131 期</span></div>
+<h1>单任务推理延至 24 小时 · 人形全身操作基准开考 · 决策模型开源</h1>
+<p class="mh-sub">GPT-6.3 Astra 把单任务推理拉到 24 小时，单任务成本约为同级旗舰的十一分之一；15 家机构联合的 HumanoidDojo 显示前沿模型全身操作成功率不足 5%；Cloudflare 以 Apache 2.0 放出决策模型 Clef 2。</p>
+</header>
+
+<div class="spec-strip">
+<div class="spec-cell"><span class="spec-k">期次</span><span class="spec-v">第 131 期</span></div>
+<div class="spec-cell"><span class="spec-k">日期</span><span class="spec-v">2026-12-14</span></div>
+<div class="spec-cell"><span class="spec-k">条目</span><span class="spec-v">5 条</span></div>
+<div class="spec-cell"><span class="spec-k">重点方向</span><span class="spec-v">AI Coding / Agent / 具身智能</span></div>
+</div>
+
+<div class="lede">
+<h2 class="lede-title">本期主线：长时推理与全身操作两条线同时压向真实交付</h2>
+<p>OpenAI 把旗舰模型的单任务时长推到 24 小时，用成本差把长跑型编码 Agent 变成可计价的产品形态。同一周内，15 家机构联合的人形基准把评测从单项技能搬到完整工作流，前沿模型在强耦合长程任务上平均成功率只剩 3.6%，通用大模型直接充当控制器仅 4.8%。超进化智能给出的路径是让系统改进自己的研究方法，清空权重与缓存后的跨任务迁移仍有 13.38 个百分点增益，这组证据比分数上涨更有分量。Cloudflare 把 Agent 里高频的判断动作拆成可打分的开放权重接口，OpenAI 则在上海注册供应链子公司，指向设备制造与渠道。</p>
+</div>
+
+<div class="sec-head"><span class="n">精选</span><span class="t">今日动态</span></div>
+
+<div class="card">
+<span class="c-num"><b>1.</b></span>
+<h2 class="c-title">OpenAI 发布 GPT-6.3 Astra：持久推理单任务可跑 24 小时，价格与上代持平</h2>
+<div class="c-tags"><span class="chip b">AI Coding</span><span class="chip">长时任务</span><span class="chip">多模态</span><span class="chip">OpenAI</span></div>
+<div class="blk"><span class="blk-k">事件</span><p>OpenAI 于 12 月 11 日发布旗舰模型 <strong>GPT-6.3 Astra</strong>，在 ChatGPT、Codex 与 API（模型名 <code>gpt-6.3-astra</code>）同步上线，上下文长度 <strong>1,050,000 token</strong>（最大输入 922K、最大输出 128K），知识截止 2026 年 5 月 18 日，推理档位五级。核心变化是 <strong>持久推理</strong>：单任务最长可连续工作 24 小时，自动质疑自身假设并用每次尝试的结果改进下一次，启用时省略推理档位参数，入口在 Codex 设置与 Responses API。OpenAI 自报 Terminal-Bench 4.1 得分 <strong>67.3%</strong>（Claude Opus 5.5 与 Fable 5.2 均为 65.8%），单任务成本 <strong>4.40 美元</strong>，Fable 5.2 为 49.98 美元；持久模式在数学研究题上 78.5%（最高推理档 67.3%），KernelGen 1P 76.5%（60.8%）。定价维持 8 美元输入 / 40 美元输出每百万 token，缓存输入 0.40 美元，超过 272K 输入的长上下文费率翻倍；Plus、Pro、Business 用户在同等套餐下的可用量为 6.2 的三倍。它在 AA Intelligence Index 上以 64.0 落后 Fable 5.2 的 64.8，FrontierCode-AA 2.0 以 48.4% 落后 48.8%。</p></div>
+<div class="blk"><span class="blk-k">关注理由</span><p>编码 Agent 的竞争点从单轮正确率转向长时任务的自我校验与重试预算。24 小时持久推理把「派单一次、隔夜交付」变成可计价的产品形态，配套的每任务成本差（约十一分之一）决定长跑型 Agent 能否算得过账。所有数字均为 OpenAI 自报，等第三方复测再作定论。另需注意该模型只走 OpenAI 云端，闭源权重，不能自托管或量化部署。</p></div>
+<div class="blk"><span class="blk-k">来源</span><p><a href="https://www.jiqizhixin.com/articles/2026-12-12" target="_blank">机器之心：刚刚，OpenAI 发布 GPT-6.3 Astra，首次原生理解音视频（2026-12-12）</a><br><a href="https://www.marktechpost.com/2026/12/12/openai-gpt-6-3-astra-release/" target="_blank">MarkTechPost：OpenAI Releases GPT-6.3 Astra, 67.3% on Terminal-Bench 4.1 at Same Price（2026-12-12）</a></p></div>
+</div>
+
+<div class="card">
+<span class="c-num"><b>2.</b></span>
+<h2 class="c-title">HumanoidDojo 全身移动操作基准发布：前沿模型在真实工作流上成功率不足 5%</h2>
+<div class="c-tags"><span class="chip b">具身智能</span><span class="chip">评测基准</span><span class="chip">全身控制</span><span class="chip">灵巧操作</span></div>
+<div class="blk"><span class="blk-k">事件</span><p>哈尔滨工业大学（深圳）杨朔团队牵头，联合鹏城实验室、清华大学、上海交通大学、中国科学技术大学、帝国理工学院等 <strong>15 家</strong>高校与科研机构发布 <strong>HumanoidDojo</strong>，覆盖公寓（138.2 平方米、5 间房 8 个功能区）、办公、零售、工业四类场景共 <strong>40 项</strong>端到端工作流，按基础移动操作、扩展移动操作、强耦合长程移动操作三档划分；另设 20 自由度五指灵巧手模块、8 项触觉任务与 4 项真机任务。基准提供 2,800 条全身 VR 遥操作轨迹，52 项仿真任务拆成 <strong>164 个可验证阶段</strong>，按难度与重要性双维度加权，任务失败仍保留已完成的阶段分。实测 <strong>GPT-6-Astra-High 平均成功率 4.8%</strong>，人形专用基础模型 Ψ0 为 12.0%，表现最好的 Xiaomi-Robotics-1 也仅 <strong>30.8%</strong>；六个 VLA/WAM 模型在三档任务上的平均成功率依次为 28.9%、18.4%、<strong>3.6%</strong>；真机四项任务最高 20.0%，GR00T N1.7 为 0%。引入触觉后 Dex3-1 从 8.1% 升到 9.6%，20 自由度五指手反而从 17.9% 降到 11.9%。</p></div>
+<div class="blk"><span class="blk-k">关注理由</span><p>把评测从单项技能搬到环环相扣的完整流程之后，暴露的短板是长程因果依赖与全身协调的耦合：前一步的握持姿态直接约束后一步的可行性，原子技能线性叠加测不出这类连锁误差。通用大模型直接充当控制器分数极低，说明通用推理能力无法替代底层全身控制。触觉不是自动增益，感知接入必须与控制策略一起设计。对做机器人产品定义与验收的团队，这套阶段拆解可直接当检查清单使用，论文、代码与数据集均已公开。</p></div>
+<div class="blk"><span class="blk-k">来源</span><p><a href="https://www.jiqizhixin.com/articles/2026-12-14-2" target="_blank">机器之心：Astra 成功率不足 5%，人形机器人迎来全身操作硬核大考（2026-12-14）</a><br><a href="https://humanoiddojo.github.io/" target="_blank">HumanoidDojo 项目主页与榜单</a></p></div>
+</div>
+
+<div class="card">
+<span class="c-num"><b>3.</b></span>
+<h2 class="c-title">超进化智能发布 M-RSI 自进化研究系统，跨任务迁移增益超过闭源旗舰组合</h2>
+<div class="c-tags"><span class="chip b">AI Agent</span><span class="chip">递归自我改进</span><span class="chip">评测基准</span><span class="chip">开源</span></div>
+<div class="blk"><span class="blk-k">事件</span><p>前上海人工智能实验室大模型中心负责人陈恺创办的超进化智能（Hypervolve）发布 <strong>M-RSI</strong> 范式与工业级自进化研究系统，同步开源自进化评测基准 <strong>RSI-Compass</strong>。方法上把内循环（改进下游模型或任务框架）与外循环（改进研究方法本身）严格隔离，同起点同预算独立复评，平台托管盲测数据与评分逻辑，系统可以改自己做研究的方式但不能改裁定规则。累计 <strong>1,428 GPU 小时</strong>、26 条实验线、96 版权重，自主训出 40 亿参数多模态决策模型 <strong>Samara-4B</strong>，在 Decision Index 上文本 70.04、视觉 78.22；自主设计的快慢双脑框架把深度检索任务成本从 5.284 美元压到 <strong>0.048 美元</strong>（提速 28.8 倍），网页批量改价从 2.209 美元降到 0.446 美元并修正了漏改。蛋白质突变适应性任务上 18 小时演进 20 代，留出集从 61.43% 升到 71.89%；清空前 20 代全部权重与数据缓存后，跨任务迁移从 37.57% 升到 <strong>50.95%</strong>（+13.38 个百分点），高于同基准的 GPT-6.2 Sol/Codex 47.06% 与 Claude Opus 5.5/Claude Code 47.31%。</p></div>
+<div class="blk"><span class="blk-k">关注理由</span><p>区分「任务分数上涨」与「研究能力上涨」的方法值得直接借用：同起点同预算复评、盲测物理隔离、晋升门控淘汰硬编码任务特征与缓存源产物。清空产物后仍有增益那一组是核心证据，说明能力来自研究方法本身。把研究能力显式拆成模型、Agent、工作流、工具、技能、提示词、钩子、记忆、上下文管理九类组件，也给出了自建 Agent 平台可操作的改造面。基准本身覆盖 10 项成对迁移任务，可用来筛掉只在原任务上刷分的系统。</p></div>
+<div class="blk"><span class="blk-k">来源</span><p><a href="https://www.jiqizhixin.com/articles/2026-12-14" target="_blank">机器之心：AI 自己训模型、造 Harness，20 代进化后反超 GPT 和 Claude（2026-12-14）</a><br><a href="https://hypervolve.ai/research" target="_blank">Hypervolve 研究项目主页</a></p></div>
+</div>
+
+<div class="card">
+<span class="c-num"><b>4.</b></span>
+<h2 class="c-title">Cloudflare 以 Apache 2.0 放出 Clef 2 决策模型，把 Agent 判断变成概率输出</h2>
+<div class="c-tags"><span class="chip b">Agent 基建</span><span class="chip">开放权重</span><span class="chip">端侧部署</span><span class="chip">Cloudflare</span></div>
+<div class="blk"><span class="blk-k">事件</span><p>Cloudflare 发布第二代开放权重决策模型 <strong>Clef 2</strong>，Apache 2.0 许可，权重在 Hugging Face，已在 Workers AI 以 <code>@cf/cloudflare/clef-2</code> 上线。总参数 <strong>57B</strong>，主干为 Qwen4-35B-A3B 混合专家模型（BF16，含视觉编码器），激活参数未披露。它不做自由生成：接收状态（文本、JSON 或图片）与类型化问题，一次前向为每个问题的全部候选选项打分并返回概率，问题类型含是/否、单选与评分，单次请求最多 64 个问题。Workers AI 上下文 65,536 token，输入 <strong>0.24 美元每百万 token</strong>、输出不计费；可用 Transformers、vLLM 或 Docker 本地自托管，社区已有量化版本。Cloudflare 自评 12 项决策基准中 9 项第一，PhishNChips 准确率 99.8 对 Baseten Bison 1 的 98.1；弱点在工具检索，ToolRet nDCG@10 为 65.3，落后 Bison 1 的 72.9 与初代 Clef 的 69.1。</p></div>
+<div class="blk"><span class="blk-k">关注理由</span><p>Agent 运行时里大量判断是离散的：是否继续、选哪个工具、走哪条分支。用生成式模型做这类判断既贵又不稳定，改成可打分的决策接口后代码可以直接分支，也便于做阈值与回退。开放权重意味着可以部署到私有环境与边缘设备，与本栏目关注的端侧决策层契合。弱项集中在工具检索，说明它适合做分类与门控，不适合替代检索排序。</p></div>
+<div class="blk"><span class="blk-k">来源</span><p><a href="https://www.marktechpost.com/2026/12/12/cloudflare-clef-2-decision-model-workers-ai/" target="_blank">MarkTechPost：Cloudflare Releases Clef 2, an Open-Weight Decision Model on Workers AI（2026-12-12）</a><br><a href="https://huggingface.co/Cloudflare/clef-2" target="_blank">Hugging Face：Cloudflare/clef-2 权重</a></p></div>
+</div>
+
+<div class="card">
+<span class="c-num"><b>5.</b></span>
+<h2 class="c-title">OpenAI 在上海注册供应链子公司，指向消费级硬件的制造与渠道</h2>
+<div class="c-tags"><span class="chip b">终端智能</span><span class="chip">AI 硬件</span><span class="chip">供应链</span><span class="chip">OpenAI</span></div>
+<div class="blk"><span class="blk-k">事件</span><p>多家媒体报道，OpenAI 在中国成立首家子公司「<strong>奥链（上海）供应链管理有限公司</strong>」，今年 10 月 12 日在上海自贸试验区注册，由美国 <strong>OAI International, Inc.</strong> 100% 控股，申报业务包括软件开发、工业设计以及电子产品与机械销售。该公司面向消费电子领域，与现有大模型业务分开。背景是 OpenAI 于 2025 年以 65 亿美元收购前苹果首席设计师乔纳森·艾维创立的硬件公司 io，此前有报道称其与立讯精密、歌尔股份等合作组装移动 AI 设备。首款消费级硬件尚未正式发布，官方未公布外观或渲染图，形态传闻集中在无大屏便携挂件与桌面环境感知终端两类，传感器方向为多麦克风波束成形阵列加低功耗广角摄像头，算力依赖云端模型与端侧低功耗 NPU 协同。</p></div>
+<div class="blk"><span class="blk-k">关注理由</span><p>供应链子公司是硬件从设计走向量产的必经环节，申报范围含工业设计与电子机械销售，指向模具、结构、生产与渠道的实体工作。对终端智能赛道的含义是入口之争会同时发生在模型能力、设备形态与制造交付三处，缺一项都推不到量产。形态与传感器配置目前均为供应链与媒体推测，等官方发布会再确认。</p></div>
+<div class="blk"><span class="blk-k">来源</span><p><a href="https://www.jiqizhixin.com/articles/2026-12-12-3" target="_blank">机器之心：OpenAI 设立首家中国子公司（2026-12-12）</a></p></div>
+</div>
+
+<div class="colophon">
+整理：Leion · 2026-12-14 09:34 GMT+8
+</div>
+</div>
+</body>
+</html>

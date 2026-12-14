@@ -7,6 +7,12 @@ title: "Daily Terminal"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-terminal/2026-12-12-1655.html">
+    <div class="da-card-date">2026-12-12 · 16:55</div>
+    <div class="da-card-title">本期精选：墨水屏、具身机器人、服务端配套三大方向开源项目</div>
+    <div class="da-card-main">本期收录 frp 快捷远程代理、Tasmota 自托管固件、Espressif 官方 IoT 开发框架、Zephyr RTOS、kcc 电子书转换工具、KOReader 插件、TRMNL ePaper 固件、SuperMimic 人形动作追踪等优质开源项目，覆盖智能屏显示、具身小硬件与服务端配套三扇区。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-terminal/2026-12-11-1110.html">
     <div class="da-card-date">2026-12-11 · 11:10</div>
     <div class="da-card-title">旧音箱与老闹钟被开源固件接管，语音入口退回局域网</div>
