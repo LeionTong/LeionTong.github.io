@@ -7,6 +7,12 @@ title: "Daily Terminal"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-terminal/2026-12-14-1044.html">
+    <div class="da-card-date">2026-12-14 · 10:44</div>
+    <div class="da-card-title">老人陪聊盒子、手表屏幕改装与机械臂击球</div>
+    <div class="da-card-main">本期收录端侧语音识别引擎、ESP32-S3 老人陪聊盒子、彩色内存像素手表固件、安卓手表短剧客户端与机械臂乒乓球策略五条，扇区覆盖语音终端、穿戴与桌面机器人。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-terminal/2026-12-12-1655.html">
     <div class="da-card-date">2026-12-12 · 16:55</div>
     <div class="da-card-title">本期精选：墨水屏、具身机器人、服务端配套三大方向开源项目</div>

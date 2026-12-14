@@ -339,3 +339,8 @@
 - 2026-12-12 · ZlibraryKO/zlibrary.koplugin · KOReader 的 Z-Library 插件仓库，AGPL-3.0
 - 2026-12-12 · usetrmnl/terminus · TRMNL 旗舰 BYOS 应用仓库，服务于 TRMNL 电子纸设备，MIT
 - 2026-12-12 · MetaCircleAI/supermimic-speedrun · 单张 H100 训练人形动作追踪的速度对标，SuperMimic 与 BONES-SEED，Apache-2.0
+- 2026-12-14 · spelabs-ai/tstt · C99 离线语音识别引擎，230–310 KB 只依赖 libc，可编 WebAssembly，MIT
+- 2026-12-14 · runliu2me/wozaine · ESP32-S3 老人陪聊盒子，单键对话 + 克隆声音 + 往事成书 + 日报，MIT
+- 2026-12-14 · lorah2262-ops/ollee-mip · Ollee 手表换 JDI 彩色内存像素屏与卡西欧表壳，31 表盘 + 网页刷机
+- 2026-12-14 · jiabenguiyin/hongguo-watch · 安卓手表红果短剧非官方客户端，离线弹幕与五档清晰度，GPL-3.0
+- 2026-12-14 · Yakamoz-27/rebot-b601-pingpong · reBot B601-RS 换球拍做托球与弹球，Isaac Lab 训练 MuJoCo 可跑
