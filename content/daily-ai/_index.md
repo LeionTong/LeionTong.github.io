@@ -6,6 +6,12 @@ title: "Daily AI"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-ai/2026-12-15-0923.html">
+    <div class="da-card-date">2026-12-15 · 09:23</div>
+    <div class="da-card-title">Copilot 一天退掉六款模型，编码 Agent 开始重写自己的仓库</div>
+    <div class="da-card-main">模型退场与仓库重写同时改写了编码 Agent 的成本结构 一次退役六款模型，把「选型」从能力比较变成账单比较：接替关系里最贵的翻一倍，最便宜的降到十分之一。同一周 NVIDIA 给出另一条改成本的路——让 Agent 把仓库本身重写成更小的版本，靠冻结测试挡住改考题的诱惑。渠道侧，Meta 把通用助手请出 WhatsApp，消息应用这种入口的规则由平台单方面决定。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-ai/2026-12-14-0934.html">
     <div class="da-card-date">2026-12-14 · 09:34</div>
     <div class="da-card-title">单任务推理延至 24 小时 · 人形全身操作基准开考 · 决策模型开源</div>
