@@ -255,3 +255,8 @@
 - 2026-12-14 · 超进化智能 M-RSI 自进化系统 · 1,428 GPU 小时训出 Samara-4B，清空权重后跨任务迁移 37.57%→50.95%，开源 RSI-Compass
 - 2026-12-14 · Cloudflare Clef 2 决策模型 · Apache 2.0、57B、返回概率不做生成，12 项决策基准赢 9 项，0.24 美元每百万输入 token
 - 2026-12-14 · OpenAI 上海供应链子公司 · 奥链（上海）由 OAI International 全资，业务含工业设计与电子机械销售，指向消费级硬件量产
+- 2026-12-15 · GitHub Copilot 六模型退役生效 · 12-14 起下线 Fable 5/Haiku 4.5/Gemini 3.8 Flash/Gemini 4 Argon/Grok 4.6/Kimi K3，Hydrogen 接替且单价从 0.75 涨到 1.5 美元每百万输入 token
+- 2026-12-15 · Meta 禁止通用 AI 助手接入 WhatsApp · 12-14 起生效含自家 Muse，Instinct 转电话短信 RCS Signal Telegram
+- 2026-12-15 · NVIDIA Nanolize · 编码 Agent 依行为规格从零重写仓库，9 个 Python 仓库 token 降 45.3%，写码与出题 Agent 相互隔离、测试冻结
+- 2026-12-15 · AI Hulud 供应链攻击 · 窃取令牌向约 385 个仓库写入 Agent 配置与钩子，约 50 个账号被劫持，打开文件夹即执行 7MB 窃密器
+- 2026-12-15 · 小米 AI 眼镜 Pro 眼动追踪 · 鼻托双红外 LED 加双高速镜头，1 米注视误差小于 1.5 度，视线指向即问、虹膜核验支付
