@@ -7,6 +7,12 @@ title: "Daily Terminal"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-terminal/2026-12-15-1030.html">
+    <div class="da-card-date">2026-12-15 · 10:30</div>
+    <div class="da-card-title">墨水屏仪表盘、ESP32 无线人体感知与迷你主机上的视觉动作模型</div>
+    <div class="da-card-main">本期收录两块墨水屏显示软件、两套在真机上跑视觉动作模型的框架、一套设备固件生成框架与一套 Wi-Fi 人体感知平台，扇区覆盖智能屏显示、具身与服务端配套。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-terminal/2026-12-14-1044.html">
     <div class="da-card-date">2026-12-14 · 10:44</div>
     <div class="da-card-title">老人陪聊盒子、手表屏幕改装与机械臂击球</div>
