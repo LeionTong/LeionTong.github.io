@@ -1,11 +1,3 @@
-- 2026-10-15 · crosspoint-reader/crosspoint-reader · 开源电子书阅读器固件，Xteink 等墨水屏硬件的可复刻整机体验
-- 2026-10-15 · OpenEPaperLink/OpenEPaperLink · 电子价签改低功耗墨水屏节点，私有 AP 统一刷新（CC BY-NC-SA）
-- 2026-10-15 · CloudZao/Metalio-E-INK4-Plus · 4.7 寸开源墨水屏整机，带语音与云端 AI 交互
-- 2026-10-15 · dimensionalOS/dimos · 物理空间 Agent 运行时，自然语言指挥人形/四足/无人机
-- 2026-10-15 · enactic/openarm · 全开源人形机械臂，接触密集型物理 AI 研究部署
-- 2026-10-15 · KingKongRobotics/jumper · 开源螃蟹机器人，两周 2679 星
-- 2026-10-15 · OHF-Voice/linux-voice-assistant · Linux 上的 Home Assistant 语音卫星（ESPHome 协议）
-- 2026-10-15 · Gamer92000/echo-dot-assist · Echo Dot 改本地 HA 语音卫星，保留原厂麦克风与唤醒词
 - 2026-10-16 · Open-Smartwatch/open-smartwatch-os · ESP32 开源手表操作系统，系统/表盘/刷机工具成链
 - 2026-10-16 · jamro/tiny-engineer · 桌面小机器人，把编码助手的运行状态做成动作
 - 2026-10-16 · LuwuDynamics/xgoduck_hardware · 3D 打印双足机器鸭（Arduino UNO Q + 15 舵机）
@@ -344,3 +336,9 @@
 - 2026-12-14 · lorah2262-ops/ollee-mip · Ollee 手表换 JDI 彩色内存像素屏与卡西欧表壳，31 表盘 + 网页刷机
 - 2026-12-14 · jiabenguiyin/hongguo-watch · 安卓手表红果短剧非官方客户端，离线弹幕与五档清晰度，GPL-3.0
 - 2026-12-14 · Yakamoz-27/rebot-b601-pingpong · reBot B601-RS 换球拍做托球与弹球，Isaac Lab 训练 MuJoCo 可跑
+- 2026-12-15 · aceinnolab/Inkycal · 树莓派水墨屏仪表盘框架，模块拼页加网页配置生成器，v3 整机在售
+- 2026-12-15 · Fluddel94/InkTavla · TRMNL 7.5 寸 DIY 套件固件，公交天气日历全在片内渲染，GPL-3.0
+- 2026-12-15 · Aryan95614/anvil-rt · Rust 加自写 CUDA 内核跑 π0.5，8GB Jetson Orin Nano 双相机 323 ms
+- 2026-12-15 · chenyizhi123/Zeta0 · 宇树 G1 世界动作模型，预测 29 关节 0.6 秒后位姿，开源 739 回合真机数据
+- 2026-12-15 · esphome/esphome · YAML 描述 ESP 系列固件生成与远程控制，MIT 与 GPL 混合授权
+- 2026-12-15 · francescopace/espectre · ESP32 用 Wi-Fi 信道状态做人体移动感知，GPL 与商业授权双轨
