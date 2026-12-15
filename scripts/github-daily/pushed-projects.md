@@ -1,8 +1,3 @@
-- 2026-10-15 · Niko1221/Strata · 消费级 PC 一键跑 Qwen3.8-Flash-Next 125B 的本地推理引擎
-- 2026-10-15 · NandhaKishorM/laya · 33ms 单次前向的 System-1 决策引擎，替代 LLM 做分类与评分
-- 2026-10-15 · datalab-to/indra · 100 万参数纯 CPU OCR，49 页/秒输出 markdown 与带框 JSON
-- 2026-10-15 · TypeLLM/TypeLLM · 给自回归模型加类型安全生成，按 schema 约束的结构化输出
-- 2026-10-15 · Continuum-AI-Corp/scuttle · 敏感日志的混合后量子加密层，只写不可读
 - 2026-10-16 · earthtojake/text-to-cad · 给 coding agent 装 CAD 能力，一句话生成可编辑的参数化模型与 STEP 文件
 - 2026-10-16 · yetone/magpie · 本机网关+菜单栏，把 Claude Code/Codex 指到任意模型，额度用完自动换账号
 - 2026-10-16 · 0xShug0/audio.cpp · 基于 ggml 的纯 C++ 音频推理运行时，一个引擎跑 TTS/ASR/VAD/声线转换
@@ -273,3 +268,8 @@
 - 2026-12-13 · microsoft/pg_durable · 装进 Postgres 的持久化执行扩展，SQL 步骤连图并逐段落检查点
 - 2026-12-13 · butterbase-ai/butterbase · 自托管后端平台，每应用一个 Postgres，鉴权存储函数与 AI 网关齐备
 - 2026-12-13 · Agent-Field/agentfield · 把 worker 变成带队列重试与签名记录的接口，智能体按微服务发出去
+- 2026-12-15 · lvgl/lvgl · 无外部依赖的 C 界面库，Pro 工具按席位卖商用许可
+- 2026-12-15 · emoacht/Monitorian · Windows 多显示器亮度托盘调节，商店版订阅加热键与命令行
+- 2026-12-15 · didriksg/Crisp · macOS 显示控制菜单栏应用，替掉付费的显示调校软件
+- 2026-12-15 · arnegiacomo/fugleramme · 本机鸟声识别配手绘插图的墨水屏画框
+- 2026-12-15 · nilbuild/tinyhand · Mac 屏幕上的指向小手，录屏与讲解用

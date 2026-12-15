@@ -6,6 +6,12 @@ title: "Daily Github"
 > 点击任意卡片，直达当期的完整图文报告（含五维评分与 30 分钟验证路径）。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-github/2026-12-15-1001.html">
+    <div class="da-card-date">2026-12-15 · 10:01</div>
+    <div class="da-card-title">屏幕这一端从界面到亮度都由自己接管</div>
+    <div class="da-card-main">本期收录 LVGL、Monitorian、Crisp、fugleramme 与 TinyHand：装进单片机的开源界面库、批量调外接屏亮度的 Windows 托盘工具、替掉付费显示软件的 macOS 菜单栏应用、按鸟声重绘十九世纪插图的墨水屏画框、录屏讲解用的小手指针。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-github/2026-12-13-1140.html">
     <div class="da-card-date">2026-12-13 · 11:40</div>
     <div class="da-card-title">容器、工作流、后端与智能体网关都自己维护</div>
