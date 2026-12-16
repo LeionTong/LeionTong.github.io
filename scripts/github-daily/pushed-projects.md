@@ -1,13 +1,3 @@
-- 2026-10-16 · earthtojake/text-to-cad · 给 coding agent 装 CAD 能力，一句话生成可编辑的参数化模型与 STEP 文件
-- 2026-10-16 · yetone/magpie · 本机网关+菜单栏，把 Claude Code/Codex 指到任意模型，额度用完自动换账号
-- 2026-10-16 · 0xShug0/audio.cpp · 基于 ggml 的纯 C++ 音频推理运行时，一个引擎跑 TTS/ASR/VAD/声线转换
-- 2026-10-16 · Mentra-Community/MentraOS · 开源智能眼镜运行时，一套 API 多机型复用并自带 MiniApp 商店
-- 2026-10-16 · softmata/horus · 机器人实时分布式中间件，亚 200ns IPC，补 ROS2 高频控制回路短板
-- 2026-10-16 · morluto/rea · agent 逆向二进制与应用的 MCP，读伪代码/汇编/调用关系，产物可复现
-- 2026-10-16 · maximhq/bifrost · 高吞吐 AI 网关，一个 OpenAI 兼容端点接多家模型与 MCP
-- 2026-10-16 · sgl-project/sglang-omni · 音频/omni 模型多阶段推理运行时，TTS/ASR 流式、OpenAI 兼容
-- 2026-10-16 · ARahim3/DigUp · 本机全内容语义检索，EmbeddingGemma 2 建索引、跨百种语言
-- 2026-10-16 · maxpert/marmot · 无主节点分布式 SQLite，gossip 复制加分布式事务、MySQL 协议
 - 2026-10-17 · HKUDS/CLI-Anything · 给任意 CLI 生成 agent 原生操作层 + CLI-Hub 注册中心，今日 +281
 - 2026-10-17 · storytold/artcraft · Rust AI 创作 IDE：2D/3D 构图与图生视频，本周 +20,267
 - 2026-10-17 · QwenAudio/qwen-audio-agent · 实时语音运行时，agent 翻工具不打断对话，ACP/A2A 后端
@@ -273,3 +263,8 @@
 - 2026-12-15 · didriksg/Crisp · macOS 显示控制菜单栏应用，替掉付费的显示调校软件
 - 2026-12-15 · arnegiacomo/fugleramme · 本机鸟声识别配手绘插图的墨水屏画框
 - 2026-12-15 · nilbuild/tinyhand · Mac 屏幕上的指向小手，录屏与讲解用
+- 2026-12-16 · dimensionalOS/dimos · 机器人操作系统与运行时，导航抓取感知做成智能体可调用的原语，带托管遥操作与时序数据管理
+- 2026-12-16 · RLinf/RLinf · 具身与智能体强化学习训练底座，rollout 与训练拆成弹性 worker，NVIDIA 后训练拿它做运行时
+- 2026-12-16 · facebookresearch/project_superdex · 灵巧操作仿真平台，接触优先物理引擎加 Studio 资产编辑与虚幻引擎遥操作
+- 2026-12-16 · Noietch/EVA-CLIENT · 真机部署评测与采数控制台，一份配置拉起机器人与策略后端闭环，浏览器内调试回放
+- 2026-12-16 · General-Sequences/sequence-ai · 把机器人策略放到远端 GPU 推理，观测上行动作块下行，自带链路延迟测量

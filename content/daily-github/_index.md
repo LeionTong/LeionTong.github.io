@@ -6,6 +6,12 @@ title: "Daily Github"
 > 点击任意卡片，直达当期的完整图文报告（含五维评分与 30 分钟验证路径）。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-github/2026-12-16-1000.html">
+    <div class="da-card-date">2026-12-16 · 10:00</div>
+    <div class="da-card-title">机器人执行链正被拆成操作系统、训练底座与远程推理</div>
+    <div class="da-card-main">本期收录 Dimensional、RLinf、SuperDex、EVA-Client 与 SequenceLink，五条都在本体之外：物理空间的智能体操作系统、具身强化学习训练底座、接触优先的仿真平台、真机评测控制台与跨广域网策略推理。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-github/2026-12-15-1001.html">
     <div class="da-card-date">2026-12-15 · 10:01</div>
     <div class="da-card-title">屏幕这一端从界面到亮度都由自己接管</div>
