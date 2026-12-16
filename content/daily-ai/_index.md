@@ -6,6 +6,12 @@ title: "Daily AI"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-ai/2026-12-16-0930.html">
+    <div class="da-card-date">2026-12-16 · 09:30</div>
+    <div class="da-card-title">电脑操作提速 17 倍，决策模型被拆成独立部件</div>
+    <div class="da-card-main">延迟与成本被拆到更小的部件上分别处理 电脑操作的瓶颈从模型能力挪到了交互通路：同一款模型换成连续画面输入，单任务时间从 11 分钟降到 2 分钟。决策环节被拆成独立的 8B 模型，只输出概率，路由与工具选择不再占用大模型的生成预算。具身侧的同一逻辑是人在环里：苏州酒店的擦盘任务里，人工接管占 1.46%，一名接管员看护多台设备的成本结构开始成立。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-ai/2026-12-15-0923.html">
     <div class="da-card-date">2026-12-15 · 09:23</div>
     <div class="da-card-title">Copilot 一天退掉六款模型，编码 Agent 开始重写自己的仓库</div>

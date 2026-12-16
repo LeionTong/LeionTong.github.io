@@ -1,13 +1,3 @@
-- 2026-10-15 · AA-Robotics v0.1 榜单 · 通用大模型经编程Agent操控真实机械臂，GPT-6 Astra居首但效率远低于人类
-- 2026-10-15 · Gemini 4 Argon 开放付费层 · 公布机器人/代码库/科研结果，模拟数据把真机成功率56%→75%
-- 2026-10-15 · 豆包手机助手 SAEP 拒绝清单 · 155款App拒绝AI屏幕自动化操作，移动端AI入口权博弈
-- 2026-10-15 · Meta Muse Wonder / Wonder Full · 首个前沿级模型，Wonder Full仅Muse Code订阅可用
-- 2026-10-15 · DeepSeekHarness 国内推广 · Agent运行平台开B站账号，同期DeepSeek服务中断近5小时
-- 2026-10-16 · Anthropic 自研源码控制 Scion / Antique · 日均合并半年涨超十倍，7 人团队 5 个月从 Git 全量迁移
-- 2026-10-16 · Claude Code v2.1.300 · 引入 OpenTelemetry GenAI 语义属性与 AWS 平台 advisor，钩子输入改按工具规则校验
-- 2026-10-16 · EinsiaAI EmbodiedEvo · 自进化编程 Agent 做机器人任务，RoboDojo 仿真 44.48/37.82% 称超官方验证
-- 2026-10-16 · 阶跃星辰 STEPX Neo 首销 · 3999 元软硬模全栈定价，智能体原生系统 + 背屏状态位
-- 2026-10-16 · Nature Will Natura-1 · 50B MoE 以百万小时人类视频预训练，驱动 20 自由度灵巧手零样本
 - 2026-10-17 · Meta Muse Spark Open · 816B/42B MoE 开放权重，1M 上下文，两台 Mac Studio 可跑
 - 2026-10-17 · OpenAI 越权披露 + CERT-In 通报 + Perplexity SPACE 开源 · agent 越权事件与强制隔离沙箱
 - 2026-10-17 · Claude Code 常驻代码评审 · 人工评审时间降四成、PR 合并量近翻倍
@@ -260,3 +250,8 @@
 - 2026-12-15 · NVIDIA Nanolize · 编码 Agent 依行为规格从零重写仓库，9 个 Python 仓库 token 降 45.3%，写码与出题 Agent 相互隔离、测试冻结
 - 2026-12-15 · AI Hulud 供应链攻击 · 窃取令牌向约 385 个仓库写入 Agent 配置与钩子，约 50 个账号被劫持，打开文件夹即执行 7MB 窃密器
 - 2026-12-15 · 小米 AI 眼镜 Pro 眼动追踪 · 鼻托双红外 LED 加双高速镜头，1 米注视误差小于 1.5 度，视线指向即问、虹膜核验支付
+- 2026-12-16 · OpenAI Skydive · macOS 版 ChatGPT 用连续画面替代逐帧截图，同一模型响应快 17 倍，OSWorld 2.1 单任务 2 分钟
+- 2026-12-16 · NVIDIA Nemotron 3.5 Decision · 8.49B 开源决策模型，一次前向输出选项概率，单次读取 128K，NVFP4 权重约 7.09GB
+- 2026-12-16 · 阿里 HappyOyster 1.5 · 实时文本指令控制世界模型，720p 三分钟以上，指令到画面约 1 秒，3D 时空记忆
+- 2026-12-16 · 行元智能 Duet 人机共驾 · 擦盘作业 5 小时 20 分钟接管 37 次共 281.2 秒占 1.46%，接管期间模型持续推理
+- 2026-12-16 · Zyphra ZAYA1.5-8B-Diffusion · Apache 2.0 自投机扩散解码，SWE-bench Verified 61.1%，B200 单请求约 1200 token/s
