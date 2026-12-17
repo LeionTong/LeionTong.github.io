@@ -255,3 +255,8 @@
 - 2026-12-16 · 阿里 HappyOyster 1.5 · 实时文本指令控制世界模型，720p 三分钟以上，指令到画面约 1 秒，3D 时空记忆
 - 2026-12-16 · 行元智能 Duet 人机共驾 · 擦盘作业 5 小时 20 分钟接管 37 次共 281.2 秒占 1.46%，接管期间模型持续推理
 - 2026-12-16 · Zyphra ZAYA1.5-8B-Diffusion · Apache 2.0 自投机扩散解码，SWE-bench Verified 61.1%，B200 单请求约 1200 token/s
+- 2026-12-17 · Google Gemini Live 1 / Live Duplex 1 · 全双工三路音视频并行，STS 榜第 1 与第 3，缓存命中输入 5% 计费
+- 2026-12-17 · Google Gemini Titanium · 安全前沿模型 SEC-bench Pro 92.2%，Wiz 15 分钟打穿代理白名单，48 小时 100+ 零日
+- 2026-12-17 · Anthropic Claude Duet 对 Team 自动开启 · 153 国取消等候名单，审批降三分之一，付款与删除仍必审
+- 2026-12-17 · saadkamal/opensky 0.6.0 · MIT 桌面语音操作，Gemini Live 语音结束到动作中位 1.31 秒，GPT-6.3 Astra 写成
+- 2026-12-17 · 赛力斯 AIROB 首款消费级四足 · 人形已在超级工厂做外观与底盘检测，工业服务消费三向铺产品

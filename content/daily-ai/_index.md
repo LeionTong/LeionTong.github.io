@@ -6,6 +6,12 @@ title: "Daily AI"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-ai/2026-12-17-0924.html">
+    <div class="da-card-date">2026-12-17 · 09:24</div>
+    <div class="da-card-title">语音模型改成边说边听，安全模型一次跑通渗透链</div>
+    <div class="da-card-main">对话不再是轮流说话，而是三条音视频流同时在线 语音交互的旧结构是半双工：说完才轮到模型，说完才轮到用户。全双工把视频、用户音频、模型音频三条流并行，模型在你讲话时只看不动，出现开口才插进来。同一周里，安全侧的模型不再产出一段文字分析，而是在一次运行里串起「读代码、找隐藏路由、绕过白名单」的全过程；桌面操作侧的延迟被压到一秒出头，并留下了可复现的测量方法。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-ai/2026-12-16-0930.html">
     <div class="da-card-date">2026-12-16 · 09:30</div>
     <div class="da-card-title">电脑操作提速 17 倍，决策模型被拆成独立部件</div>
