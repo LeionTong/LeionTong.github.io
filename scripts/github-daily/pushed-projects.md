@@ -268,3 +268,8 @@
 - 2026-12-16 · facebookresearch/project_superdex · 灵巧操作仿真平台，接触优先物理引擎加 Studio 资产编辑与虚幻引擎遥操作
 - 2026-12-16 · Noietch/EVA-CLIENT · 真机部署评测与采数控制台，一份配置拉起机器人与策略后端闭环，浏览器内调试回放
 - 2026-12-16 · General-Sequences/sequence-ai · 把机器人策略放到远端 GPU 推理，观测上行动作块下行，自带链路延迟测量
+- 2026-12-17 · AlexsJones/llmfit · 按本机硬件给出可运行的本地模型与量化方案
+- 2026-12-17 · flectar/mail · 原生桌面邮件客户端，主打启动快与本地隐私
+- 2026-12-17 · seeARMS/keystone · 给 UniFi Protect 加本地 AI 检索与事件描述
+- 2026-12-17 · mingzi206-gh/GemBridge · 把网页端 AI 客户端通过 MCP 接到本地仓库
+- 2026-12-17 · QwinkleTee/fastsh · Windows 快速命令执行器，集成网页抽取与 MCP

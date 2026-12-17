@@ -6,6 +6,12 @@ title: "Daily Github"
 > 点击任意卡片，直达当期的完整图文报告（含五维评分与 30 分钟验证路径）。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-github/2026-12-17-0955.html">
+    <div class="da-card-date">2026-12-17 · 09:55</div>
+    <div class="da-card-title">选模、安防、邮件与命令执行向单机可部署收拢</div>
+    <div class="da-card-main">本期收录 llmfit、Flectar Mail、Keystone、GemBridge 与 fastsh：从本地模型选型、原生桌面邮件、UniFi 本地安防分析到 MCP 接入与 Windows 命令执行，五个项目都把能力压进单机可跑的交付形态。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-github/2026-12-16-1000.html">
     <div class="da-card-date">2026-12-16 · 10:00</div>
     <div class="da-card-title">机器人执行链正被拆成操作系统、训练底座与远程推理</div>
