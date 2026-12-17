@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEION · DAILY TERMINAL NO.70 · 2026-12-02</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header class="masthead">
+  <div class="mh-top"><b>LEION · DAILY TERMINAL</b><span>NO.70 · 2026-12-02 · 10:38 GMT+8</span></div>
+  <h1>手机顶替桌面麦克风，耳机固件被第三方接管，机械臂开始跑真机离线强化学习</h1>
+  <p class="mh-sub">MicYou 用 Wi-Fi 与 USB 把手机变成电脑麦克风，Voite 把录音和转写都留在本机；Galaxy Buds Client 接管三星耳机的电量、诊断与固件，Open Wearables 把八家穿戴数据收成一套接口；Evo-RL 在 SO-101 与 AgileX 上开源真机离线强化学习，ESP-KVM 用 ESP32-P4 做机房带外管理。</p>
+  <div class="spec-strip">
+    <div class="spec-cell"><span class="spec-k">本期扇区</span><span class="spec-v">语音终端 · 穿戴 · 桌面机器人 · 服务端配套</span></div>
+    <div class="spec-cell"><span class="spec-k">入选</span><span class="spec-v">6 个仓库</span></div>
+    <div class="spec-cell"><span class="spec-k">检出口径</span><span class="spec-v">30 天内有推送 · 非 fork 非归档</span></div>
+  </div>
+</header>
+
+<div class="lede">
+  <p>语音的采集入口正从专用硬件挪到随身设备。MicYou 让手机当麦克风，桌面端只留一个 Rust 服务端；Voite 把录音、转写、日记三件事全关在手机的应用私有存储里，模型在本机跑。两者都不产出硬件，却决定了一件最基础的事：声音从哪里进来，录下来的东西归谁。</p>
+  <p>穿戴这一格的两条都不做本体。Galaxy Buds Client 顺着逆向出来的蓝牙协议接管三星耳机的电量、诊断、触控动作，还能刷写与降级固件，等于把厂商应用的功能搬到桌面；Open Wearables 不碰设备，把 Garmin、Oura、Whoop、Polar、Apple Health、Samsung Health、Google Health Connect 的数据收成一套 schema 与一个 REST 接口，另附 MCP 服务端。</p>
+  <p>机械臂一侧，Evo-RL 把真机离线强化学习的全流程摊开，本体是 SO-101 与 AgileX PiPER 两套低价平台，代码、模型、数据一并放出。机房一侧，ESP-KVM 用一颗 ESP32-P4 加 HDMI 采集桥做带外管理，BIOS 和启动菜单都能进，操作全在浏览器里。这批项目里只有一块板是自己画的，其余都在协议、数据与接入这三层上做文章。</p>
+</div>
+
+<div class="sec-head"><span class="n">01 — 语音终端</span><span class="t">收音入口从专用麦克风挪到随身手机</span></div>
+
+<article class="entry">
+  <span class="entry-no">1</span>
+  <div class="e-head">
+    <h2 class="e-name">MicYou <span>MicYou-Dev/MicYou</span></h2>
+    <div class="e-meta"><span class="tag star">⭐ 4661</span><span class="tag">语音终端</span><span class="tag">部署: 应用（手机客户端＋桌面服务端）</span><span class="tag warn">商业化: 中</span><span class="tag up">v2.2.3 · 2026-11-21</span><span class="tag">推送 2026-12-01</span></div>
+  </div>
+  <p class="e-line"><b>定位</b>把手机当成电脑的高质量麦克风，桌面端起一个服务端收流，手机端是原生客户端。</p>
+  <p class="e-line"><b>亮点</b>桌面服务端用 Rust 写，Windows、Linux、macOS 都有图形界面，也提供低开销的命令行；Android 与 iOS 各有原生客户端，Wi-Fi 与 USB（走 ADB）两种接入方式，另有网页模式，手机浏览器扫个二维码就能直接推流；Arch 用户有 AUR 包。直播、会议、录课这类临时要把手机当收音设备的场合，用它就不必专门备一支麦克风。GPL-3.0 加插件例外授权。</p>
+  <p class="e-line"><b>商业化</b>中：软件本身可以免费，能卖的是围绕它的托管服务、配件与声学处理；把手机当收音端做成产品，差价在支架、USB 声卡与调音，单靠软件收费上限不高。</p>
+  <div class="risk"><b>风险与坑</b>USB 模式依赖 ADB 调试授权，企业电脑常被安全策略禁掉；13 个未关议题，二月建仓以来迭代很快，接口还会变；插件例外条款具体放宽到哪一步，商用集成前要读原文。</div>
+</article>
+
+<article class="entry">
+  <span class="entry-no">2</span>
+  <div class="e-head">
+    <h2 class="e-name">Voite <span>locvel/voite</span></h2>
+    <div class="e-meta"><span class="tag star">⭐ 112</span><span class="tag">语音终端</span><span class="tag">部署: 应用（Android/iOS/iPadOS）</span><span class="tag warn">商业化: 弱</span><span class="tag up">v1.0.0 · 2026-11-20</span><span class="tag">推送 2026-12-01</span></div>
+  </div>
+  <p class="e-line"><b>定位</b>离线语音记录与日记应用，录音、转写、文字都留在手机的应用私有存储里。</p>
+  <p class="e-line"><b>亮点</b>Flutter 写的三端应用，没有账号、没有广告与统计、没有自动云同步；转写是可选项，下载英文 Whisper 模型后经 sherpa-onnx 在本机运行，音频不上传；一键录音带暂停与续录，录完可整理成日记条目。对做语音终端的人来说，它把「录完以后谁来处理」这一段做成了纯本地的参考实现。MIT 授权。</p>
+  <p class="e-line"><b>商业化</b>弱：单机应用只能靠商店买断或捐赠，没有服务端可卖，也没有硬件差价；它的价值在于证明手机本机转写已经够用，终端产品可以省掉云端识别这一环。</p>
+  <div class="risk"><b>风险与坑</b>转写只有英文模型，中文要等后端补齐；112 星、单人维护，1.0.0 刚发布；后台录音在各家系统上的权限与保活表现不一致，长会议录制要实测。</div>
+</article>
+
+<div class="sec-head"><span class="n">02 — 穿戴</span><span class="t">不做本体，接管耳机协议与穿戴数据</span></div>
+
+<article class="entry">
+  <span class="entry-no">3</span>
+  <div class="e-head">
+    <h2 class="e-name">Galaxy Buds Client <span>timschneeb/GalaxyBudsClient</span></h2>
+    <div class="e-meta"><span class="tag star">⭐ 5412</span><span class="tag">穿戴</span><span class="tag">部署: 源码（Windows/macOS/Linux/Android）</span><span class="tag warn">商业化: 弱</span><span class="tag up">5.2.1 · 2026-06-07</span><span class="tag">推送 2026-11-29</span></div>
+  </div>
+  <p class="e-line"><b>定位</b>三星 Galaxy Buds 全系的非官方管理端，把官方安卓应用的功能搬到桌面，并打开官方没放出来的那部分。</p>
+  <p class="e-line"><b>亮点</b>详细电量统计、诊断与出厂自检、隐藏调试信息、长按触控动作自定义，Buds+ 与 Buds Pro 上还能刷写与降级固件，配套一个旧固件归档仓库；C# 实现，Windows、macOS、Linux、Android 都有构建，Linux 侧提供 Flatpak 与 AUR 包。它摸到的协议深度说明耳机侧还有大量能力没被官方应用开放。GPL-3.0 授权。</p>
+  <p class="e-line"><b>商业化</b>弱：协议是逆向出来的，授权卖不了，也没有硬件可卖；可借鉴的是同类终端设备上还存在一整层软件未被利用的空间，谁把它开放出来谁就拿到二次销售的入口。</p>
+  <div class="risk"><b>风险与坑</b>协议随固件版本变化，新机型要等社区补；刷写与降级固件有变砖风险，发布说明里明确要求先读再动手；122 个未关议题，正式发布停在六月的 5.2.1，仓库提交比发版勤得多。</div>
+</article>
+
+<article class="entry">
+  <span class="entry-no">4</span>
+  <div class="e-head">
+    <h2 class="e-name">Open Wearables <span>the-momentum/open-wearables</span></h2>
+    <div class="e-meta"><span class="tag star">⭐ 2838</span><span class="tag">穿戴</span><span class="tag">部署: 容器（自托管 Python 服务）</span><span class="tag warn">商业化: 中</span><span class="tag up">0.11.0 · 2026-11-02</span><span class="tag">推送 2026-12-01</span></div>
+  </div>
+  <p class="e-line"><b>定位</b>自托管的穿戴数据层，把各家设备与健康应用的数据归一成一套 schema，用一个 REST 接口对外。</p>
+  <p class="e-line"><b>亮点</b>已接入 Garmin、Oura、Whoop、Polar、Apple Health、Samsung Health、Google Health Connect 等来源，提供商 OAuth、后台同步、webhook 与移动 SDK 上传都由服务端处理，产品侧只读睡眠、活动、训练与心率，不必为每一台设备单独写集成；数据从提供商直接进自己的云账号，不经过第三方；附一个 MCP 服务端供模型调用。Python 实现，MIT 授权。</p>
+  <p class="e-line"><b>商业化</b>中：开源核心加托管与合规服务是行得通的路，做健康应用、保险和健身服务的团队都缺这一层；接入的设备越多，换掉它的成本越高。</p>
+  <div class="risk"><b>风险与坑</b>各家健康平台的接口条款与限流不同，深度也不齐，部分来源只能拿到汇总值；121 个未关议题，0.11.0 还在快速变动；健康数据的合规责任落在部署方，自托管只解决了数据存放位置。</div>
+</article>
+
+<div class="sec-head"><span class="n">03 — 桌面机器人</span><span class="t">低价机械臂上的真机离线强化学习</span></div>
+
+<article class="entry">
+  <span class="entry-no">5</span>
+  <div class="e-head">
+    <h2 class="e-name">Evo-RL <span>MINT-SJTU/Evo-RL</span></h2>
+    <div class="e-meta"><span class="tag star">⭐ 874</span><span class="tag">桌面机器人</span><span class="tag">部署: 源码（Python）</span><span class="tag warn">商业化: 弱</span><span class="tag up">无 release</span><span class="tag">推送 2026-11-27</span></div>
+  </div>
+  <p class="e-line"><b>定位</b>上海交大 MINT 实验室放出的真机离线强化学习流程，覆盖 SO-101 与 AgileX PiPER 两套低价机械臂。</p>
+  <p class="e-line"><b>亮点</b>两套平台上的完整训练与部署管线，代码、模型、数据集（RW-RL，挂在 Hugging Face 上）一起放出；基于 LeRobot 0.4.4，配套论文 arXiv 2610.13345；目标是让人照文档在自己台面上复现整套流程，省掉真机上从零调参的时间。Apache-2.0 授权。</p>
+  <p class="e-line"><b>商业化</b>弱：研究代码本身不卖钱；实际作用是压低了桌面机械臂做强化学习的入门成本，卖本体的厂商可以直接把它当配套教程与数据包，用户买臂的同时拿到能跑的策略。</p>
+  <div class="risk"><b>风险与坑</b>数据与策略跟具体本体强绑定，换机械臂要重新采数据；真机训练要占设备时长，样本效率再高也不是插上就跑；没有正式发布，接口随论文阶段变动，复现前要先对上 LeRobot 版本。</div>
+</article>
+
+<div class="sec-head"><span class="n">04 — 服务端配套</span><span class="t">一颗 ESP32-P4 做机房带外管理</span></div>
+
+<article class="entry">
+  <span class="entry-no">6</span>
+  <div class="e-head">
+    <h2 class="e-name">ESP-KVM <span>espkvm/espkvm</span></h2>
+    <div class="e-meta"><span class="tag star">⭐ 735</span><span class="tag">服务端配套</span><span class="tag">部署: 固件（ESP32-P4 板卡）</span><span class="tag warn">商业化: 中</span><span class="tag up">v.0.94.0 · 2026-11-30</span><span class="tag">推送 2026-11-30</span></div>
+  </div>
+  <p class="e-line"><b>定位</b>用 ESP32-P4 加东芝 TC358743 HDMI 转 CSI 桥做的 IP-KVM，把目标机的画面与键鼠搬到浏览器。</p>
+  <p class="e-line"><b>亮点</b>板子接在目标机的 HDMI 输出与 USB 口上，服务端跑在板上，浏览器就是控制台，所以 BIOS、启动菜单、起不来的内核、根本没装系统的机器都能操作；控制端可以是笔记本、手机或平板，触摸时给触控板与屏幕键盘，页面能装成全屏应用，链路太差时退成文字模式；浏览器里可以直接烧写固件，另有在线演示。构建基于 jrowny/p4kvm，ESP-IDF v6.1，Apache-2.0 授权。</p>
+  <p class="e-line"><b>商业化</b>中：商用 KVM-over-IP 价格不低，这套件只需要一块板加一个采集桥，适合做成机房带外管理与远程装机的小盒子，缺的是外壳、供电与批量供货方案。</p>
+  <div class="risk"><b>风险与坑</b>版本号还在 0.94，烧写方式和接口会变；TC358743 采集桥的来源杂，克隆板时序差异要自己排查；HDMI 采集的分辨率与刷新率有上限，USB 键鼠兼容性取决于目标机固件。</div>
+</article>
+
+<div class="tail">
+  <h2>本期判断</h2>
+  <ol>
+    <li>语音的采集端正被随身设备吃掉。手机当麦克风、录音在本机转写，这两件事都不需要新硬件；对做终端的团队来说，收音与本地处理已经是能直接复用的现成能力，差异化要落到麦克风阵列、功耗与离线唤醒这些硬件指标上。</li>
+    <li>穿戴的竞争移到协议与数据两头。耳机侧私有蓝牙协议被第三方摸透，说明同一台设备的能力可以靠软件再放出一轮；设备之上，谁能把多家厂商的健康数据归一成一套 schema，谁就占住应用接入的位置。</li>
+    <li>桌面机械臂的门槛在往下走。SO-101 这类低价本体配上开源的离线强化学习流程与数据集，让「在一张桌子上把策略训出来」从论文变成可复现的步骤；另一头，带视频采集能力的 ESP32-P4 开始在机房带外管理与远程装机里替代专用设备。</li>
+  </ol>
+</div>
+
+<div class="colophon"><span>整理 Leion</span><span>2026-12-02 10:38 GMT+8</span></div>
+
+</div>
+</body>
+</html>

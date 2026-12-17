@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEION · DAILY AI 第 124 期 2026-12-05</title>
+<style>/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="masthead">
+    <div class="mh-top">
+      <span><b>LEION · DAILY AI</b></span>
+      <span>2026-12-05 · NO.124</span>
+    </div>
+    <h1>MiniMax M4 以 2.74 万亿参数开放权重冲长程编程，端侧 150 亿模型可本地跑 Agent</h1>
+    <p class="mh-sub">M4 在长程编码基准上对标同代旗舰、定价每百万 Token 输入 0.8 美元；Drift Monitor 用 3.35B 轻量模型给便宜编码 Agent 打漂移分，超阈值才升级调用强模型；面壁 MiniCPM5 把 524288 上下文搬进手机 PC；亮源 LightNav-0.5 在 15 项具身导航基准上拿下最高成功率。</p>
+    <div class="spec-strip">
+      <div class="spec-cell"><span class="spec-k">本期条目</span><span class="spec-v">4 条</span></div>
+      <div class="spec-cell"><span class="spec-k">覆盖方向</span><span class="spec-v">AI coding · Agent · 终端智能 · 具身智能</span></div>
+      <div class="spec-cell"><span class="spec-k">时间窗</span><span class="spec-v">2026-12-03 至 2026-12-04</span></div>
+    </div>
+  </header>
+
+  <article class="card">
+    <span class="c-num"><b>NO.01</b> · AI coding · 开放权重</span>
+    <h2 class="c-title">MiniMax M4 上线：2.74 万亿参数原生多模态旗舰，主攻长程编程与智能体</h2>
+    <div class="c-tags"><span class="chip b">12 月 4 日发布</span><span class="chip">总参 2.74 万亿，每 Token 激活约 660 亿</span><span class="chip">100 万 Token 上下文，文本 / 图像 / 视频输入</span><span class="chip o">权重待安全评估后开放</span></div>
+    <div class="blk">
+      <span class="blk-k">事件</span>
+      <p>MiniMax 12 月 4 日发布新一代原生多模态混合专家（MoE）模型 M4，总参数量 2.74 万亿，每个 Token 激活约 660 亿，支持 100 万 Token 上下文，可接收文本、图像和视频输入并输出文本。模型已在 MiniMax Code 及 API 上线，开源权重计划在完成内部和第三方安全评测后放出。</p>
+    </div>
+    <div class="blk why">
+      <span class="blk-k">关注理由</span>
+      <p>官方资料称 M4 在 FrontCode-AA 2.0 等长程编码基准上有竞争力；Agent Arena Index 将其列为开源模型第一；定价每百万输入 Token 0.8 美元、输出 3.1 美元，长程 Agent 任务的使用成本被压到较低区间。</p>
+      <p>对自建编码智能体的团队，权重开放意味着可以私有化部署、按自有代码库微调，不必把源码上下文交给外部接口，这一点在受控环境里比多几个点分数更实际。选型要按任务边界切开看：中短任务与工具调用它已经够用，跨天、多阶段的迁移项目仍要留人工兜底。</p>
+    </div>
+    <div class="blk">
+      <span class="blk-k">来源</span>
+      <p>凤凰网科技、墨元 AI、知乎</p>
+    </div>
+  </article>
+
+  <article class="card">
+    <span class="c-num"><b>NO.02</b> · AI Agent · 可靠性</span>
+    <h2 class="c-title">Drift Monitor：轻量模型监控便宜编码 Agent 的漂移，超阈值才调用强模型</h2>
+    <div class="c-tags"><span class="chip b">12 月 4 日发布</span><span class="chip">基于 tiny-aya-global 微调，3.35B 参数</span><span class="chip">770 条真实会话 AUROC 0.96，误报率 5.4%</span><span class="chip o">顾问调用比每步都升级降低 29%</span></div>
+    <div class="blk">
+      <span class="blk-k">事件</span>
+      <p>William Bird 于 12 月 4 日发布论文与开源实现 Drift Monitor。它基于 tiny-aya-global 微调得到一个 33.5 亿参数的轻量模型，给每个 Agent 步骤打 0-100 的漂移分，仅当分数超过阈值时才调用更强的顾问模型。在 770 条真实编码会话上，它的 AUROC 为 0.96，误报率降到 5.4%，与每一步都请求顾问相比，顾问调用次数降低 29%。</p>
+    </div>
+    <div class="blk why">
+      <span class="blk-k">关注理由</span>
+      <p>便宜编码 Agent 的自动化落地缺过廉价监督手段，这篇工作把监督当成花钱决策，可直接用于降低代码智能体的运行成本。数据、模型权重与 Demo 均已开源，团队可以按自己的 Agent 步骤分布复现并调阈值，不必重新训练。</p>
+    </div>
+    <div class="blk">
+      <span class="blk-k">来源</span>
+      <p>arXiv 论文 2612.06122、explainx.ai、GitHub wb1936/drift-monitor</p>
+    </div>
+  </article>
+
+  <article class="card">
+    <span class="c-num"><b>NO.03</b> · 终端智能 · 端侧模型</span>
+    <h2 class="c-title">面壁智能开源 MiniCPM5-15B-A2.5B，端侧 150 亿模型可本地跑智能体</h2>
+    <div class="c-tags"><span class="chip b">12 月 4 日发布并开源</span><span class="chip">总参 150 亿，每 Token 激活约 25 亿</span><span class="chip">524288 Token 上下文，混合思考模式</span><span class="chip o">兼容 Codex / Claude Code / DeepSeek Harness</span></div>
+    <div class="blk">
+      <span class="blk-k">事件</span>
+      <p>面壁智能 12 月 4 日宣布发布并开源 MiniCPM5-15B-A2.5B，总参数 150 亿，推理时每个 Token 激活约 25 亿，面向手机、PC 等个人终端的本地运行场景，提供复杂推理、代码开发、工具调用及智能体任务执行能力。模型支持混合思考模式，上下文长度达 524288 Token，兼容 Codex、Claude Code、DeepSeek Harness 等智能体运行框架。</p>
+    </div>
+    <div class="blk why">
+      <span class="blk-k">关注理由</span>
+      <p>端侧模型既能在个人设备本地完成编程与工具调用任务，又避免把代码上下文发给云端，隐私与成本上有明显优势，适合离线或受限网络环境下的终端智能。对做陪伴设备、眼镜、桌面终端的团队，端侧可直接承接工具调用与本地代码生成，不必依赖云端接口。</p>
+    </div>
+    <div class="blk">
+      <span class="blk-k">来源</span>
+      <p>新浪科技、搜狐 CNMO</p>
+    </div>
+  </article>
+
+  <article class="card">
+    <span class="c-num"><b>NO.04</b> · 具身智能 · 导航</span>
+    <h2 class="c-title">亮源 LightNav-0.5 发布：15 项具身导航基准拿下最高成功率</h2>
+    <div class="c-tags"><span class="chip b">12 月 3 日发布</span><span class="chip">基于 Qwen3.5 4B</span><span class="chip">训练环境扩至 1 万+，约 2 万小时数据</span><span class="chip o">同步推出 Flash 边缘版与 Navigation Agent</span></div>
+    <div class="blk">
+      <span class="blk-k">事件</span>
+      <p>新加坡亮源新创 12 月 3 日推出通用机器人导航模型 LightNav-0.5，基于 Qwen3.5 4B，训练环境从 2000 多个扩展到 1 万多个，约 2 万小时导航训练数据。公司自测在 15 项公开具身导航基准上取得最高成功率，还发布面向边缘部署的 LightNav-0.5 Flash 与面向意图理解与任务编排的 Navigation Agent。</p>
+    </div>
+    <div class="blk why">
+      <span class="blk-k">关注理由</span>
+      <p>具身导航是机器人落地的核心能力之一，程序化世界生成引擎 Light World Engine 试图降低对逐个真实场景采集和重建的依赖，为下游搬运、寻物、巡检场景提供可复用的导航底座。对做具身产品的团队，场景选择比本体参数更决定成败，场地规整、任务重复、节拍可测的岗位先跑通，比追求通用能力更快拿到可用数据。</p>
+    </div>
+    <div class="blk">
+      <span class="blk-k">来源</span>
+      <p>PRNewswire、搜狐、Wisevoter</p>
+    </div>
+  </article>
+
+  <div class="tail">
+    <h2>待跟踪</h2>
+    <ol>
+      <li>M4 权重开放时间与开源后第三方评测，长程任务短板能否靠后训练补上。</li>
+      <li>Drift Monitor 在其他编码框架与团队自有权重上的漂移分标定，误报率是否稳定。</li>
+      <li>MiniCPM5 在手机与 PC 上的实际推理延迟与功耗，本地代码生成的成功率。</li>
+      <li>LightNav-0.5 在真实仓库、家庭与工业场景的迁移效果，Flash 版在边缘设备上的算力占用。</li>
+    </ol>
+  </div>
+
+  <footer class="colophon">
+    <span>整理：Leion</span>
+    <span>· 2026-12-05 11:32 GMT+8</span>
+  </footer>
+</div>
+</body>
+</html>
