@@ -7,6 +7,12 @@ title: "Daily Terminal"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-terminal/2026-12-17-1050.html">
+    <div class="da-card-date">2026-12-17 · 10:50</div>
+    <div class="da-card-title">语音卫星重回闲置音箱，穿戴侧换成彩色 MIP 屏与钛戒指</div>
+    <div class="da-card-main">本期五项：两套把闲置 Echo 改成局域网语音卫星的固件、一套只认主人声音的电脑端助手，以及卡西欧壳内的彩色 MIP 手表改装与 8 毫米钛合金智能戒指的完整设计文件。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-terminal/2026-12-15-1030.html">
     <div class="da-card-date">2026-12-15 · 10:30</div>
     <div class="da-card-title">墨水屏仪表盘、ESP32 无线人体感知与迷你主机上的视觉动作模型</div>

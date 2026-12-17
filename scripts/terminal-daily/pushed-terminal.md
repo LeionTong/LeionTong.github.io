@@ -1,19 +1,3 @@
-- 2026-10-16 · Open-Smartwatch/open-smartwatch-os · ESP32 开源手表操作系统，系统/表盘/刷机工具成链
-- 2026-10-16 · jamro/tiny-engineer · 桌面小机器人，把编码助手的运行状态做成动作
-- 2026-10-16 · LuwuDynamics/xgoduck_hardware · 3D 打印双足机器鸭（Arduino UNO Q + 15 舵机）
-- 2026-10-16 · Adolanium/hermes-gadget-sdk · 给 Agent 做语音/文本终端的 SDK，含 ESP32 固件与模拟器
-- 2026-10-16 · HuskerMinion/techo5 · Echo Show 5 去 Android 固件，本地 HA 语音卫星
-- 2026-10-16 · Tobi1chi/OpenRayneo · RayNeo 眼镜的 macOS 蓝牙桥，通知本地 HTTP 化
-- 2026-10-16 · cgro00/desk-robot · ESP32+Python 桌面机器人，带脸/语音/摄像头
-- 2026-10-16 · iamankushpandit/esp_ai · ESP32-S3 上的全离线语音助手
-- 2026-10-17 · iandchasse/silkscreen-pcb · 开源硬件 ESP32-S3 墨水屏阅读器主板，KiCad 9 板级工程
-- 2026-10-17 · koosoli/ESPHomeDesigner · ESPHome 显示屏可视化拖拽编辑器，接 OpenDisplay/OpenEPaperLink 生态
-- 2026-10-17 · plateaukao/einkbro · 面向墨水屏优化的 Android 轻量浏览器
-- 2026-10-17 · Forrest404/unidex · Waveshare ESP32-S3 口袋墨水屏 OS，课表+AI 语音笔记（非商用许可）
-- 2026-10-17 · makerspet/oomwoo · 全开源扫地机器人，Apache-2.0，3D 打印本体 + ROS2
-- 2026-10-17 · onehumanbeing/esp32-iphone-agent · 7 美元 ESP32 让 AI 模型操作真机 iPhone，MIT
-- 2026-10-17 · acon96/home-llm · Home Assistant 本地大模型控制集成（无许可证文件）
-- 2026-10-17 · timeframe/ha-addon · HA 墨水屏日历/天气/家庭看板插件（非商用许可）
 - 2026-10-19 · iMike78/nest-mini-drop-in-pcb · Nest Mini 二代直插替换主板，ESP32-S3/C6/P4 跑开源语音固件
 - 2026-10-19 · raullenchai/esp32-thinks · SenseCAP Watcher 上的语音助手固件，STT/对话/TTS 三端点可换
 - 2026-10-19 · speakrail/speakrail · 单卡 4090 的全双工本地语音栈，轮次判定头 + LoRA
@@ -342,3 +326,8 @@
 - 2026-12-15 · chenyizhi123/Zeta0 · 宇树 G1 世界动作模型，预测 29 关节 0.6 秒后位姿，开源 739 回合真机数据
 - 2026-12-15 · esphome/esphome · YAML 描述 ESP 系列固件生成与远程控制，MIT 与 GPL 混合授权
 - 2026-12-15 · francescopace/espectre · ESP32 用 Wi-Fi 信道状态做人体移动感知，GPL 与商业授权双轨
+- 2026-12-17 · Gamer92000/echo-dot-assist · 把二代三代 Echo Dot 改成局域网语音卫星，保留原机麦克风与唤醒词，对外说 ESPHome/Wyoming
+- 2026-12-17 · OHF-Voice/linux-voice-assistant · 任意 Linux 主机当 HA 语音卫星，复用 ESPHome 协议，无专用硬件
+- 2026-12-17 · codeWithNitish01/OpenUltron · 电脑端离线唤醒加声纹判别语音助手，神经球 HUD，接 Ollama 兜底
+- 2026-12-17 · lorah2262-ops/ollee-mip · 卡西欧壳内换 JDI 彩色 MIP 屏，31 表盘加蓝牙 OTA 与网页刷机
+- 2026-12-17 · oniondas/Onion-Ring · 8 毫米钛合金智能戒指，六类传感与无线充电，硬件软件分开授权
