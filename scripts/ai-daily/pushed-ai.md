@@ -260,3 +260,7 @@
 - 2026-12-17 · Anthropic Claude Duet 对 Team 自动开启 · 153 国取消等候名单，审批降三分之一，付款与删除仍必审
 - 2026-12-17 · saadkamal/opensky 0.6.0 · MIT 桌面语音操作，Gemini Live 语音结束到动作中位 1.31 秒，GPT-6.3 Astra 写成
 - 2026-12-17 · 赛力斯 AIROB 首款消费级四足 · 人形已在超级工厂做外观与底盘检测，工业服务消费三向铺产品
+- 2026-12-18 · GitHub Copilot Xcode GA · Xcode 27.3 内置 assistant 直接启用 agentic coding，扩展仍保留
+- 2026-12-18 · GitHub Copilot MCP Apps 公开预览 · 对话内渲染图表表单等交互视图，可固定到侧边栏
+- 2026-12-18 · Copilot dotfiles 云端会话同步 · 从 dotfiles 仓库加载个人 skills/agents/instructions
+- 2026-12-18 · Copilot usage metrics VS Code 计数修正 · agent 编辑去重归入 agent_edit，12-11 报告起生效

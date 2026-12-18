@@ -6,6 +6,12 @@ title: "Daily AI"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-ai/2026-12-18-0946.html">
+    <div class="da-card-date">2026-12-18 · 09:46</div>
+    <div class="da-card-title">编码助手落进 Xcode，个人配置随会话同步</div>
+    <div class="da-card-main">本期 4 条均来自 GitHub 12 月 16-17 日的官方 changelog 与工程博客，集中在编码助手与开发环境的接入面：IDE 内置入口、对话中的交互组件、跨会话个人配置，以及智能体使用数据的口径修正。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-ai/2026-12-17-0924.html">
     <div class="da-card-date">2026-12-17 · 09:24</div>
     <div class="da-card-title">语音模型改成边说边听，安全模型一次跑通渗透链</div>

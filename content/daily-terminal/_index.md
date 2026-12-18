@@ -7,6 +7,12 @@ title: "Daily Terminal"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-terminal/2026-12-18-1045.html">
+    <div class="da-card-date">2026-12-18 · 10:45</div>
+    <div class="da-card-title">本周具身侧新增边缘导航模型与二比特量化，桌面端出现九百行操作回路</div>
+    <div class="da-card-main">本期六项：英伟达 2.6B 边缘导航视觉动作模型、π₀ 架构的简化复现、从视频学多尺度动作与二比特漂移感知量化四套具身模型，外加一台 3D 打印开源人形和一个能驱动桌面、浏览器与机械臂的九百行操作回路。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-terminal/2026-12-17-1050.html">
     <div class="da-card-date">2026-12-17 · 10:50</div>
     <div class="da-card-title">语音卫星重回闲置音箱，穿戴侧换成彩色 MIP 屏与钛戒指</div>
