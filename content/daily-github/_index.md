@@ -6,6 +6,12 @@ title: "Daily Github"
 > 点击任意卡片，直达当期的完整图文报告（含五维评分与 30 分钟验证路径）。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-github/2026-12-18-1006.html">
+    <div class="da-card-date">2026-12-18 · 10:06</div>
+    <div class="da-card-title">本地代理落地配套：执行、备份、路由与逆向</div>
+    <div class="da-card-main">本期收录 nod（更新追踪）、zerobyte、Tellyscope、Intelligent Model Router 与 zword：五个项目分别把个人代理执行、自托管备份、电视维护、模型降本和二进制逆向做成可单独部署的工具。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-github/2026-12-17-0955.html">
     <div class="da-card-date">2026-12-17 · 09:55</div>
     <div class="da-card-title">选模、安防、邮件与命令执行向单机可部署收拢</div>

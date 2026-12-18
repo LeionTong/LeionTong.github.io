@@ -268,3 +268,8 @@
 - 2026-12-17 · seeARMS/keystone · 给 UniFi Protect 加本地 AI 检索与事件描述
 - 2026-12-17 · mingzi206-gh/GemBridge · 把网页端 AI 客户端通过 MCP 接到本地仓库
 - 2026-12-17 · QwinkleTee/fastsh · Windows 快速命令执行器，集成网页抽取与 MCP
+- 2026-12-18 · n8n-io/nod · 本地优先个人代理，带独立电脑环境在真实网站代办并执行前征求同意（更新追踪）
+- 2026-12-18 · nicotsx/zerobyte · 基于 restic 的自托管备份自动化，统一远端存储与定时恢复流程
+- 2026-12-18 · man15h/tellyscope · 安卓电视伴侣应用，去预装投送装应用与远程命令一体
+- 2026-12-18 · sherwinvishesh/Intelligent-Model-Router · 本地按提示词复杂度打分并路由到更便宜模型
+- 2026-12-18 · sai2fast/zword · 面向代理的逆向工程引擎，快速反编译二进制并保留证据链
