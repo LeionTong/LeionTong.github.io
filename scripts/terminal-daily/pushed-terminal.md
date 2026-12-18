@@ -331,3 +331,9 @@
 - 2026-12-17 · codeWithNitish01/OpenUltron · 电脑端离线唤醒加声纹判别语音助手，神经球 HUD，接 Ollama 兜底
 - 2026-12-17 · lorah2262-ops/ollee-mip · 卡西欧壳内换 JDI 彩色 MIP 屏，31 表盘加蓝牙 OTA 与网页刷机
 - 2026-12-17 · oniondas/Onion-Ring · 8 毫米钛合金智能戒指，六类传感与无线充电，硬件软件分开授权
+- 2026-12-18 · TianyuCodings/NanoSkydive · 九百行核心 Python 操作回路，同驱桌面浏览器与 MuJoCo 机械臂
+- 2026-12-18 · NVlabs/alpamayo2-edge-robotics · 2.6B 边缘具身导航视觉动作模型，Apache-2.0 可闭源集成
+- 2026-12-18 · lucidrains/pi-zero-pytorch · π₀ 机器人基础模型架构的第三方 PyTorch 简化复现
+- 2026-12-18 · Weiyu0726/MiDiVLA · 从互联网视频学多尺度潜动作预训练 VLA，许可未标注
+- 2026-12-18 · deep-efficiency-ntu/LoopQ · 漂移感知二比特量化 VLA，1.58GB 模型，许可未标注
+- 2026-12-18 · poppy-project/poppy-humanoid · 面向科研教育的开源 3D 打印人形机器人，长期维护
