@@ -7,6 +7,12 @@ title: "Daily Terminal"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-terminal/2026-12-21-1033.html">
+    <div class="da-card-date">2026-12-21 · 10:33</div>
+    <div class="da-card-title">自托管物联网平台把授权改成按设备分档，语音与腕上入口转向自建主机</div>
+    <div class="da-card-main">本期六项：ThingsBoard 新许可按设备数与商用性质分档，Magistrala 与 OpenRemote 在设备接入与规则引擎上继续推进，另有把 Nest Mini 接回本地语音管线的桥接、Mac 上的中文双工原型，以及一块把智能体审批搬到手腕的表盘。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-terminal/2026-12-18-1045.html">
     <div class="da-card-date">2026-12-18 · 10:45</div>
     <div class="da-card-title">本周具身侧新增边缘导航模型与二比特量化，桌面端出现九百行操作回路</div>
