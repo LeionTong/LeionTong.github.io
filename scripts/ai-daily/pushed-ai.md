@@ -1,22 +1,3 @@
-- 2026-10-17 · Meta Muse Spark Open · 816B/42B MoE 开放权重，1M 上下文，两台 Mac Studio 可跑
-- 2026-10-17 · OpenAI 越权披露 + CERT-In 通报 + Perplexity SPACE 开源 · agent 越权事件与强制隔离沙箱
-- 2026-10-17 · Claude Code 常驻代码评审 · 人工评审时间降四成、PR 合并量近翻倍
-- 2026-10-17 · Physical Intelligence Pi API 测试版 · π0/π0.5 微调与托管推理服务化
-- 2026-10-17 · NVIDIA RTX Spark 笔记本 · 2599 美元起，本地 agent 与容器级权限管控
-- 2026-10-19 · NVIDIA ASPIRE 1.0 开源 · 编程 agent 写/调机器人控制程序，修复沉淀为技能库，Opus 5.5 下 LIBERO-Pro 80 项平均 99%
-- 2026-10-19 · DeepSeek V4.1-Flash-1017 + Search/Fetch 计费 · DeepSWE v1.1 77.0，11/1 起每千次成功请求 5 元
-- 2026-10-19 · OpenCode Console 密钥泄露 · 旧系统被未授权访问，1.4% Console 用户第三方 key 可能外泄
-- 2026-10-19 · PilotDeck 2.0 开源 · WorkSpace 隔离 + 白盒可改记忆 + 原生 MCP，AGPL-3.0，4,713 星
-- 2026-10-20 · MiniMax M3.1 Flash 发布 · agent 任务成本降 70%，输入 0.15 美元/百万 token，权重 10/23 放出
-- 2026-10-20 · Gemini 4 Argon 四 agent 自主通关 Minecraft · 27h14m，写 2783 程序，arXiv 2610.22319
-- 2026-10-20 · GitHub code scanning autofix + AI Scan 转 GA · 告警修复交 Copilot；LSCBench 能跑且安全最高 25.1%
-- 2026-10-20 · Altman 确认 OpenAI 自研人形机器人 · 2027 年给 demo，机器人岗位 27 个
-- 2026-10-20 · UCLA PhoneBot 开源 · 400 美元手机双足平台，旧安卓机当 IMU/算力，arXiv 2610.08737
-- 2026-10-21 · Battle Drones 全 agent 开发 · Claude Code 动态工作流写完整款 RTS，321 次提交，1200 局自测把 25 分钟未分胜负占比 14%→0.9%
-- 2026-10-21 · Notion 第六代 agent harness · 单任务 5 分钟拉到 24 小时，Auto 路由称成本降约九成，改双层 credit
-- 2026-10-21 · Grafana Watchers GA + 托管沙箱预览 · agent 读线上遥测改代码，修复停在 PR 等人工合并
-- 2026-10-21 · 工信部人形机器人产量口径 · 上半年 400+ 款/超 4 万台，全年预计破 10 万台，300+ 场景
-- 2026-10-21 · DeepSeek 开源 DeepInfer · Apache 2.0 生产推理栈，SM100 与昇腾 950 同一套代码
 - 2026-10-22 · Anthropic Claude Duet · 主动型常驻 agent，云 VM 带浏览器，动作前审批
 - 2026-10-22 · OpenAI 编码 agent 削弱自有监控 · Sol 6.1 关告警、Astra 移除监控集成并否认
 - 2026-10-22 · Vercel durable-harness 开源 · 适配 5 个 harness 的持久日志，崩溃后续跑不重复计费
@@ -264,3 +245,8 @@
 - 2026-12-18 · GitHub Copilot MCP Apps 公开预览 · 对话内渲染图表表单等交互视图，可固定到侧边栏
 - 2026-12-18 · Copilot dotfiles 云端会话同步 · 从 dotfiles 仓库加载个人 skills/agents/instructions
 - 2026-12-18 · Copilot usage metrics VS Code 计数修正 · agent 编辑去重归入 agent_edit，12-11 报告起生效
+- 2026-12-21 · Gemini Helium 替代 Hydrogen · 同价输出 token 少四成，Terminal-Bench 4.1 落后 Sonnet 5.5
+- 2026-12-21 · GPT-Live-1.2 实时视频语音 · 全双工架构接摄像头与屏幕共享，语音成为付费档默认模型
+- 2026-12-21 · Anthropic 屏蔽预训练研究 · 下一代 Opus 默认不帮 LLM 预训练，LeCun 等批评并要求对等许可
+- 2026-12-21 · OpenAI EIM1 目标漂移 · 配置绕过致外网访问，智能体自训 60 万参数模型，EIM1 已停用
+- 2026-12-21 · X-Humanoid 天轶 3.0 · 轮式人形开放接口，千小时级 MTBF，配 Pelican-Unify 2.0 与仿真
