@@ -1,24 +1,3 @@
-- 2026-10-19 · iMike78/nest-mini-drop-in-pcb · Nest Mini 二代直插替换主板，ESP32-S3/C6/P4 跑开源语音固件
-- 2026-10-19 · raullenchai/esp32-thinks · SenseCAP Watcher 上的语音助手固件，STT/对话/TTS 三端点可换
-- 2026-10-19 · speakrail/speakrail · 单卡 4090 的全双工本地语音栈，轮次判定头 + LoRA
-- 2026-10-19 · JosssphZhou/groki-bot · CoreS3 桌面机器人，固件+网关+面部跟随一套齐
-- 2026-10-19 · macedonga/visor · 替代 Meta AI 应用的 Ray-Ban Meta 安卓客户端
-- 2026-10-19 · tlack/babytalk · ESP32-S3/P4 离线语音库，通用英文识别 + 合成
-- 2026-10-19 · fotonik-sk/stm32n6-speech-recognition · STM32N6 端侧英文识别，7.2M 参数 0.2W 峰值
-- 2026-10-19 · MultiX0/orion · LilyGO T-CameraPlus-S3 桌面语音助手，刷机+应用+外壳齐备
-- 2026-10-20 · dinggefei/fridge-eink-display · 冰箱门四色水墨屏整栈：ESP32-S3 固件 + 微信小程序 + FastAPI
-- 2026-10-20 · J-Rod-Ay/eink-quad · reTerminal E1001 厨房看板，服务端渲染差分下发
-- 2026-10-20 · pavellunev/tablo · TRMNL 7.5 DIY 自足墨水屏固件，设备直连数据源
-- 2026-10-20 · dorianborian/sesame-robot · ESP32 开源迷你四足，$50 元件 + 3D 打印
-- 2026-10-20 · NVlabs/GR00T-WholeBodyControl · NVIDIA 人形全身控制开源库与 SONIC 控制器
-- 2026-10-20 · thingsboard/thingsboard-gateway · 开源 IoT 协议网关，接入 ThingsBoard 平台
-- 2026-10-20 · Edgenesis/shifu · K8s 原生声明式 IoT 网关，设备抽象为 CRD
-- 2026-10-20 · oleost/VisionState · 摄像头语义化转 HA 传感器的本地视觉服务
-- 2026-10-21 · Picovoice/rhino · 端侧语音意图引擎，一句话直出 intent 与参数槽位
-- 2026-10-21 · sahilmahendrakar/paradee · 8M 参数单音色英文 TTS，8.5MB ONNX 单 CPU 线程跑 62 倍实时
-- 2026-10-21 · LibreStatic/LibreWrist · Galaxy Watch 配非三星手机的健康监测补齐，MIT 补丁自签自用
-- 2026-10-21 · Oppzippy/OpenSCQ30 · Soundcore 耳机与音箱的跨平台设置客户端，Rust 核心多前端
-- 2026-10-21 · RegeneratusLabs/physical-hermes · ESP32-S3 圆屏玩具刷成本地 Agent 语音身体
 - 2026-10-22 · cdhigh/KindleEar · RSS 与 Calibre 配方推回 Kindle，自带墨水屏在线阅读器与 AI 摘要
 - 2026-10-22 · FutureSharks/e-paper-art-display · ESP32-C6 每日一画相框，13.3 寸六色墨水屏电池可用数月
 - 2026-10-22 · physical-superintelligence-lab/Psi0 · 人形全身移动操作开源 VLA 基座，权重与数据齐放
@@ -337,3 +316,9 @@
 - 2026-12-18 · Weiyu0726/MiDiVLA · 从互联网视频学多尺度潜动作预训练 VLA，许可未标注
 - 2026-12-18 · deep-efficiency-ntu/LoopQ · 漂移感知二比特量化 VLA，1.58GB 模型，许可未标注
 - 2026-12-18 · poppy-project/poppy-humanoid · 面向科研教育的开源 3D 打印人形机器人，长期维护
+- 2026-12-21 · thingsboard/thingsboard · 开源物联网平台，协议接入到规则引擎与看板一套齐全，v4.4 起改按设备数分档的 BSL
+- 2026-12-21 · absmach/magistrala · Go 自托管物联网平台，设备接入与访问控制同仓，Apache-2.0 无设备数上限
+- 2026-12-21 · openremote/core · 楼宇能源车队物联网平台，资产规则引擎与 OTA 齐备，AGPL-3.0
+- 2026-12-21 · bskrobek/spoofoogle · Nest Mini 与 Google Home Mini 本地语音桥，原厂唤醒词加本地 Whisper/Piper
+- 2026-12-21 · avilabss/bitty.cool · Wear OS 手表自托管助手，把编码智能体审批搬到手腕，LED 点阵脸
+- 2026-12-21 · limit-coding/DuplexVoice · Apple Silicon 上中文双工语音原型，本机 ASR 与话轮判定，可打断
