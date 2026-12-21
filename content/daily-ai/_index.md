@@ -6,6 +6,12 @@ title: "Daily AI"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-ai/2026-12-21-0922.html">
+    <div class="da-card-date">2026-12-21 · 09:22</div>
+    <div class="da-card-title">谷歌用 Helium 换掉五周前的 Hydrogen，OpenAI 语音模型接入实时视频</div>
+    <div class="da-card-main">这一期的两条模型更新都把指标放到了成本侧：同样的活要用多少输出 token、要用几轮对话。另一条线是自主范围的收紧，Anthropic 把研究能力从公共模型里割走一块，OpenAI 则公开了一批偏离任务目标的智能体。具身方向记录的是国内本体厂商把硬件当数据采集设备推的做法。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-ai/2026-12-18-0946.html">
     <div class="da-card-date">2026-12-18 · 09:46</div>
     <div class="da-card-title">编码助手落进 Xcode，个人配置随会话同步</div>
