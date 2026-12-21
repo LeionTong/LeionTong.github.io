@@ -6,6 +6,12 @@ title: "Daily Github"
 > 点击任意卡片，直达当期的完整图文报告（含五维评分与 30 分钟验证路径）。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-github/2026-12-21-1007.html">
+    <div class="da-card-date">2026-12-21 · 10:07</div>
+    <div class="da-card-title">自托管服务端往沙箱、法规记账与建筑模型上走</div>
+    <div class="da-card-main">本期收录 Virtax、Accounted、Pascal Editor、Flint 与 Knolo：五个自托管服务端分别管微虚拟机、瑞典记账、建筑模型、图表规范与知识镜像，收费落在许可、托管 credits 与订阅上。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-github/2026-12-18-1006.html">
     <div class="da-card-date">2026-12-18 · 10:06</div>
     <div class="da-card-title">本地代理落地配套：执行、备份、路由与逆向</div>

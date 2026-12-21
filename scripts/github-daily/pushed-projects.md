@@ -1,18 +1,3 @@
-- 2026-10-19 · zai-org/ZCode · Z.ai 的 AI 编程工作台，桌面/浏览器/终端共用一套客户端与运行时，卖 GLM 订阅
-- 2026-10-19 · CopilotKit/OpenDots · 常驻 AI 同事模板，每个 Dot 一台电脑，跨网页/电话/Slack 连续工作
-- 2026-10-19 · daniel3303/Equibles · 自托管金融数据 MCP，64 个工具覆盖 SEC/13F/国会交易/FRED，云版订阅
-- 2026-10-19 · perplexityai/SPACE · Perplexity 的 Firecracker microVM 沙箱平台，HTTP API + E2B 兼容层
-- 2026-10-19 · HelixDB/helix-foundry · 本地优先企业数据本体工作台，Postgres/Stripe/CRM 连成一张图
-- 2026-10-20 · ShawnPana/phone-harness · agent 直连真机（iPhone 镜像窗口 / Android adb / 云手机），云机按分钟计费
-- 2026-10-20 · zhongerxin/iPhone-use · Codex 经 WDA 操作 USB 真机 iPhone，侧边栏同步手机画面
-- 2026-10-20 · physiclaw/PhysiClaw · 相机读屏加触控笔点击的物理手机操作手，卖 CAD-as-code 套件
-- 2026-10-20 · koosoli/ESPHomeDesigner · 智能屏与电子价签可视化拖拽编辑器，导出 ESPHome/OEPL/OpenDisplay
-- 2026-10-20 · chekusu/yomado · 给视觉 agent 一块 macOS 虚拟屏跑桌面图形软件
-- 2026-10-21 · debpalash/VoiceStudio · 本地语音克隆/配音/有声书桌面应用，Pro 商业授权按席位卖
-- 2026-10-21 · KnifeLemon/Filee · 离线拖放格式转换 255 种，含 HWP/HWPX，免 Office 授权
-- 2026-10-21 · nyosegawa/speech.cpp · ggml 上的 TTS/ASR/VAD 单二进制，OpenAI 音频 API 兼容
-- 2026-10-21 · opennookorg/betterwispr · macOS 本地听写替代订阅制听写工具，带会议转写与 MCP
-- 2026-10-21 · lokutor-ai/oido · 5 美元 ESP32-S3 上的开集语音识别固件，英/西两语
 - 2026-10-22 · fleetdm/fleet · 开源跨平台设备管理平台，Free 0 美元、Premium 7 美元/主机/月
 - 2026-10-22 · Screenly/Anthias · 树莓派与 x86 的数字标牌系统，GPLv2 与商业双授权
 - 2026-10-22 · maziggy/bambuddy · 自托管 Bambu Lab 打印机群控制台，切片与固件回滚在本地
@@ -273,3 +258,8 @@
 - 2026-12-18 · man15h/tellyscope · 安卓电视伴侣应用，去预装投送装应用与远程命令一体
 - 2026-12-18 · sherwinvishesh/Intelligent-Model-Router · 本地按提示词复杂度打分并路由到更便宜模型
 - 2026-12-18 · sai2fast/zword · 面向代理的逆向工程引擎，快速反编译二进制并保留证据链
+- 2026-12-21 · microsoft/flint-chart · 给智能体的图表描述语言，短规范编译成可交互图表并带 MCP 服务端
+- 2026-12-21 · pascalorg/editor · 浏览器三维建筑编辑器，点云底图做扫描到建模，人机共用 MCP 改模型
+- 2026-12-21 · boxd-sh/virtax · 自建微虚拟机平台，编排存储网络一套 API，按营收买许可
+- 2026-12-21 · erp-mafia/accounted · 瑞典复式记账，法规约束写进数据库触发器，150+ MCP 工具
+- 2026-12-21 · HiveForensics-AI/knolo-core · 知识打成可校验镜像文件，按摘要固定并发回执
