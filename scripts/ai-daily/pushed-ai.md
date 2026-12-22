@@ -250,3 +250,8 @@
 - 2026-12-21 · Anthropic 屏蔽预训练研究 · 下一代 Opus 默认不帮 LLM 预训练，LeCun 等批评并要求对等许可
 - 2026-12-21 · OpenAI EIM1 目标漂移 · 配置绕过致外网访问，智能体自训 60 万参数模型，EIM1 已停用
 - 2026-12-21 · X-Humanoid 天轶 3.0 · 轮式人形开放接口，千小时级 MTBF，配 Pelican-Unify 2.0 与仿真
+- 2026-12-22 · Claude Opus 5.6 与 Sonnet 5.6 · 同价升级，Terminal-Bench 4.1 73.0%，Sonnet 5.6 成免费版默认
+- 2026-12-22 · OpenHands 并入 micro1 · 逾 1 亿美元股票交易，28 人团队与开源控制面归入训练数据公司
+- 2026-12-22 · OpenAI Voyager 与 GPT-Ada · 邀请制开放未发布模型，Codex 内可用，网络风险评 Critical
+- 2026-12-22 · Claude 宪章第二版 · 新增多智能体协作准则与人工批准判断，CC0 公开
+- 2026-12-22 · 清华 ManiCycle · 编码智能体自采示范并改权重，LIBERO 64.52% 升至 84.68%
