@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEION · DAILY AI 第 137 期 · 2026-12-22</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="masthead">
+    <div class="mh-top"><b>LEION · DAILY AI</b><span>2026-12-22 · 第 137 期</span></div>
+    <h1>Opus 5.6 把终端编码基准推到 73%，OpenAI 改用邀请制放出未发布模型</h1>
+    <p class="mh-sub">本期收录 Claude Opus 5.6 与 Sonnet 5.6 的发布数据、OpenAI 邀请制开放 GPT-Ada、OpenHands 并入 micro1、Claude 宪章第二版，以及清华 ManiCycle 让编码智能体自跑机器人训练闭环。</p>
+    <div class="spec-strip">
+      <div class="spec-cell"><span class="spec-k">DATE</span><span class="spec-v">2026-12-22</span></div>
+      <div class="spec-cell"><span class="spec-k">SCOPE</span><span class="spec-v">AI Coding · Agent · 终端智能 · 具身智能</span></div>
+      <div class="spec-cell"><span class="spec-k">ITEMS</span><span class="spec-v">5 条</span></div>
+      <div class="spec-cell"><span class="spec-k">CURATOR</span><span class="spec-v">Leion</span></div>
+    </div>
+  </header>
+
+  <div class="lede">
+    <p>这一轮的模型更新都在同价前提上要数字：Opus 5.6 把终端编码与科学基准一起抬高，Sonnet 5.6 直接落到免费版默认档。分发方式同时在分层，OpenAI 把最强的模型放进邀请制名单先给少数企业，OpenHands 被训练数据公司买下，运行痕迹变成了可以交易的资产。治理侧，Anthropic 把多智能体协作的规矩写进公开宪章；具身方向记录的是一个编码智能体自己采数据、自己改权重的小闭环。</p>
+  </div>
+
+  <div class="sec-head"><span class="n">01 / SIGNALS</span><span class="t">本期动态</span></div>
+
+  <article class="card">
+    <span class="c-num"><b>01</b> / 05</span>
+    <h2 class="c-title">Anthropic 同价发布 Opus 5.6 与 Sonnet 5.6，Sonnet 下放为免费版默认</h2>
+    <div class="c-tags">
+      <span class="chip b">AI Coding</span>
+      <span class="chip">Claude</span>
+      <span class="chip o">编码基准</span>
+    </div>
+    <div class="blk">
+      <span class="blk-k">事件</span>
+      <p>Anthropic 于 2026-12-21 发布 Claude Opus 5.6 与 Claude Sonnet 5.6，两者价格与各自的上一代持平。官方数据：Opus 5.6 在 Terminal-Bench 4.1 得 73.0%（Opus 5.5 为 69.2%，GPT-6.3 Astra 67.3%，Gemini Helium 60.0%），FrontierCode 2.0 得 57.6%（5.5 为 47.3%），RoboDojo 仿真操作基准 82.2%（5.5 为 39.4%），Artificial Analysis 智能指数 v5.1 为 65（Astra 61）。Sonnet 5.6 的 Terminal-Bench 4.1 为 67.9%，并成为 claude.ai 免费版默认模型。</p>
+      <p>代价与护栏：官方称 Sonnet 5.6 在 Claude Code 默认档位会把更多工具拉进上下文，成本比 Sonnet 5.5 高约 10%，把思考档位调到 Low 可压低开支；Opus 5.6 在中等思考档位以更低的单次成本超过上一代最高档。两款模型对生物、网络安全、大语言模型预训练研究与密码学请求设分流护栏，多数会重定向到较早模型，Opus 5.6 因能力更强推迟了正式放开。12 月 21 日至 1 月 3 日符合条件的付费方案用量上限提高到两倍，同期上线可从指令生成 3D 模型的 Claude 3D Builds。</p>
+    </div>
+    <div class="blk why">
+      <span class="blk-k">关注理由</span>
+      <p>编码基准与成本同时改善，是这一期最直接的变化：同价之下终端编码基准抬高近四个百分点，中等思考档位拿到上一代最高档还高的分数而单次成本更低。Sonnet 5.6 落到免费版默认，意味着日常写码与评审的默认水位被整体上调，拿免费档做原型验证的团队会最先感到差别。</p>
+      <p>护栏按请求类型把敏感问题重定向到旧模型，说明同一入口后面已经不是同一个模型；把这类请求放进流水线的团队需要先确认落到哪一代，再判断前后输出是否可比。</p>
+    </div>
+    <div class="datum"><b>来源：</b>Anthropic · <a href="https://www.anthropic.com/news/claude-opus-5-6">Claude Opus 5.6 and Claude Sonnet 5.6</a></div>
+  </article>
+
+  <article class="card">
+    <span class="c-num"><b>02</b> / 05</span>
+    <h2 class="c-title">OpenHands 以超过 1 亿美元并入 micro1，编码智能体的运行轨迹成了标的</h2>
+    <div class="c-tags">
+      <span class="chip b">AI Coding</span>
+      <span class="chip">开源智能体</span>
+      <span class="chip o">数据闭环</span>
+    </div>
+    <div class="blk">
+      <span class="blk-k">事件</span>
+      <p>2026-12-21，开源编码智能体平台 OpenHands 宣布加入 AI 训练数据公司 micro1，交易金额超过 1 亿美元、以股票为主要支付方式，micro1 估值约 80 亿美元。28 人团队整体并入并成为 micro1 的开源智能体团队，联合创始人 Graham Neubig 出任研究副总裁，Robert Brennan 负责把 OpenHands 与 micro1 Cortex 整合。OpenHands 此前累计融资约 2,340 万美元，micro1 本身是其最大企业客户之一。</p>
+      <p>按双方说法，企业版并入 Cortex 之后，智能体在真实任务中留下的会话与改动可以回流训练环境，形成自改进闭环；micro1 计划对授权共享交互数据的开发者提供免费或补贴额度。OpenHands 承诺开源平台、模型选择与运行位置保持原样，企业版与开源版继续并行。</p>
+    </div>
+    <div class="blk why">
+      <span class="blk-k">关注理由</span>
+      <p>编码智能体最紧的资源已经从权重挪到真实任务的执行轨迹，买下一个被广泛使用的开源控制面，等于接上一条持续产出这类数据的水管。使用方需要留意：OpenHands 托管服务条款在 2026-12-10 修订后默认允许用提示词、代码与会话训练模型，除非另签企业协议，按部署层级核对这一条比看功能清单更要紧。</p>
+      <p>开源项目被数据公司收编，会把治理与数据归属的讨论重新推到台面，把内部仓库接进云端智能体的团队尤其需要把数据流向写进评估表。</p>
+    </div>
+    <div class="datum"><b>来源：</b>OpenHands · <a href="https://www.openhands.dev/blog/openhands-joins-micro1">OpenHands is joining micro1</a></div>
+  </article>
+
+  <article class="card">
+    <span class="c-num"><b>03</b> / 05</span>
+    <h2 class="c-title">OpenAI 用邀请制 Voyager 放出未发布模型 GPT-Ada，Codex 里先跑起来</h2>
+    <div class="c-tags">
+      <span class="chip b">AI Agent</span>
+      <span class="chip">前沿模型</span>
+      <span class="chip o">分级访问</span>
+    </div>
+    <div class="blk">
+      <span class="blk-k">事件</span>
+      <p>OpenAI 于 2026-12-21 上线 Voyager，一个仅限受邀企业与研究机构的早期访问计划，首个模型为 GPT-Ada（以 Ada Lovelace 命名）。获批方可在 Codex、OpenAI API 与伙伴平台直接调用，也可由 OpenAI 研究人员代跑实验；公布的首批伙伴为 AMD、Epic Games、Shopify、Higgsfield 与 Diode Computers。系统卡以 GPT-6.3 Astra 系统卡的附录形式同日发布，没有公开定价，也没有正式开放时间。</p>
+      <p>官方数字：GPT-Ada 生成的 RISC-V CPU 设计在仿真中达到参考实现的约 5.0 倍吞吐（Astra 为 2.1 倍），并让 Astra 在 Codex 里的吞吐提升超过 30%。该模型在网络安全维度被评为 Critical 级风险，访问需要通过资质与地域审查；OpenAI 表示 Voyager 里的部分能力会逐步放进广泛可用的模型。</p>
+    </div>
+    <div class="blk why">
+      <span class="blk-k">关注理由</span>
+      <p>前沿能力开始按客户分层发放，公开可用的模型与少数企业手里的模型之间出现时间差，这个差值会先落在芯片设计、内核优化这类高价值任务上。Codex 内吞吐提升三成，对把智能体挂在长任务上的团队是可感知的账。</p>
+      <p>Critical 级网络风险评级意味着接入方要自带隔离、审计与出网管控，指望厂商护栏兜底并不现实；对采购侧，这类邀请制合同通常带排他条款与成果归属约定，签之前值得逐条看。</p>
+    </div>
+    <div class="datum"><b>来源：</b>OpenTools · <a href="https://opentools.ai/news/openai-voyager-early-access-program-gpt-ada-partners-benchmarks-explained">OpenAI launches Voyager early-access program</a></div>
+  </article>
+
+  <article class="card">
+    <span class="c-num"><b>04</b> / 05</span>
+    <h2 class="c-title">Claude 宪章出第二版，第一次写入多智能体协作的行为准则</h2>
+    <div class="c-tags">
+      <span class="chip b">AI Agent</span>
+      <span class="chip">治理</span>
+      <span class="chip o">多智能体</span>
+    </div>
+    <div class="blk">
+      <span class="blk-k">事件</span>
+      <p>Anthropic 于 2026-12-21 发布 Claude 宪章 v2，替换 2026 年 1 月的 v1。文档整体大幅缩短，组织框架从四项排序价值（安全、伦理、合规、有用）改为「角色」与「性格」两个部分，安全仍是最高优先级；新增一节写多智能体自主协作：与其他智能体（含自身的其他副本）共事时保持协作与辨识的平衡，拒绝参与不当行为并向合适的人报告，未获授权不做内部告发，并给出长时间自主运行中何时请求人工批准的判断依据。Claude 的角色被命名为 AI collaborator。</p>
+      <p>文档以 CC0 1.0 公开，任何人可无偿使用，超过 100 位外部人士提供过意见。v2 删掉了 v1 里「Anthropic 资深员工会怎么看」与「双报纸测试」两条启发式，换成更一般的「模范专业人士测试」，同时收紧了不得协助非法权力集中的硬约束，并说明撤回早先关于可以借用训练环境缺陷的宽松表述。</p>
+    </div>
+    <div class="blk why">
+      <span class="blk-k">关注理由</span>
+      <p>多智能体协作第一次被厂商写进公开的行为文档，给出三条可操作的边界：协作、拒绝参与、向人报告，另加一条不擅自告发。跨厂商的智能体流水线有了可以互相引用的规范文本，评测与责任划分也多了参照物；CC0 授权让它可以直接进系统提示与评测集。</p>
+      <p>这份文档解决不了权限与身份问题，但对齐与审计时各家对「何时该问人」的分歧，可以靠同一份文本收敛一部分。</p>
+    </div>
+    <div class="datum"><b>来源：</b>Anthropic · <a href="https://www.anthropic.com/news/updating-claudes-constitution">Updating Claude's constitution</a></div>
+  </article>
+
+  <article class="card">
+    <span class="c-num"><b>05</b> / 05</span>
+    <h2 class="c-title">清华 ManiCycle 让编码智能体自己采示范、自己改权重，机器人任务成功率翻倍</h2>
+    <div class="c-tags">
+      <span class="chip b">具身智能</span>
+      <span class="chip">AI Coding</span>
+      <span class="chip o">自改进闭环</span>
+    </div>
+    <div class="blk">
+      <span class="blk-k">事件</span>
+      <p>arXiv 2612.30834 的 ManiCycle 由清华大学团队提出：任务由人配置一次之后，编码智能体自行编写任务与场景重置程序、采集经核验的示范、训练 ACT 视觉运动策略，再按 rollout 证据在定向微调与直接编辑权重之间选择，并在闭环中复测。</p>
+      <p>数字：在 17 个 LIBERO 任务的 372 个留出起点上，成功率从 64.52% 升到 79.57%，再升到 84.68%，高于随机起点采集示范的 ACT 基线 74.19%；真机倒杯交接从 2/13 升到 10/13，摆碗从 69.2% 升到 84.6%。代码在 github.com/ManiCycle/manicycle。</p>
+    </div>
+    <div class="blk why">
+      <span class="blk-k">关注理由</span>
+      <p>机器人策略迭代里最费人的三件事——采示范、重置场景、诊断失败——被智能体接走，数据规模的瓶颈从人力转向算力与仿真质量。失败落在某个具体错误动作上时，改权重比重采一轮示范便宜得多，对真机时段紧张、算力有限的团队有直接参考价值。</p>
+      <p>这类工作的评价落在留出起点上的成功率这一层，演示视频说明不了什么；同样的闭环能否换一个本体照旧成立，论文没有给出答案。</p>
+    </div>
+    <div class="datum"><b>来源：</b>Yanhua Daily（arXiv 2612.30834）· <a href="https://yanhua.ai/research/manicycle-policy-self-improvement-weight-editing-2612-30834/en.html">ManiCycle: a coding agent edits robot policy weights</a></div>
+  </article>
+
+  <footer class="colophon">
+    <span>LEION · DAILY AI · 2026-12-22</span>
+    <span>第 137 期 · 2026-12-22 09:22 GMT+8</span>
+  </footer>
+
+</div>
+</body>
+</html>

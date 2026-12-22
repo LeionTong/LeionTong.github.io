@@ -6,6 +6,12 @@ title: "Daily AI"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-ai/2026-12-22-0922.html">
+    <div class="da-card-date">2026-12-22 · 09:22</div>
+    <div class="da-card-title">Opus 5.6 把终端编码基准推到 73%，OpenAI 改用邀请制放出未发布模型</div>
+    <div class="da-card-main">这一轮的模型更新都在同价前提上要数字：Opus 5.6 把终端编码与科学基准一起抬高，Sonnet 5.6 直接落到免费版默认档。分发方式同时在分层，OpenAI 把最强的模型放进邀请制名单先给少数企业，OpenHands 被训练数据公司买下，运行痕迹变成了可以交易的资产。治理侧，Anthropic 把多智能体协作的规矩写进公开宪章；具身方向记录的是一个编码智能体自己采数据、自己改权重的小闭环。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-ai/2026-12-21-0922.html">
     <div class="da-card-date">2026-12-21 · 09:22</div>
     <div class="da-card-title">谷歌用 Helium 换掉五周前的 Hydrogen，OpenAI 语音模型接入实时视频</div>
