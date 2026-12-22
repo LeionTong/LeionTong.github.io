@@ -322,3 +322,9 @@
 - 2026-12-21 · bskrobek/spoofoogle · Nest Mini 与 Google Home Mini 本地语音桥，原厂唤醒词加本地 Whisper/Piper
 - 2026-12-21 · avilabss/bitty.cool · Wear OS 手表自托管助手，把编码智能体审批搬到手腕，LED 点阵脸
 - 2026-12-21 · limit-coding/DuplexVoice · Apple Silicon 上中文双工语音原型，本机 ASR 与话轮判定，可打断
+- 2026-12-22 · RLinf/RLinf · 具身与智能体共用的强化学习训练底座，仿真到真机一套 CLI，Docker Hub 预构建镜像
+- 2026-12-22 · vroland/epdiy · ESP32-S3 电子纸驱动板，点亮二十到三十美元的拆机裸屏，gerber 与 BOM 全放
+- 2026-12-22 · plateaukao/einkbro · 墨水屏 Android 浏览器，去动画高对比，F-Droid 分发，GPL-3.0
+- 2026-12-22 · inspatio/InSpatio-R2S2R · 工位重建到仿真再造示范回真机，双臂 PiPER 三条策略零示教
+- 2026-12-22 · leejy2006/plumb · 机器人采集包十五项验收，零依赖标准库，专抓副本视频与量化时间戳
+- 2026-12-22 · lamlilac123/cheap_arm_act · 十五美元四自由度桌臂，ACT 训练加 ONNX 推理，ROS 2 25 Hz

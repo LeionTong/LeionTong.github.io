@@ -7,6 +7,12 @@ title: "Daily Terminal"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-terminal/2026-12-22-1036.html">
+    <div class="da-card-date">2026-12-22 · 10:36</div>
+    <div class="da-card-title">电子纸驱动板与墨屏浏览器同周推进，具身侧补上真机到仿真的回填与数据验收</div>
+    <div class="da-card-main">本期六项：一块把旧阅读器裸屏接回 ESP32-S3 的驱动板、一个去掉全部转场动画的墨屏浏览器、一条工位重建到仿真再回真机的操作流程、一份十五项的机器人采集数据验收脚本，外加一个强化学习训练底座和一台十五美元的四轴桌臂。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-terminal/2026-12-21-1033.html">
     <div class="da-card-date">2026-12-21 · 10:33</div>
     <div class="da-card-title">自托管物联网平台把授权改成按设备分档，语音与腕上入口转向自建主机</div>
