@@ -6,6 +6,12 @@ title: "Daily Github"
 > 点击任意卡片，直达当期的完整图文报告（含五维评分与 30 分钟验证路径）。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-github/2026-12-22-1001.html">
+    <div class="da-card-date">2026-12-22 · 10:01</div>
+    <div class="da-card-title">智能体开始直接交付三维模型、检索证据与数据图谱</div>
+    <div class="da-card-main">OpenGame、TailRemote、pdfctx、Ontology Anything 与 Bob 各占一头：游戏、远程接入、文档检索、数据图谱与三维建模，共同点是智能体拿到能自己校验、能直接交付的成品。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-github/2026-12-21-1007.html">
     <div class="da-card-date">2026-12-21 · 10:07</div>
     <div class="da-card-title">自托管服务端往沙箱、法规记账与建筑模型上走</div>

@@ -1,8 +1,3 @@
-- 2026-10-22 · fleetdm/fleet · 开源跨平台设备管理平台，Free 0 美元、Premium 7 美元/主机/月
-- 2026-10-22 · Screenly/Anthias · 树莓派与 x86 的数字标牌系统，GPLv2 与商业双授权
-- 2026-10-22 · maziggy/bambuddy · 自托管 Bambu Lab 打印机群控制台，切片与固件回滚在本地
-- 2026-10-22 · RushB-fr/freekiosk · 安卓平板 Device Owner 锁定，MIT 内核加 1 欧元/设备/月的云
-- 2026-10-22 · screentinker/screentinker · 自托管数字标牌 CMS，浏览器即播放端
 - 2026-10-23 · NVIDIA/OpenShell · 自主 agent 群的沙箱运行时，内核级隔离加声明式 YAML 策略
 - 2026-10-23 · heygen-com/hyperframes · 把 HTML 与动画渲成确定性 MP4 的开源引擎，本地渲染免费托管收费
 - 2026-10-23 · davidondrej/cloudroom-core · 自托管 Rust 服务跑云端编码 agent，每个 agent 一个沙箱
@@ -263,3 +258,8 @@
 - 2026-12-21 · boxd-sh/virtax · 自建微虚拟机平台，编排存储网络一套 API，按营收买许可
 - 2026-12-21 · erp-mafia/accounted · 瑞典复式记账，法规约束写进数据库触发器，150+ MCP 工具
 - 2026-12-21 · HiveForensics-AI/knolo-core · 知识打成可校验镜像文件，按摘要固定并发回执
+- 2026-12-22 · nexu-io/opengame · 把本地编码智能体接成游戏工作室，25 个模板改皮后直发 9 个平台与 9 家广告网络
+- 2026-12-22 · LewisOrton/tailremote · 0.5 MB 原生远程桌面主机，WebRTC 点对点直推浏览器，不过中继
+- 2026-12-22 · gogoymh/ontology-anything · 任意文件抽成带出处的事实图谱，Rust 单服务输出 Neo4j/Turtle/MCP
+- 2026-12-22 · StanislavV01/pdfctx · 财报 PDF 段落树加坐标，索引不调模型，检索 50 毫秒带引用
+- 2026-12-22 · Bndrwe/bob · 1.11 MB 单文件建模与渲染引擎，给智能体出自检零件、STL 与渲染图
