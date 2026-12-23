@@ -1,8 +1,3 @@
-- 2026-10-23 · NVIDIA/OpenShell · 自主 agent 群的沙箱运行时，内核级隔离加声明式 YAML 策略
-- 2026-10-23 · heygen-com/hyperframes · 把 HTML 与动画渲成确定性 MP4 的开源引擎，本地渲染免费托管收费
-- 2026-10-23 · davidondrej/cloudroom-core · 自托管 Rust 服务跑云端编码 agent，每个 agent 一个沙箱
-- 2026-10-23 · jwuthri-cloud/Tracely-ai · 把线上 agent 的失败轨迹冻成 CI 回归闸门
-- 2026-10-23 · marclou/mailcheap · 按发送量计费的 newsletter，可自托管也可用云版
 - 2026-10-26 · deepseek-ai/DeepInfer · DeepSeek 开源生产推理栈，先放离线批量推理（MoE 专家并行 + 零开销批调度）
 - 2026-10-26 · trycompai/crm · agent 主位的开源 CRM，自托管跑自己的作业队列
 - 2026-10-26 · michaelfeil/infinity · Rust 重写的 embedding 与重排服务，一个进程载多个模型
@@ -263,3 +258,8 @@
 - 2026-12-22 · gogoymh/ontology-anything · 任意文件抽成带出处的事实图谱，Rust 单服务输出 Neo4j/Turtle/MCP
 - 2026-12-22 · StanislavV01/pdfctx · 财报 PDF 段落树加坐标，索引不调模型，检索 50 毫秒带引用
 - 2026-12-22 · Bndrwe/bob · 1.11 MB 单文件建模与渲染引擎，给智能体出自检零件、STL 与渲染图
+- 2026-12-23 · paperclipai/paperclip · 多智能体公司式编排控制面，角色预算审批审计集中管理
+- 2026-12-23 · getarcaneapp/arcane · 单容器 Docker 管理面板，统一接管容器镜像网络与 Compose
+- 2026-12-23 · mirabase/mirabase · 给多编程智能体共用带引用的上下文包，文件知识记忆一处沉淀
+- 2026-12-23 · HyunSeob/droidpod · 把闲置安卓机变成 MCP 服务器，让智能体远程操作真实手机界面
+- 2026-12-23 · KrisWuli006/k-graph-saas · 多租户文档知识图谱服务，上传即抽实体关系并支持混合检索

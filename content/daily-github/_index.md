@@ -6,6 +6,12 @@ title: "Daily Github"
 > 点击任意卡片，直达当期的完整图文报告（含五维评分与 30 分钟验证路径）。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-github/2026-12-23-0955.html">
+    <div class="da-card-date">2026-12-23 · 09:55</div>
+    <div class="da-card-title">智能体接入业务现场，编排运维与知识底座分头成形</div>
+    <div class="da-card-main">Paperclip、Arcane、Mirabase、DroidPod 与 K-Graph-SaaS 分别补上多智能体编排、容器运维、可追溯上下文、手机端执行面与文档知识图谱，落点都在可自托管的业务系统。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-github/2026-12-22-1001.html">
     <div class="da-card-date">2026-12-22 · 10:01</div>
     <div class="da-card-title">智能体开始直接交付三维模型、检索证据与数据图谱</div>
