@@ -1,18 +1,3 @@
-- 2026-10-22 · cdhigh/KindleEar · RSS 与 Calibre 配方推回 Kindle，自带墨水屏在线阅读器与 AI 摘要
-- 2026-10-22 · FutureSharks/e-paper-art-display · ESP32-C6 每日一画相框，13.3 寸六色墨水屏电池可用数月
-- 2026-10-22 · physical-superintelligence-lab/Psi0 · 人形全身移动操作开源 VLA 基座，权重与数据齐放
-- 2026-10-22 · ManfredCh/Lyapunov · LLM 优先的三维原生机器人桌面工作台，带 11 个 T0 机体
-- 2026-10-22 · black-forest-labs/flux-action · 7B 世界动作模型，DROID 与 SO-101 策略权重分仓放出
-- 2026-10-22 · Tasshack/dreame-vacuum · 追觅扫地机本地替代 App，地图与分区清扫进 HA
-- 2026-10-22 · thomasloven/hass-browser_mod · 浏览器变成可控实体，墙面平板当中控与监控源
-- 2026-10-23 · BasedHardware/omi · 可穿戴录音与屏幕感知的第二大脑，桌面/手机/固件同仓
-- 2026-10-23 · InfiniTimeOrg/InfiniTime · PineTime 智能手表开源固件，FreeRTOS+C++ 全链路
-- 2026-10-23 · Source-Robotics/PAROL6-Desktop-robot-arm · 3D 打印桌面六轴机械臂，结构件与控制软件全开源
-- 2026-10-23 · HeyWillow/willow · 自托管语音助手整机，ESP32-S3 硬件加自建推理服务
-- 2026-10-23 · Mentra-Community/MentraOS · 智能眼镜操作系统，含应用商店与开发者控制台
-- 2026-10-23 · SaarthurR/atticus-mac · macOS 常驻语音助手，跑在已有订阅模型上，重复指令本地固化
-- 2026-10-23 · JMS1717/ming-voice · AMD 显卡上的全本地语音到语音助手，ROCm 7.2
-- 2026-10-23 · Animan-AI/DuckBuddy · 开源具身机器鸭，感知/生命层/运动三组服务分进程
 - 2026-10-26 · rorygallagher2024/glasshouse · 已解锁 LG webOS 电视上的本地控制面板，含去广告与 HA MQTT 桥
 - 2026-10-26 · Mastershort/neonplan3d · Home Assistant 三维户型图面板，页面内建模并实时控制实体
 - 2026-10-26 · slcr/ha-frame-starter · 纸质墨色风 HA 墙面看板起步包，设置页直接生成 YAML
@@ -328,3 +313,8 @@
 - 2026-12-22 · inspatio/InSpatio-R2S2R · 工位重建到仿真再造示范回真机，双臂 PiPER 三条策略零示教
 - 2026-12-22 · leejy2006/plumb · 机器人采集包十五项验收，零依赖标准库，专抓副本视频与量化时间戳
 - 2026-12-22 · lamlilac123/cheap_arm_act · 十五美元四自由度桌臂，ACT 训练加 ONNX 推理，ROS 2 25 Hz
+- 2026-12-23 · HuskerMinion/techo5 · Echo Show 5/8 四款智能屏换 Alpine 固件，触屏本地语音卫星，签名双槽升级
+- 2026-12-23 · HuskerMinion/techo5-dot · 十款 Echo 音箱换 Alpine 固件，片内唤醒词接 Home Assistant，按机型分建
+- 2026-12-23 · MichalZaniewicz/esphome-waveshare-esp32-s3-audio-va · Waveshare ESP32-S3-AUDIO 板纯 ESPHome 语音卫星，回声消除与混音播报
+- 2026-12-23 · cgro00/desk-robot · 二十四美元的桌面小机器人，OLED 表情加双轴云台，语音与视觉放本机服务
+- 2026-12-23 · NikeSong/desk-harness · SO-101 桌面臂的自然语言执行运行时，十三语义工具与仿真真机共用契约
