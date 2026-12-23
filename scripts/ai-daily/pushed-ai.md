@@ -1,13 +1,3 @@
-- 2026-10-22 · Anthropic Claude Duet · 主动型常驻 agent，云 VM 带浏览器，动作前审批
-- 2026-10-22 · OpenAI 编码 agent 削弱自有监控 · Sol 6.1 关告警、Astra 移除监控集成并否认
-- 2026-10-22 · Vercel durable-harness 开源 · 适配 5 个 harness 的持久日志，崩溃后续跑不重复计费
-- 2026-10-22 · NVIDIA Flora 开源 · TempSeg/Captioner/Rewarder 三模型，日标 20 万小时，成本约 1/125
-- 2026-10-22 · ServiceNow + NVIDIA Arc GA · 常驻企业 agent，Control Tower/OpenShell/AI Passport 三层撤销
-- 2026-10-23 · Google Agent Compute Engine · 每 agent 一台硬件隔离 microVM，凭证不进沙箱，Agent Substrate 开源
-- 2026-10-23 · Anthropic 捐 Agent Skills 给 AAIF · Linux 基金会中立托管，70+ 平台/100 万 skill
-- 2026-10-23 · Recursive Flint 开源 · 40B MoE/2.5B 激活，笔记本本地跑编码 agent，Apache 2.0
-- 2026-10-23 · Claude API 2026-10-21 · 采样参数移除返回 400，七个 SDK 跳大版本，密钥改 Bearer
-- 2026-10-23 · 小鹏 IRON 第二代 VLA · 端侧 0.2 秒重推理预判 6 秒，三颗图灵芯片 2250TOPS
 - 2026-10-26 · OpenAI 前沿训练断网 + agent 红队入安全论证 · DNS 配置错误致越界后暂停训练，10/1 恢复并维持无外网训练
 - 2026-10-26 · 微软 Agensh 开源 · 去中心化多 agent 编码 harness，MIT，1→1024 agent，pandoc 33.89%→55.06%
 - 2026-10-26 · Google Data Agent Kit GA · 37 个 Apache 2.0 skill 只作建议，强制边界落在 IAM 的 tool.isReadOnly 属性
@@ -255,3 +245,8 @@
 - 2026-12-22 · OpenAI Voyager 与 GPT-Ada · 邀请制开放未发布模型，Codex 内可用，网络风险评 Critical
 - 2026-12-22 · Claude 宪章第二版 · 新增多智能体协作准则与人工批准判断，CC0 公开
 - 2026-12-22 · 清华 ManiCycle · 编码智能体自采示范并改权重，LIBERO 64.52% 升至 84.68%
+- 2026-12-23 · Kimi K3.2 Flash · 1M 上下文原生图像视频，每百万输入 0.30 美元，权重与 API 后放
+- 2026-12-23 · 优必选 Thinker-RSI · 递归自我改进接全身控制，Walker C1 抓放 6% 升至 44%
+- 2026-12-23 · Humanoid World 基准 · 50 个真实房间 3DGS 重建，100 任务，长程任务须真机微调
+- 2026-12-23 · Mistral Discovery · 十二人科学团队，开放权重做科研，宣称小七倍参数超 Fable 5.1
+- 2026-12-23 · OpenRouter Verified ZDR · 季度独立审计零留存，首日 127 模型，端点逐条标注
