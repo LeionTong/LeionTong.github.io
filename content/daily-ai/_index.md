@@ -6,6 +6,12 @@ title: "Daily AI"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-ai/2026-12-23-0952.html">
+    <div class="da-card-date">2026-12-23 · 09:52</div>
+    <div class="da-card-title">Kimi 把百万上下文做到每百万输入 token 三角美元，人形机器人评测改用真实房间重建</div>
+    <div class="da-card-main">这一期的共同变化在计价方式和评测口径：Kimi 把百万上下文模型压到每百万输入 token 0.30 美元，并建议用小模型做并行执行；Mistral 把开放权重当作科学用途的卖点，给出了比闭源对手更小的参数规模。具身方向两条都在处理同一件事——怎么让策略在真实空间里站住，一条用递归自我改进把失败轨迹转成训练数据，一条把 50 个真实房间搬进仿真做跨场景评测。数据侧，OpenRouter 把零数据留存从合同承诺改成季度审计，端点逐条标注。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-ai/2026-12-22-0922.html">
     <div class="da-card-date">2026-12-22 · 09:22</div>
     <div class="da-card-title">Opus 5.6 把终端编码基准推到 73%，OpenAI 改用邀请制放出未发布模型</div>
