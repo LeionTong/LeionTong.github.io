@@ -318,3 +318,11 @@
 - 2026-12-23 · MichalZaniewicz/esphome-waveshare-esp32-s3-audio-va · Waveshare ESP32-S3-AUDIO 板纯 ESPHome 语音卫星，回声消除与混音播报
 - 2026-12-23 · cgro00/desk-robot · 二十四美元的桌面小机器人，OLED 表情加双轴云台，语音与视觉放本机服务
 - 2026-12-23 · NikeSong/desk-harness · SO-101 桌面臂的自然语言执行运行时，十三语义工具与仿真真机共用契约
+- 2026-12-24 · 1technophile/OpenMQTTGateway · 单块 ESP 固件把射频、红外与蓝牙桥进 MQTT 的通用网关
+- 2026-12-24 · enactic/openarm · 七自由度人形臂，双臂整机 6500 美元并配标准化工位，Apache-2.0
+- 2026-12-24 · X-Square-Robot/wall-x · 跨本体具身基础模型工程，权重放 Hugging Face 并对齐 LeRobot
+- 2026-12-24 · liyiteng/AlohaMini · 千元内自建双臂移动底盘，全件可 3D 打印，走 LeRobot 训练
+- 2026-12-24 · rmqtt/rmqtt · Rust 写的分布式 MQTT 代理，宣称单节点百万连接，MIT
+- 2026-12-24 · mendhak/waveshare-epaper-display · 树莓派加电子纸 HAT 的墙面看板，文档站含完整购物单
+- 2026-12-24 · peeriot/myrmic · WebAssembly 边缘运行时，接入层 MIT 或 Apache、平台层 GPL 加例外
+- 2026-12-24 · 8cheh/EAI-Lab · Windows 上的具身教学仿真，MuJoCo 加 RGB-D 与行为克隆全链路本机闭环
