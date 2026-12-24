@@ -263,3 +263,8 @@
 - 2026-12-23 · mirabase/mirabase · 给多编程智能体共用带引用的上下文包，文件知识记忆一处沉淀
 - 2026-12-23 · HyunSeob/droidpod · 把闲置安卓机变成 MCP 服务器，让智能体远程操作真实手机界面
 - 2026-12-23 · KrisWuli006/k-graph-saas · 多租户文档知识图谱服务，上传即抽实体关系并支持混合检索
+- 2026-12-24 · NVIDIA/NOCA · 电脑操作智能体加隔离虚拟机，操作留痕与凭据分离内置
+- 2026-12-24 · BitterSecurity/Decepticon · 自主渗透测试智能体，命令行加 Compose 攻击栈，从侦察到出报告
+- 2026-12-24 · anomalyco/tear · 模型驱动的确定性测试工具，千种执行顺序找并发与协议缺陷
+- 2026-12-24 · opensetlabs/openset-llm · 无 GPU 的 CPU 推理引擎，8 核 8G 跑 27B，OpenAI 兼容接口
+- 2026-12-24 · haziqahmedqasmi/PeakCut · 自托管长视频与直播剪辑，本机转写，作者另有付费云版

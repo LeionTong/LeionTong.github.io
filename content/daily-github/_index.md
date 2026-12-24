@@ -6,6 +6,12 @@ title: "Daily Github"
 > 点击任意卡片，直达当期的完整图文报告（含五维评分与 30 分钟验证路径）。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-github/2026-12-24-1002.html">
+    <div class="da-card-date">2026-12-24 · 10:02</div>
+    <div class="da-card-title">智能体的运行机器与复现手段开始分开做</div>
+    <div class="da-card-main">NVIDIA 的 NOCA 把电脑操作放进隔离虚拟机，Decepticon 把红队攻击栈装进 Docker Compose，Tear 用确定性调度复现并发缺陷，OpenSet-LLM 与 PeakCut 分别把推理和剪辑搬回本机，五条都在划清智能体跑在哪台机器上、每一步的证据留在哪里。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-github/2026-12-23-0955.html">
     <div class="da-card-date">2026-12-23 · 09:55</div>
     <div class="da-card-title">智能体接入业务现场，编排运维与知识底座分头成形</div>
