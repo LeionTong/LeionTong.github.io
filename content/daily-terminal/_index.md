@@ -7,6 +7,12 @@ title: "Daily Terminal"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-terminal/2026-12-24-1034.html">
+    <div class="da-card-date">2026-12-24 · 10:34</div>
+    <div class="da-card-title">七轴人形臂给出整机价，千元内双臂平台全件可打印，边缘运行时开始分层授权</div>
+    <div class="da-card-main">本期八项：六十五张票子的双臂研究平台与标准化工位、一千美元内的自建双臂移动底盘、跨本体操作模型、分布式 MQTT 代理与 WebAssembly 边缘运行时，另有一块把六种射频收进一个出口的桥接固件。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-terminal/2026-12-23-1044.html">
     <div class="da-card-date">2026-12-23 · 10:44</div>
     <div class="da-card-title">存量音箱与智能屏换成自研固件，桌面侧补上陪伴机身与机械臂运行时</div>
