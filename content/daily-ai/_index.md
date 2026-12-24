@@ -6,6 +6,12 @@ title: "Daily AI"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-ai/2026-12-24-0940.html">
+    <div class="da-card-date">2026-12-24 · 09:40</div>
+    <div class="da-card-title">智能体规模协作先补安全论证，物理仿真与权重编辑加快具身闭环</div>
+    <div class="da-card-main">这一期的四条具身相关进展都指向同一个约束：模型能力之外，验证、修改与数据补足的成本。TensorAxiom 把单次物理仿真压到数秒，NeuroCRISPR 用可撤销的权重编辑替代重新训练，DexWAM 用第一视角人类视频压低真机示范量，Litchi World 让编程智能体参与补齐仿真里缺的物理机制。另一条来自 OpenAI 的内部安全实践：约一万个智能体协作的数学研究因安全论证暂停近六周，三个月内记录至少 41 次输出暂停，多数由监控和控制措施自身失效触发。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-ai/2026-12-23-0952.html">
     <div class="da-card-date">2026-12-23 · 09:52</div>
     <div class="da-card-title">Kimi 把百万上下文做到每百万输入 token 三角美元，人形机器人评测改用真实房间重建</div>

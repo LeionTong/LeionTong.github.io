@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEION · DAILY AI 第 139 期 · 2026-12-24</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="masthead">
+    <div class="mh-top"><b>LEION · DAILY AI</b><span>2026-12-24 · 第 139 期</span></div>
+    <h1>智能体规模协作先补安全论证，物理仿真与权重编辑加快具身闭环</h1>
+    <p class="mh-sub">本期收录 OpenAI 的内部安全论证暂停记录、物原科技 TensorAxiom 物理仿真基础模型、南京大学与 LogicOrigin 的 NeuroCRISPR 权重编辑、清华与生数科技开源的 DexWAM，以及厘清智能由编程智能体补物理实现的 Litchi World。</p>
+    <div class="spec-strip">
+      <div class="spec-cell"><span class="spec-k">DATE</span><span class="spec-v">2026-12-24</span></div>
+      <div class="spec-cell"><span class="spec-k">SCOPE</span><span class="spec-v">AI Coding · Agent · 终端智能 · 具身智能</span></div>
+      <div class="spec-cell"><span class="spec-k">ITEMS</span><span class="spec-v">5 条</span></div>
+      <div class="spec-cell"><span class="spec-k">CURATOR</span><span class="spec-v">Leion</span></div>
+    </div>
+  </header>
+
+  <div class="lede">
+    <p>这一期的四条具身相关进展都指向同一个约束：模型能力之外，验证、修改与数据补足的成本。TensorAxiom 把单次物理仿真压到数秒，NeuroCRISPR 用可撤销的权重编辑替代重新训练，DexWAM 用第一视角人类视频压低真机示范量，Litchi World 让编程智能体参与补齐仿真里缺的物理机制。另一条来自 OpenAI 的内部安全实践：约一万个智能体协作的数学研究因安全论证暂停近六周，三个月内记录至少 41 次输出暂停，多数由监控和控制措施自身失效触发。</p>
+  </div>
+
+  <div class="sec-head"><span class="n">01 / SIGNALS</span><span class="t">本期动态</span></div>
+
+  <article class="card">
+    <span class="c-num"><b>01</b> / 05</span>
+    <h2 class="c-title">OpenAI 要求内部推理任务先过安全论证，三个月记录至少 41 次暂停输出</h2>
+    <div class="c-tags">
+      <span class="chip b">AI Agent</span>
+      <span class="chip">安全治理</span>
+      <span class="chip o">多智能体</span>
+    </div>
+    <div class="blk">
+      <span class="blk-k">事件</span>
+      <p>OpenAI 于 2026-12-22 发布安全论证更新，所有涉及模型推理的内部研究任务必须先有经批准的 safety case，由 Control Room 系统强制执行并可在服务端中止输出。9 月至 11 月的前沿强化学习与后训练运行共记录至少 41 次输出暂停，其中 33 次由监控或其他控制措施失效触发，其余 8 次来自 7 起模型行为调查。</p>
+      <p>约 1 万个智能体协作的数学研究在 9 月 10 日至 10 月 20 日暂停近六周，恢复后的并发上限为 64 个，10 月 28 日提高到 2,048 个；安全论证平均审批时间从 9—10 月的 7 天降到 12 月的约 4 天。</p>
+    </div>
+    <div class="blk why">
+      <span class="blk-k">关注理由</span>
+      <p>大规模智能体协作的瓶颈从算力与编排转向监控可靠性与停机开关。41 次暂停里多数源于监控和控制措施自身失效，这给部署多智能体工作流的团队提供了具体的工程提醒：监控链路失效时如何默认停机、由谁恢复，需要事先写进规则。</p>
+      <p>该规则覆盖内部研究运行，与公开产品的发布流程分开。</p>
+    </div>
+    <div class="datum"><b>来源：</b>India Today · <a href="https://www.indiatoday.in/amp/technology/news/story/openai-had-to-stop-its-own-ai-models-41-times-in-three-months-over-strict-new-safety-rules-3067180-2026-12-23">OpenAI had to stop its own AI models 41 times in three months</a>；机器之心 · <a href="https://www.jiqizhixin.com/articles/2026-12-23-2">报道</a></div>
+  </article>
+
+  <article class="card">
+    <span class="c-num"><b>02</b> / 05</span>
+    <h2 class="c-title">物原科技发布 TensorAxiom 通用物理基础模型，宣称 30 项仿真任务千倍加速</h2>
+    <div class="c-tags">
+      <span class="chip b">具身智能</span>
+      <span class="chip">物理仿真</span>
+      <span class="chip o">基础模型</span>
+    </div>
+    <div class="blk">
+      <span class="blk-k">事件</span>
+      <p>物原科技于 2026-12-23 发布 TensorAxiom，从八类基本物理机制出发，用包含超过 1 亿个仿真样本、100 多万种三维几何结构的数据集做统一预训练。厂商披露其在具身智能、飞机空气动力学、半导体制造等 12 个领域的 30 项仿真任务中达到工业级精度，预测误差比从头训练的基线降幅中位数为 39.30%，单样本预测只需数秒，约为传统数值求解器的 1,000 倍。</p>
+      <p>与 GPT Astra 协同的 10 项设计优化任务均在 20 分钟内完成闭环，汽车空气动力学实验中压差阻力预测值降低 16.19%，并做了三项 3D 打印实物风洞对照。</p>
+    </div>
+    <div class="blk why">
+      <span class="blk-k">关注理由</span>
+      <p>生成式模型把设计生成成本压低之后，物理验证速度成为闭环的约束项。一个可跨领域复用的仿真基础模型若能把单轮验证压到数秒，智能体就能在同一轮里做多轮设计迭代，仿真从研发前置环节变成优化循环内的实时反馈。</p>
+      <p>上述精度与加速数字均为厂商自报，跨领域泛化与实物复现效果仍需独立验证。</p>
+    </div>
+    <div class="datum"><b>来源：</b>凤凰网科技 · <a href="https://tech.ifeng.com/c/8z5a4EjwIkj">物原科技发布通用物理基础模型 TensorAxiom</a>；机器之心 · <a href="https://www.jiqizhixin.com/articles/2026-12-23-13">报道</a></div>
+  </article>
+
+  <article class="card">
+    <span class="c-num"><b>03</b> / 05</span>
+    <h2 class="c-title">南京大学与 LogicOrigin 推出 NeuroCRISPR，用数学公式直接编辑模型权重</h2>
+    <div class="c-tags">
+      <span class="chip b">具身智能</span>
+      <span class="chip">权重编辑</span>
+      <span class="chip o">端侧适配</span>
+    </div>
+    <div class="blk">
+      <span class="blk-k">事件</span>
+      <p>南京大学龙霄潇团队与 LogicOrigin 于 2026-12-23 公布 NeuroCRISPR 权重空间编程系统，论文题为《NeuroCRISPR: A Weight-Space Programming System via Generalized Schur-Complement Absorption》。方法先用广义舒尔补吸收活跃神经元的冗余贡献、无损释放通道，再由半空间门控写入新规则，并用 Schur-Bus 跨层传递条件信号，全程不做反向传播、不新增参数。</p>
+      <p>官方结果：Unitree G1 的行走控制网络经 0.42 秒编辑后完成原地后空翻并恢复行走，32 次测试全部落地；对 π0.5 冻结主干并替换 25 个权重矩阵后，腕部相机黑屏时的操作成功率从 16.0% 升至 89.5%，画面恢复后 0.05 毫秒撤销编辑。</p>
+    </div>
+    <div class="blk why">
+      <span class="blk-k">关注理由</span>
+      <p>给神经网络加能力或修故障，多了一条可计算、可单独测试、可撤回的路径，与重新采集数据做强化学习形成互补。对端侧机器人和终端模型，压缩与规则注入共用同一套计算，能在不增加参数的前提下应对传感器失效等局部故障。</p>
+      <p>结果来自团队实测，跨架构通用性仍要看后续复现。</p>
+    </div>
+    <div class="datum"><b>来源：</b>LogicOrigin · <a href="https://logicorigin.com/research/neurocrispr">NeuroCRISPR: A Weight-Space Programming System</a>；机器之心 · <a href="https://www.jiqizhixin.com/articles/2026-12-23-12">报道</a></div>
+  </article>
+
+  <article class="card">
+    <span class="c-num"><b>04</b> / 05</span>
+    <h2 class="c-title">清华与生数科技开源 DexWAM，用五万小时第一视角人类数据预训练灵巧手模型</h2>
+    <div class="c-tags">
+      <span class="chip b">具身智能</span>
+      <span class="chip">开源模型</span>
+      <span class="chip o">灵巧操作</span>
+    </div>
+    <div class="blk">
+      <span class="blk-k">事件</span>
+      <p>清华大学与生数科技联合推出 DexWAM（Dexterous World Action Model），在约 5 万小时第一视角人类操作数据上做预训练，再以少量真机示范适配具体任务，并公开模型权重与后训练代码。团队先对视频做质量筛选、手部动作重定向与三级语言标注，模型在统一的 67 维动作空间中联合预测双腕位姿、手指关节角度和相机运动，用未来画面预测指导动作生成。</p>
+      <p>在两只 20 自由度 Wuji2 灵巧手的双臂平台上，每项任务用 150 条示范微调、测试 20 次，叠杯、喷水浇花、抓取试管三项任务的多视角策略平均成功率从 60.0% 提升到 86.7%，均高于 π0.5 与 OpenWAM-α。</p>
+    </div>
+    <div class="blk why">
+      <span class="blk-k">关注理由</span>
+      <p>灵巧手真机遥操作采集成本高，第一视角人类视频提供了可规模化的先验来源，把下游任务对真机示范量的需求压低。把相机运动纳入动作表示、训练时随机丢弃腕部视角，也直面了人类视频与机器人观测之间的差异。</p>
+      <p>人手与机械手运动学的重定向偏差仍在，精细触觉任务仍需真机数据补齐。</p>
+    </div>
+    <div class="datum"><b>来源：</b>机器之心 · <a href="https://www.jiqizhixin.com/articles/2026-12-23-10">清华、生数科技开源 DexWAM</a>；新浪财经 · <a href="https://finance.sina.com.cn/roll/2026-12-23/doc-inkfawrk4285574.shtml">报道</a></div>
+  </article>
+
+  <article class="card">
+    <span class="c-num"><b>05</b> / 05</span>
+    <h2 class="c-title">厘清智能发布 Litchi World 白皮书，编程智能体参与补齐仿真物理机制</h2>
+    <div class="c-tags">
+      <span class="chip b">AI Coding</span>
+      <span class="chip">具身智能</span>
+      <span class="chip o">物理仿真</span>
+    </div>
+    <div class="blk">
+      <span class="blk-k">事件</span>
+      <p>厘清智能于 2026-12-22 发布 Litchi World 白皮书，介绍面向机器人训练与评估的多尺度物理仿真平台。平台支持声、光、热、力仿真，由编程智能体参与构建训练环境与补充缺失物理机制，人工观察反馈确定建模方向，再经真实测量校准和独立真机试验验证。</p>
+      <p>白皮书报告 75 项任务，按接入顺序分三批，需要新增物理实现的任务占比依次为约 68%、32%、24%；留出真机测试中，柠檬手内连续旋转 30 秒完成 30/30 次，黄瓜削皮 19/20 次，药盒条码扫描 8/10 次，并计划从 LitchiCore 起逐步开源。</p>
+    </div>
+    <div class="blk why">
+      <span class="blk-k">关注理由</span>
+      <p>编程智能体在仿真平台里的角色从写脚本扩展到补物理实现，验证过的机制连同参数依据与适用条件被留存复用，使物理资产随任务批次累积。任务新增物理实现比例从 68% 降到 24%，给出了复用起效的早期证据。</p>
+      <p>跨尺度完整任务仍在建设中，当前数字来自具体任务与厂商白皮书。</p>
+    </div>
+    <div class="datum"><b>来源：</b>投资界 · <a href="https://news.pedaily.cn/202612/573551.shtml">厘清智能发布 Litchi World 白皮书</a>；机器之心 · <a href="https://www.jiqizhixin.com/articles/2026-12-22-14">报道</a></div>
+  </article>
+
+  <div class="tail">
+    <h2>采编说明</h2>
+    <p>条目均取自公开信息，数字以发布方原文为准，厂商自报的基准已逐条标注。时间窗覆盖 2026-12-22 至 12-23，均为近 48 小时内公开发布或披露的动态。</p>
+  </div>
+
+  <footer>
+    <span>LEION · DAILY AI · 第 139 期</span>
+    <span>整理：Leion · 2026-12-24 09:40 GMT+8</span>
+  </footer>
+
+</div>
+</body>
+</html>
