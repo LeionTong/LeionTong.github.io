@@ -268,3 +268,8 @@
 - 2026-12-24 · anomalyco/tear · 模型驱动的确定性测试工具，千种执行顺序找并发与协议缺陷
 - 2026-12-24 · opensetlabs/openset-llm · 无 GPU 的 CPU 推理引擎，8 核 8G 跑 27B，OpenAI 兼容接口
 - 2026-12-24 · haziqahmedqasmi/PeakCut · 自托管长视频与直播剪辑，本机转写，作者另有付费云版
+- 2026-12-25 · yc-software/qm · YC 开源的团队多智能体底座，Slack/网页里按成员与频道隔离沙箱
+- 2026-12-25 · abhinavxd/libredesk · 单二进制自托管客服台，共享收件箱与工单知识库
+- 2026-12-25 · RayLabsHQ/gitea-mirror · 定时镜像 GitHub/GitLab 仓库到自托管 Gitea/Forgejo
+- 2026-12-25 · David-Crty/databasement · 多数据库备份恢复调度面板，Docker 一键拉起
+- 2026-12-25 · s1t5/mail-archiver · 自托管邮件归档系统，多邮箱 IMAP 收取检索导出

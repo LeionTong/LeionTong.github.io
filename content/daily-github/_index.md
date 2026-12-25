@@ -6,6 +6,12 @@ title: "Daily Github"
 > 点击任意卡片，直达当期的完整图文报告（含五维评分与 30 分钟验证路径）。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-github/2026-12-25-0955.html">
+    <div class="da-card-date">2026-12-25 · 09:55</div>
+    <div class="da-card-title">自托管接手客服台、代码镜像与备份归档</div>
+    <div class="da-card-main">YC 出品的团队智能体底座 qm 与单文件客服台 Libredesk 覆盖协作侧替代，Gitea Mirror、Databasement、Mail-Archiver 把代码、数据库和邮件的保全收回自有环境。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-github/2026-12-24-1002.html">
     <div class="da-card-date">2026-12-24 · 10:02</div>
     <div class="da-card-title">智能体的运行机器与复现手段开始分开做</div>
