@@ -7,6 +7,12 @@ title: "Daily Terminal"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-terminal/2026-12-25-1046.html">
+    <div class="da-card-date">2026-12-25 · 10:46</div>
+    <div class="da-card-title">吊坠与眼镜抢同一块算力，四足桌宠把料件压到五十美元，打印六轴臂按工业做法交付</div>
+    <div class="da-card-main">本期五项：项链吊坠把硬件图纸、固件、手机与桌面端、云后端放在同一个仓库里开源；眼镜侧出现跨机型通用系统，一套代码跑两家硬件；两台 3D 打印四足与一台六轴桌面臂，把整机价压到料件加打印的范围。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-terminal/2026-12-24-1034.html">
     <div class="da-card-date">2026-12-24 · 10:34</div>
     <div class="da-card-title">七轴人形臂给出整机价，千元内双臂平台全件可打印，边缘运行时开始分层授权</div>

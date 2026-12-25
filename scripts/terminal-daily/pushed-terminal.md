@@ -326,3 +326,8 @@
 - 2026-12-24 · mendhak/waveshare-epaper-display · 树莓派加电子纸 HAT 的墙面看板，文档站含完整购物单
 - 2026-12-24 · peeriot/myrmic · WebAssembly 边缘运行时，接入层 MIT 或 Apache、平台层 GPL 加例外
 - 2026-12-24 · 8cheh/EAI-Lab · Windows 上的具身教学仿真，MuJoCo 加 RGB-D 与行为克隆全链路本机闭环
+- 2026-12-25 · BasedHardware/omi · 项链录音吊坠整机开源，硬件固件与云后端同仓，托管云付费
+- 2026-12-25 · Mentra-Community/MentraOS · 智能眼镜通用操作系统，跨机型接管配对与数据流
+- 2026-12-25 · dorianborian/sesame-robot · ESP32 迷你四足，五十美元料件加打印件，分发板可下单
+- 2026-12-25 · Source-Robotics/PAROL6-Desktop-robot-arm · 打印六轴桌面臂，408 毫米臂展，整机在售
+- 2026-12-25 · mike4192/spotMicro · 打印四足 Spot Micro 运动控制，ROS 步态加激光 SLAM
