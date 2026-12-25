@@ -6,6 +6,12 @@ title: "Daily AI"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-ai/2026-12-25-0939.html">
+    <div class="da-card-date">2026-12-25 · 09:39</div>
+    <div class="da-card-title">智能体上岗前的动作审计与终端里的随身编码</div>
+    <div class="da-card-main">四条动态分别落在智能体安全、AI coding 入口和具身决策模型。DeepMind 把审查点放在动作执行前，Devin 把云端编码代理带到移动端，商汤与紫东太初则把决策与具身基座模型压到更小参数规模并开放权重，便于本地部署和二次开发。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-ai/2026-12-24-0940.html">
     <div class="da-card-date">2026-12-24 · 09:40</div>
     <div class="da-card-title">智能体规模协作先补安全论证，物理仿真与权重编辑加快具身闭环</div>
