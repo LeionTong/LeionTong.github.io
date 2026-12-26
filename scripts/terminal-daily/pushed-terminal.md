@@ -331,3 +331,8 @@
 - 2026-12-25 · dorianborian/sesame-robot · ESP32 迷你四足，五十美元料件加打印件，分发板可下单
 - 2026-12-25 · Source-Robotics/PAROL6-Desktop-robot-arm · 打印六轴桌面臂，408 毫米臂展，整机在售
 - 2026-12-25 · mike4192/spotMicro · 打印四足 Spot Micro 运动控制，ROS 步态加激光 SLAM
+- 2026-12-26 · jeremiaa/magic-frame · 自托管家庭墙面显示板，照片日程天气与 HA 模块一屏聚合
+- 2026-12-26 · power-geek-tech/pg-dash-next · Home Assistant 墙面看板，按房间自动组织设备与屏幕
+- 2026-12-26 · asimovinc/asimov-1 · 开源人形机器人整机，公开机械图纸与制造清单
+- 2026-12-26 · traccar/traccar · GPS 追踪平台，200+ 协议接入定位告警与报表
+- 2026-12-26 · vernemq/vernemq · 分布式 MQTT Broker，Erlang/OTP 集群与插件扩展

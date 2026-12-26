@@ -7,6 +7,12 @@ title: "Daily Terminal"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-terminal/2026-12-26-1242.html">
+    <div class="da-card-date">2026-12-26 · 12:42</div>
+    <div class="da-card-title">家庭看板落到墙面屏幕，人形机器人开放整机图纸，定位平台与MQTT代理同步更新</div>
+    <div class="da-card-main">本期五项：两套 Home Assistant 墙面看板分别走家庭信息板与房间感知路线；一套开源人形机器人公开机械与制造清单；Traccar 与 VerneMQ 代表设备定位与 MQTT 消息两类服务端底座。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-terminal/2026-12-25-1046.html">
     <div class="da-card-date">2026-12-25 · 10:46</div>
     <div class="da-card-title">吊坠与眼镜抢同一块算力，四足桌宠把料件压到五十美元，打印六轴臂按工业做法交付</div>
