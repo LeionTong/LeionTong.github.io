@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEION · DAILY TERMINAL · NO.67 · 2026-11-29</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header class="masthead">
+  <div class="mh-top"><b>LEION · DAILY TERMINAL</b><span>NO.67 · 2026-11-29 · 20:03 GMT+8</span></div>
+  <h1>从 HDMI 转 CSI 的桥板到人形动作配方，都能直接复现</h1>
+  <p class="mh-sub">Kiosk Satellite 拿 3099 星把安卓平板变成 Home Assistant 专用屏，语音与视觉交给同门服务端；WarpKVM 放出三块 RK628H 桥板图纸，单条四通道 CSI 跑 4K30；电子纸波形表把 7.3 寸全刷从 22.4 秒压到 16.3 秒；PartyMimic 单卡 28 分钟训人形全身追踪；Uptime Orchestrator 让树莓派空盘从网络引导回装。</p>
+  <div class="spec-strip">
+    <div class="spec-cell"><span class="spec-k">本期扇区</span><span class="spec-v">智能屏显示 · 具身 · 服务端配套</span></div>
+    <div class="spec-cell"><span class="spec-k">入选</span><span class="spec-v">6 个仓库</span></div>
+    <div class="spec-cell"><span class="spec-k">检出口径</span><span class="spec-v">30 天内有推送 · 非 fork 非归档</span></div>
+  </div>
+</header>
+
+<div class="lede">
+  <p>屏幕这一格的三条分别落在整机、板级与波形。Kiosk Satellite 用一份安卓应用把平板变成 Home Assistant 的专用屏，语音、音乐、屏保都在本机跑，算力不够的语音与视觉交给同门服务端；WarpKVM 在自建 IP-KVM 的过程中做板，把三块 RK628H 桥板的原理图、贴片文件与主机驱动一起放出，HDMI 信号转成 CSI-2 之后才能被边缘 SoC 当成摄像头读；OpenDisplay 的开发者在业余时间把两类电子纸控制器的波形表逆向出来，顺带把全刷时间砍掉四分之一。</p>
+  <p>具身这一格的两条都在压成本。PartyMimic 把 41 小时动作库压进单卡 28 分钟的训练，附地形推断与两个检查点；Inspect Robots 把「同一道题跑遍各种本体」做成框架，评分、模型对话与配置一起留档，真机和仿真用同一套题目报数。</p>
+  <p>服务端配套只有一条，落在最烦的装机与救援。Uptime Orchestrator 让板子从自己的引导程序去网络上取签名恢复系统，空盘也能装机，读卡器和上门都省掉，托管与自建跑同一份代码。</p>
+</div>
+
+<div class="sec-head"><span class="n">01 — 智能屏显示</span><span class="t">平板当屏、桥板进板、波形管刷新</span></div>
+
+<article class="entry">
+  <span class="entry-no">1</span>
+  <div class="e-head">
+    <h2 class="e-name">Kiosk Satellite <span>jxlarrea/kiosk-satellite</span></h2>
+    <div class="e-meta"><span class="tag star">⭐ 3099</span><span class="tag">智能屏显示</span><span class="tag">部署: 应用（APK）</span><span class="tag warn">商业化: 弱</span><span class="tag up">2026.11.37 · 2026-11-29</span></div>
+  </div>
+  <p class="e-line"><b>定位</b>把任意安卓平板改造成 Home Assistant 专用自助屏的安卓应用，语音、音乐与屏保收在同一份安装包里。</p>
+  <p class="e-line"><b>亮点</b>自带 Voice Satellite，十种皮肤、计时器、播报与离线唤醒词，熄屏能唤醒，开着别的应用仍可后台收音；屏保接 Immich 相册、本地照片、时钟、天气与实时星图，靠设备摄像头做动检与人脸检测决定何时点亮，动检与人感同时上报给自动化；播放走 Sendspin 同步到 Music Assistant，也接 iPhone 与 Mac 的 AirPlay 或跟随 Home Assistant、Sonos 的播放器；仪表盘优化会在屏保期间暂停渲染，压低老设备的 CPU 与 GPU 占用，语音与连接不断。同门的 Ground Control 把语音与视觉挪到家里的服务器，CPU 与 NVIDIA GPU 两种装法，也能装成 Home Assistant 应用。</p>
+  <p class="e-line"><b>商业化</b>弱：整份作品按 CC BY-NC-ND 4.0 放出，个人非商用免费，禁用演绎版本；同门服务端同样禁止商用，集成商连改一版分发都不行，收费只能走定制实施。</p>
+  <div class="risk"><b>风险与坑</b>单一作者维护，社区供给面窄；ND 条款把二次分发锁死，硬件厂无法预装成商品；摄像头检测依赖具体机型的能力，工作流跨版本变化时只能跟上游。</div>
+</article>
+
+<article class="entry">
+  <span class="entry-no">2</span>
+  <div class="e-head">
+    <h2 class="e-name">RK628H 桥板 <span>WarpKVM/rk628-bridge-boards</span></h2>
+    <div class="e-meta"><span class="tag star">⭐ 51</span><span class="tag">智能屏显示</span><span class="tag">部署: 源码（图纸 + 贴片文件）</span><span class="tag warn">商业化: 中</span><span class="tag up">v1.0 · 2026-11-12</span></div>
+  </div>
+  <p class="e-line"><b>定位</b>三块把 HDMI 输入转成 MIPI CSI-2 摄像头流的小板，围绕瑞芯微 RK628H 设计，原理图、贴片文件与主机驱动一起开放。</p>
+  <p class="e-line"><b>亮点</b>单条四通道 CSI 跑 4K30 或 1080p120，双链路板到 4K60；EDID 可自定义并即时生效，不用拔插线缆；HDMI 音频走 I2S 或板上 DAC 出声。驱动补丁修掉三处原厂行为：写完 EDID 丢热插拔、从不上报音频、在不必要的高端芯片上压通道速率，另加热插拔死锁后的自动恢复。实测主机写着 Luckfox Aura（RV1126B）、树莓派 CM4 与 Pi 4B 的通道数、Firefly ROC-RK3576-PC，每块板的物料清单、钻孔文件与嘉立创贴片单都在目录里。</p>
+  <p class="e-line"><b>商业化</b>中：HDMI 采集与 IP-KVM 类产品正缺这一层桥接，图纸公开之后，器件选型、贴装与调试仍是能收费的部分，做板商可以按参考设计接单。</p>
+  <div class="risk"><b>风险与坑</b>CERN-OHL-S-2.0 是强互惠许可，改过的板子必须同样开源；双 22 针那块只有电路没打样；0.5 毫米 FPC 与主机通道配置绑得紧，接错直接黑屏；数据来自单件板实测。</div>
+</article>
+
+<article class="entry">
+  <span class="entry-no">3</span>
+  <div class="e-head">
+    <h2 class="e-name">电子纸波形表研究 <span>jonasniesner/epaper-lut-research</span></h2>
+    <div class="e-meta"><span class="tag star">⭐ 27</span><span class="tag">智能屏显示</span><span class="tag">部署: 源码</span><span class="tag warn">商业化: 中</span><span class="tag up">v1.0 · 2026-11-25</span></div>
+  </div>
+  <p class="e-line"><b>定位</b>把两类电子纸控制器的波形表逆向出来，配一套解码、校验、生成与计时的工具，给出局部刷新与快速刷新的实测结果。</p>
+  <p class="e-line"><b>亮点</b>覆盖 Spectra 6 的 800 字节表（寄存器 0x20）与 JD7966x 系黑白黄红屏的 535 字节表；7.3 寸全刷从出厂 22.4 秒降到 16.3 秒，7.09 寸从 30.0 秒降到 17.3 秒；八次仪表盘更新用单一波形表 123 秒，改成每次挑最优表降到 80 秒；2.9 寸黑白黄红屏换一个时间只要 0.13 秒；多两遍扫描能多出 22 个颜色，作者标了暂定。MIT 授权，v1.0 附约三分钟演示视频。</p>
+  <p class="e-line"><b>商业化</b>中：MIT 允许商用，价签、胸牌与桌面屏要把局部刷新做进去就得靠这类表；值钱的部分是把表调到不伤屏的工程服务，表本身不值钱。</p>
+  <div class="risk"><b>风险与坑</b>直流不平衡的波形会让像素卡死或留下永久残影，自定义波形直接作废保修；写明不得写 OTP/MTP；每次上传前要过 <code>python -m epdlut.lint</code> 的电荷校验，刷新完必须发 POF；多数型号只有一块样品，没有寿命与温度窗口外的数据。</div>
+</article>
+
+<div class="sec-head"><span class="n">02 — 具身</span><span class="t">训练压到单卡半小时，评测跨本体报数</span></div>
+
+<article class="entry">
+  <span class="entry-no">4</span>
+  <div class="e-head">
+    <h2 class="e-name">PartyMimic <span>Roboparty/PartyMimic</span></h2>
+    <div class="e-meta"><span class="tag star">⭐ 226</span><span class="tag">具身</span><span class="tag">部署: 源码</span><span class="tag warn">商业化: 中</span><span class="tag up">无发版 · 2026-11-29</span></div>
+  </div>
+  <p class="e-line"><b>定位</b>人形机器人全身动作追踪的训练配方，一次训练覆盖 41 小时动作库，单张 RTX 4090 上 28 分钟出策略。</p>
+  <p class="e-line"><b>亮点</b>在五组留出集上零样本泛化，操作类片段（G1）误差 21.4 毫米，为对比方法里最低；两种参考编码器（MLP 与交叉注意力）、两种输入模态（关节角，或骨盆加五个关键点）；地形参数会为每段动作推断箱子、座椅、楼梯、墙与梯子并做物理校验，过滤后的 BONES-SEED 上 99% 片段在 3000 步内训成，G1 的 129205 段 13 分钟、RP1 的 127702 段 20 分钟；仓库自带两个训练好的检查点、RP1 重定向代码与数据多样性分析。MIT 授权。</p>
+  <p class="e-line"><b>商业化</b>中：整机厂缺的是把公开动作数据低成本转成可跑策略的办法，利润落在整机、动作数据与现场调参，训练代码开源反而降低了整机软件的门槛。</p>
+  <div class="risk"><b>风险与坑</b>成绩来自仿真与项目页视频，sim2real 仍要看真机对齐；复现门槛是 24GB 显存，多卡与低显存路线没写；方法依赖 G1 与 RP1 的模型与数据，换本体要重做重定向。</div>
+</article>
+
+<article class="entry">
+  <span class="entry-no">5</span>
+  <div class="e-head">
+    <h2 class="e-name">Inspect Robots <span>robodeltas/inspect-robots</span></h2>
+    <div class="e-meta"><span class="tag star">⭐ 78</span><span class="tag">具身</span><span class="tag">部署: 源码</span><span class="tag warn">商业化: 中</span><span class="tag up">无发版 · 2026-11-26</span></div>
+  </div>
+  <p class="e-line"><b>定位</b>面向物理智能的评测框架，基准定义一次，就能让任意策略在任意本体上跑同一套题目。</p>
+  <p class="e-line"><b>亮点</b>策略可以是 LLM 智能体或 VLA，本体可以是真机臂、人形或仿真；每次运行落一份可审计日志，评分、模型对话全文与完整配置都留档；可视化直接接 Rerun；用法对标评测框架 Inspect AI 的习惯，附带类型严格检查与公开文档字符串的完整覆盖；<code>uv pip install "inspect-robots[rerun]"</code> 即装，MIT 授权。</p>
+  <p class="e-line"><b>商业化</b>中：验收与采购环节需要第三方能复跑的基准，硬件厂与集成商用同一套题目报数，工具开源、实施与定制基准可以收费。</p>
+  <div class="risk"><b>风险与坑</b>自标 alpha，接口会变，依赖前要钉版本；11 月 26 日建仓，适配的真机与仿真后端还在补，能跑的领域有限；评测可比性取决于各自本体的标定质量。</div>
+</article>
+
+<div class="sec-head"><span class="n">03 — 服务端配套</span><span class="t">空盘从网络回来，收费点写进许可</span></div>
+
+<article class="entry">
+  <span class="entry-no">6</span>
+  <div class="e-head">
+    <h2 class="e-name">Uptime Orchestrator <span>uptime-lab/orchestrator</span></h2>
+    <div class="e-meta"><span class="tag star">⭐ 46</span><span class="tag">服务端配套</span><span class="tag">部署: 容器 / 源码</span><span class="tag warn">商业化: 强</span><span class="tag up">platform-v0.2.1 · 2026-11-25</span></div>
+  </div>
+  <p class="e-line"><b>定位</b>树莓派机队的网络引导与远程管理服务，板子从自己的引导程序向服务器取一个签名恢复系统，空盘也能装机。</p>
+  <p class="e-line"><b>亮点</b>不需要 PXE 与 TFTP，也不需要读卡器：浏览器里把引导目标切到恢复，板子就从网络回来重装；装好之后统一管登录账号、运行的软件、密钥与定时任务；支持 Pi 4、Pi 5、CM4 与 CM5，板子主动外连，能待在 NAT 后面，只要求有线以太网与 DHCP；托管服务与自建服务器跑同一份代码，公开发布 platform-v0.2.1。许可按目录切分，代理与协议工具是 Apache-2.0，后端与前端用 Fair Core License 1.0。</p>
+  <p class="e-line"><b>商业化</b>强：收费点写进许可条款，受保护的是签名授权文件里的设备配额，放行多少台由后端校验，自建与托管共用同一套校验，满两年自动转 Apache-2.0。</p>
+  <div class="risk"><b>风险与坑</b>公开 beta，安装文档顶部逐条列了尚未验证的能力；引导失败只能靠恢复目标兜底，配置写错会反复回滚；无线不参与引导，部署点必须留网线；两年转许可意味着技术壁垒有期限。</div>
+</article>
+
+<div class="tail">
+  <h2>本期判断</h2>
+  <ol>
+    <li>屏幕侧的开放重心落在桥板与波形表上。桥板决定 HDMI 信号能不能进边缘 SoC，波形表决定电子纸能不能做局部刷新，两处都是整机厂真正卡住的地方。</li>
+    <li>人形的瓶颈在数据到策略的转换效率。单卡半小时训出全身追踪、同一套评测跨本体报数，两件事同时出现，整机厂的软件投入可以压到更小。</li>
+    <li>服务端开始用许可条款承接生意。设备配额由签名授权控制、两年后自动转开源许可，这套安排在自建与托管之间留出了收钱的位置。</li>
+  </ol>
+</div>
+
+<div class="colophon"><span>整理 Leion</span><span>2026-11-29 20:03 GMT+8</span></div>
+
+</div>
+</body>
+</html>

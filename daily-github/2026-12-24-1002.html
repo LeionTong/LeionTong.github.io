@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEION · DAILY GITHUB NO.84 — 2026-12-24</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+
+</style>
+</head><body>
+<div class="sheet">
+
+<header class="masthead">
+<div class="mh-top"><span><b>LEION · DAILY GITHUB</b></span><span>NO.84 · 2026-12-24 · 10:02 GMT+8</span></div>
+<h1>智能体的运行机器与复现手段开始分开做</h1>
+<p class="mh-sub">NVIDIA 的 NOCA 把电脑操作放进隔离虚拟机，Decepticon 把红队攻击栈装进 Docker Compose，Tear 用确定性调度复现并发缺陷，OpenSet-LLM 与 PeakCut 分别把推理和剪辑搬回本机，五条都在划清智能体跑在哪台机器上、每一步的证据留在哪里。</p>
+<div class="spec-strip"><div class="spec-cell"><span class="spec-k">日期</span><span class="spec-v">2026-12-24</span></div><div class="spec-cell"><span class="spec-k">条目</span><span class="spec-v">5</span></div><div class="spec-cell"><span class="spec-k">配比</span><span class="spec-v">主流 2 · 小众 3</span></div><div class="spec-cell"><span class="spec-k">数据</span><span class="spec-v">GitHub API 当天实测</span></div></div>
+</header>
+
+<div class="lede">
+<span class="tag">今日视角</span>
+<p>智能体真开始干活之后，采购方第一句问的是它跑在哪台机器上、每一步有没有留痕。隔离虚拟机、可复跑的靶场、确定性的调度器，这三样东西决定了智能体能不能进正式流程；另外两个项目把推理与剪辑收回自己的机器，省的是一张张账单。</p>
+</div>
+
+<section>
+<div class="sec-head"><span class="n">MAINSTREAM</span><span class="t">主流视野</span></div>
+<div class="entry">
+<div class="entry-no">01</div>
+<div class="e-head">
+<h3 class="e-name">NVIDIA NOCA <span>NVIDIA/NOCA</span></h3>
+<div class="e-meta"><span class="tag star">⭐ 11,224</span>
+<span class="tag up">近 30 天 +4,793（star-history）</span>
+<span class="tag">Python</span>
+<span class="tag">Apache-2.0</span>
+<span class="tag">最近提交 2026-12-23</span></div>
+</div>
+<p class="e-line"><b>定位</b>把电脑操作智能体连同隔离虚拟机、沙箱与工具审批串成一条可复现的实验流水线，由一个 Go 写的命令行驱动。</p>
+<p class="e-line"><b>痛点</b>智能体操作真实桌面的验证卡在两件事：能不能跑在隔离环境里、每一步有没有留下来。自己攒 VM、录屏、审批与凭据分离，起步就是几周工作量。</p>
+<p class="e-line"><b>付费</b>Apache-2.0 开源，官方不直接收费；买方价值在替掉 Browserbase 一类按会话计费的电脑操作服务与外包界面回归测试的工时，采购方是自动化团队与测试部门。</p>
+<p class="e-line"><b>规模化</b>任务协议、工具服务与模型供应商解耦，一套命令行管多台目标机，换场景主要是写任务而不是改代码。</p>
+<p class="e-line"><b>边际成本</b>低，纯软件加容器镜像；开销跟着目标虚拟机和模型调用走，不随客户数量线性上升。</p>
+<pre>curl -fsSL &quot;https://github.com/NVIDIA/NOCA/releases/download/v0.0.2/install.sh&quot; | NOCA_INSTALL_VERSION=v0.0.2 sh
+noca version</pre><pre># 跑完整实验还要 Multipass 或一台可 SSH 的目标机，外加一个 OpenAI 兼容端点</pre>
+<div class="risk"><b>风险与坑</b>版本还在 v0.0.2，命令行接口会变；基准里的高分依赖前沿模型，复现评测的调用成本不低；镜像与控制器的签名校验在私有环境要多配一步。</div>
+<div class="scores">
+<div class="sc"><span class="sc-k">商业化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div><div class="sc"><span class="sc-k">规模化</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div><div class="sc"><span class="sc-k">边际成本</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div><div class="sc"><span class="sc-k">验证速度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div><div class="sc"><span class="sc-k">成熟度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+</div>
+<div class="wsum">加权总分 <b>4.3</b></div>
+</div>
+<div class="entry">
+<div class="entry-no">02</div>
+<div class="e-head">
+<h3 class="e-name">Decepticon <span>BitterSecurity/Decepticon</span></h3>
+<div class="e-meta"><span class="tag star">⭐ 23,212</span>
+<span class="tag up">近 30 天 未获取到 · 本周 +5,794</span>
+<span class="tag">Python</span>
+<span class="tag">Apache-2.0</span>
+<span class="tag">最近提交 2026-12-23</span></div>
+</div>
+<p class="e-line"><b>定位</b>自主渗透测试智能体，命令行加一套 Docker Compose 攻击栈，从侦察、利用到后渗透出报告。</p>
+<p class="e-line"><b>痛点</b>红队人力贵、交付周期长；多数所谓 AI 黑客只跑一遍扫描器就给结论。把完整攻击链做成可复跑的栈，才有可能进入正式交付流程。</p>
+<p class="e-line"><b>付费</b>Apache-2.0 开源，官网已挂桌面版等候名单，路径是自托管免费加团队版收费；客户是安全服务商与企业安全部门，预算本来就按人天计。</p>
+<p class="e-line"><b>规模化</b>攻击方法与具体靶标解耦，装好一套可对不同客户环境复用，报告与证据链格式统一。</p>
+<p class="e-line"><b>边际成本</b>低，纯软件与容器；主要开销是模型调用和靶场算力。</p>
+<pre>curl -fsSL https://decepticon.red/install -o decepticon-install.sh &amp;&amp; bash decepticon-install.sh
+decepticon onboard   # 选模型供应商、填 key、选档位
+decepticon</pre><pre># 装完即进终端界面；官方建议先下载安装脚本读一遍再执行</pre>
+<div class="risk"><b>风险与坑</b>攻防类项目容易被误用，授权范围要自己守住；Rust 重写还在进行，桌面端没发布；一周涨近六千星，维护能否跟上要看 issue 处理速度。</div>
+<div class="scores">
+<div class="sc"><span class="sc-k">商业化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div><div class="sc"><span class="sc-k">规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div><div class="sc"><span class="sc-k">边际成本</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div><div class="sc"><span class="sc-k">验证速度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div><div class="sc"><span class="sc-k">成熟度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+</div>
+<div class="wsum">加权总分 <b>4.1</b></div>
+</div>
+</section>
+<section>
+<div class="sec-head"><span class="n">NICHE</span><span class="t">小众切口</span></div>
+<div class="entry">
+<div class="entry-no">03</div>
+<div class="e-head">
+<h3 class="e-name">Tear <span>anomalyco/tear</span></h3>
+<div class="e-meta"><span class="tag star">⭐ 2,241</span>
+<span class="tag up">近 30 天 +2,241（12-10 创建）</span>
+<span class="tag">TypeScript</span>
+<span class="tag">MIT</span>
+<span class="tag">最近提交 2026-12-23</span></div>
+</div>
+<p class="e-line"><b>定位</b>模型驱动的确定性测试工具，把真实应用放进可控调度器跑上千种执行顺序，专找并发、状态与协议缺陷。</p>
+<p class="e-line"><b>痛点</b>先查后写、重复扣款这类竞态在 CI 里偶发，团队靠重试和翻日志猜。确定性调度加回放令牌，能把偶发变成必现，还能把失败缩到最小步骤。</p>
+<p class="e-line"><b>付费</b>MIT，npm 与 cargo 分发，背后是 anomalyco；买单方是需要可靠性证明的工程团队，替代自研压测与外包安全测试。</p>
+<p class="e-line"><b>规模化</b>一套引擎覆盖 TypeScript、Rust、Swift，测试写在既有 test runner 里，换项目不改方法论。</p>
+<p class="e-line"><b>边际成本</b>低，纯开发依赖，本地跑，不产生服务端开销。</p>
+<pre>npm install --global @anomaly/tear
+npx tear init shop &amp;&amp; (cd shop &amp;&amp; npm install)
+npx tear test shop/shop.tear.ts --plant-bug</pre><pre># 需要 Node 18+ 与 Bun；--plant-bug 会种一个已知缺陷，用来看它能否抓到</pre>
+<div class="risk"><b>风险与坑</b>写模型测试要先想清动作集与不变式，学习成本高于普通单测；项目 14 天，二进制解析、浏览器组件这些边界还在补。</div>
+<div class="scores">
+<div class="sc"><span class="sc-k">商业化</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div><div class="sc"><span class="sc-k">规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div><div class="sc"><span class="sc-k">边际成本</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div><div class="sc"><span class="sc-k">验证速度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div><div class="sc"><span class="sc-k">成熟度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+</div>
+<div class="wsum">加权总分 <b>4.0</b></div>
+</div>
+<div class="entry">
+<div class="entry-no">04</div>
+<div class="e-head">
+<h3 class="e-name">OpenSet-LLM <span>opensetlabs/openset-llm</span></h3>
+<div class="e-meta"><span class="tag star">⭐ 1,949</span>
+<span class="tag up">近 30 天 未获取到（11-13 创建）</span>
+<span class="tag">Python</span>
+<span class="tag">MIT</span>
+<span class="tag">最近提交 2026-12-09</span></div>
+</div>
+<p class="e-line"><b>定位</b>跑在现成 CPU 上的推理引擎，8 核 8 GB 内存把 27B 跑到 17–20 tok/s，对外给 OpenAI 兼容接口。</p>
+<p class="e-line"><b>痛点</b>私有化部署常被显卡预算卡住。8 核云主机就能出 27B 级别的可用对话质量，硬件成本差一个数量级。</p>
+<p class="e-line"><b>付费</b>MIT。卖点是省下的 GPU 与 API 账单，客户是私有化交付商、边缘机房与把推理放进内网的企业。</p>
+<p class="e-line"><b>规模化</b>一行安装加容器镜像，同机切模型不改接口，交付过程可复制。</p>
+<p class="e-line"><b>边际成本</b>低，不用 GPU，也不依赖外部 API，成本落在 CPU 时长。</p>
+<pre>curl -fsSL https://raw.githubusercontent.com/opensetlabs/openset-llm/main/get.sh | bash
+openset-llm</pre><pre># 仅 Linux x86-64（AVX-512 最快，AVX2 可用）；Windows 走 WSL2</pre>
+<div class="risk"><b>风险与坑</b>模型是 PrismML 的三元量化 Bonsai 系列，通用能力与同规模全精度模型有差距；x86-64 之外没有路径，ARM 服务器用不了。</div>
+<div class="scores">
+<div class="sc"><span class="sc-k">商业化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div><div class="sc"><span class="sc-k">规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div><div class="sc"><span class="sc-k">边际成本</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div><div class="sc"><span class="sc-k">验证速度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div><div class="sc"><span class="sc-k">成熟度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+</div>
+<div class="wsum">加权总分 <b>4.2</b></div>
+</div>
+<div class="entry">
+<div class="entry-no">05</div>
+<div class="e-head">
+<h3 class="e-name">PeakCut <span>haziqahmedqasmi/PeakCut</span></h3>
+<div class="e-meta"><span class="tag star">⭐ 2,382</span>
+<span class="tag up">近 30 天 未获取到（11-14 创建）</span>
+<span class="tag">Python</span>
+<span class="tag">MIT</span>
+<span class="tag">最近提交 2026-12-22</span></div>
+</div>
+<p class="e-line"><b>定位</b>把长视频与直播剪成竖屏带字幕短片，跑在自己的电脑或服务器上，用自己买的模型 key。</p>
+<p class="e-line"><b>痛点</b>创作者订阅 Opus Clip 一类服务按月付费，长视频量大时开销可观，素材还要整段上传到别人服务器。</p>
+<p class="e-line"><b>付费</b>开源版免费自托管，作者另有 peakcut.live 付费订阅（托管录制、内置 AI）。开源版是入口，付费版已经在收钱，商业闭环看得见。</p>
+<p class="e-line"><b>规模化</b>同一套流水线服务多个创作者，模板与发布路径固定，属于标准交付。</p>
+<p class="e-line"><b>边际成本</b>中，纯软件但没有 GPU 也能跑；成本是 CPU、ffmpeg 与转写时间，不按席位增长。</p>
+<pre>git clone https://github.com/haziqahmedqasmi/PeakCut.git &amp;&amp; cd PeakCut
+pip install -r requirements.txt
+python -m studio.server</pre><pre># 也可 docker compose up -d --build 一次性起服务；转写在本机跑，音频不出机器</pre>
+<div class="risk"><b>风险与坑</b>创作者工具价格敏感，Opus Clip、Klap 这些成熟产品已在位；直播录制要求自己的机器常开；开源版功能滞后于付费版。</div>
+<div class="scores">
+<div class="sc"><span class="sc-k">商业化</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div><div class="sc"><span class="sc-k">规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div><div class="sc"><span class="sc-k">边际成本</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div><div class="sc"><span class="sc-k">验证速度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div><div class="sc"><span class="sc-k">成熟度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+</div>
+<div class="wsum">加权总分 <b>4.2</b></div>
+</div>
+</section>
+
+<section class="tail">
+<h2>今日首选</h2>
+<p><b>NVIDIA NOCA</b>。电脑操作智能体的瓶颈已经从模型能力挪到环境隔离与操作留痕，NOCA 把这两件事连同虚拟机、沙箱、凭据分离一起做成了命令行流程，企业评审时省掉最多解释成本。Apache-2.0 加 NVIDIA 维护，基准与论文都公开，验证的是路线而不是营销数字。</p>
+
+<h2>组合观察</h2>
+<p>五个项目分头解决同一个前置问题：智能体要进生产，先得有个能被审计的运行位置。NOCA 用隔离虚拟机、Decepticon 用 Compose 靶场、Tear 用确定性调度器，三家都在卖「可复现」这件事；OpenSet-LLM 与 PeakCut 则把算力和素材处理收回本机，让每月的固定支出变成一次性硬件投入。</p>
+
+<h2>暂不建议碰</h2>
+<ol>
+<li><b>walidboulanouar/freefall</b>（41,685★）——九天涨到四万一千星，同时积下 2,470 个未处理 issue；「OpenAI Skydive 开源替代」这一周已经冒出 opensky、DeskDive、Dardo 等多个同类，功能都在抢同一块场景。热度已经跑在维护能力前面，挑选时要看谁能先把 issue 清下去。</li>
+<li><b>Ray-lea/Argus</b>（34,718★，AGPL-3.0）——Windows 任务管理器重写，一周涨一万一千星，但桌面系统工具长期没有付费习惯，AGPL 又挡住闭源分发，商业路径比技术亮点薄很多。</li>
+</ol>
+</section>
+
+<footer class="colophon">
+<span>LEION · DAILY GITHUB NO.84</span>
+<span>Leion · 2026-12-24 10:02 GMT+8</span>
+</footer>
+
+</div></body></html>

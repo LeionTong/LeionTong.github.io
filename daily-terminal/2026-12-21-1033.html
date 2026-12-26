@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEION · DAILY TERMINAL · NO.85 · 2026-12-21</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header class="masthead">
+  <div class="mh-top">
+    <b>LEION · DAILY TERMINAL</b>
+    <span>NO.85 · 2026-12-21 · 10:33 GMT+8</span>
+  </div>
+  <h1>自托管物联网平台把授权改成按设备分档，语音与腕上入口转向自建主机</h1>
+  <p class="mh-sub">本期六项：ThingsBoard 新许可按设备数与商用性质分档，Magistrala 与 OpenRemote 在设备接入与规则引擎上继续推进，另有把 Nest Mini 接回本地语音管线的桥接、Mac 上的中文双工原型，以及一块把智能体审批搬到手腕的表盘。</p>
+  <div class="spec-strip">
+    <div class="spec-cell"><span class="spec-k">入选</span><span class="spec-v">6 项</span></div>
+    <div class="spec-cell"><span class="spec-k">扇区</span><span class="spec-v">服务端配套 · 语音终端 · 穿戴</span></div>
+    <div class="spec-cell"><span class="spec-k">许可</span><span class="spec-v">BSL-1.1 1 · Apache-2.0 1 · AGPL-3.0 1 · MIT 3</span></div>
+    <div class="spec-cell"><span class="spec-k">采集</span><span class="spec-v">GitHub 全站实测</span></div>
+  </div>
+</header>
+
+<div class="lede">
+  <span class="tag">本期主线</span>
+  <p>ThingsBoard 从 4.4.0 起把授权从宽松许可换成分档的 BSL：无商用目的且全组织设备不超过 1000 台可以免费用；有商用目的压到 100 台、且只能跑一台生产服务器，同时要求保留界面里的品牌标识并向授权方申请免费许可密钥。代码照样公开，设备规模一上去就要谈商业许可，这条线由平台自己划定了成本的分界。</p>
+  <p>另外两条服务端项目走的是相反的两个方向。Magistrala 保持 Apache-2.0，功能面窄、社区也小；OpenRemote 是 AGPL-3.0，五年以上持续开发，资产、能源与车队模块齐全，代价是五百多枚未关议题。语音终端与穿戴这两头这次捞到的仓库都不大，共同点是把转写、合成和智能体编排全推到自建主机上，设备端只留采集、播放与按键。</p>
+</div>
+
+<div class="entry">
+  <span class="entry-no">01</span>
+  <div class="e-head">
+    <h2 class="e-name">ThingsBoard <span>thingsboard/thingsboard</span></h2>
+    <div class="e-meta">
+      <span class="tag star">★ 22813</span>
+      <span class="tag">服务端配套</span>
+      <span class="tag">部署：容器</span>
+      <span class="tag up">商业化：强</span>
+      <span class="tag warn">BSL-1.1</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>开源物联网平台，设备接入覆盖 MQTT、CoAP、LwM2M、SNMP 与 HTTP，向上接规则引擎、可视化大屏与告警。</p>
+  <p class="e-line"><b>亮点</b>单仓即一套完整的平台服务端，从设备注册、遥测入库到规则链与看板都在同一个部署里，容器编排与集群方案随仓库放出；v4.4.2 在 2026-12-09 发布，九天内还持续有提交，企业级的接入协议面在开源项目里少见地齐全。</p>
+  <p class="e-line"><b>商业化</b>BSL 的分档写在 LICENSE 正文里，1000 台与 100 台两条线的差别决定了自建到什么规模开始付费；识别到标准许可前先看这层设备数上限，是评估自建成本的第一步。</p>
+  <div class="risk"><b>风险与坑</b>免费用还挂着两个附加条件：界面中 ThingsBoard 名称与「Powered by ThingsBoard」必须保留，且生产环境要向授权方申请免费许可密钥、不得绕过密钥校验；超限即转商业授权，按 BSL 惯例多年后才会转成宽松许可。416 枚未关议题，二次开发的改动面很大。</div>
+  <p class="e-line"><b>版本</b>v4.4.2（2026-12-09）· 最近推送 2026-12-18 · 创建 2016-12-01</p>
+</div>
+
+<div class="entry">
+  <span class="entry-no">02</span>
+  <div class="e-head">
+    <h2 class="e-name">Magistrala <span>absmach/magistrala</span></h2>
+    <div class="e-meta">
+      <span class="tag star">★ 2665</span>
+      <span class="tag">服务端配套</span>
+      <span class="tag">部署：容器</span>
+      <span class="tag up">商业化：中</span>
+      <span class="tag">Apache-2.0</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>Go 写的自托管物联网平台，把设备接入、凭据与访问控制放在同一套服务里，协议侧挂 MQTT、CoAP、WebSocket、LoRaWAN 与 OPC-UA。</p>
+  <p class="e-line"><b>亮点</b>一条 make 命令拉起整套容器栈，首次运行自动生成证书与密钥，首页即管理后台；主题词把分布式系统、边缘计算与电信都列进去，面向的是运营商与边缘侧机群而不是家用场景；v1.0.0 在 2026-09-04 打了正式版，版本号已经脱离预发布阶段。</p>
+  <p class="e-line"><b>商业化</b>Apache-2.0 无设备数限制，只要求保留声明，闭源改造与再分发都放得开；产品由 Abstract Machines 一家维护并卖托管版，代码本身可作为自建底座。</p>
+  <div class="risk"><b>风险与坑</b>234 枚未关议题，仓库热度主要靠单一维护方，一旦公司战略转向，社区接力能力有限；本地启动的 admin 与默认口令必须换，作者在 README 里明写了这一点；release 节奏偏慢，1.0.0 之后近三个月没有新版本。</div>
+  <p class="e-line"><b>版本</b>v1.0.0（2026-09-04）· 最近推送 2026-12-14 · 创建 2015-07-06</p>
+</div>
+
+<div class="entry">
+  <span class="entry-no">03</span>
+  <div class="e-head">
+    <h2 class="e-name">OpenRemote <span>openremote/core</span></h2>
+    <div class="e-meta">
+      <span class="tag star">★ 2237</span>
+      <span class="tag">服务端配套</span>
+      <span class="tag">部署：容器</span>
+      <span class="tag up">商业化：中</span>
+      <span class="tag warn">AGPL-3.0</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>面向楼宇、能源与车队的物联网平台，资产台账、规则引擎、OTA 更新与内置 MQTT 代理一起给出，Modbus 侧可直连工业设备。</p>
+  <p class="e-line"><b>亮点</b>把「设备管理 + 能源监测 + 规则编排」当成一个产品的三块而不是插件，主题词里能耗与车队遥测占多数，落点偏基础设施运维；1.36.0 在 2026-12-14 发布，最近一次推送就是今天凌晨，release 节奏保持在两周一档。</p>
+  <p class="e-line"><b>商业化</b>AGPL 之下做私有化交付与定制服务是现成生意，改动不上交服务端就不触发开源义务；要闭源分发就得按著佐权处理，适合以项目制交付的集成商。</p>
+  <div class="risk"><b>风险与坑</b>505 枚未关议题是本栏服务端项目里最多的，问题积压说明了支持面；五年的老仓库到今天仍是单体大工程，裁剪成本高；LICENSE 为 AGPL-3.0 正文，与官网的商业版条款并存，采购前要分清版本边界。</div>
+  <p class="e-line"><b>版本</b>1.36.0（2026-12-14）· 最近推送 2026-12-21 · 创建 2016-02-03</p>
+</div>
+
+<div class="entry">
+  <span class="entry-no">04</span>
+  <div class="e-head">
+    <h2 class="e-name">Spoofoogle <span>bskrobek/spoofoogle</span></h2>
+    <div class="e-meta">
+      <span class="tag star">★ 136</span>
+      <span class="tag">语音终端</span>
+      <span class="tag">部署：源码</span>
+      <span class="tag up">商业化：中</span>
+      <span class="tag">MIT</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>给 Google Home Mini 一代与 Nest Mini 二代搭本地语音桥，沿用音箱原厂唤醒词，转写与合成都在自建 Linux 主机上跑。</p>
+  <p class="e-line"><b>亮点</b>不刷固件、不换唤醒词，靠 TLS 兼容办法让原厂系统接上自建端点；识别用本地 Whisper、合成用本地 Piper，回答走原生语音通道，续听窗口内可以不用再喊唤醒词；计时器走音箱自有协议并用原厂提示音，不借用 Cast 的 TTS；可选接 Home Assistant，MCP 供给模型调用工具；带波兰语与英语双语面板。</p>
+  <p class="e-line"><b>商业化</b>存量音箱改造不换硬件，适合做小规模语音入口的自托管交付；MIT 无附加限制，缺陷在于它替的是 Google 一家，覆盖面就锁在那批出货量上。</p>
+  <div class="risk"><b>风险与坑</b>只支持固件 3.78.540761，3.79.564706 已被作者标为不支持，音箱一旦自动升级就掉线；依赖一枚已吊销的中间证书做兼容，能不能过要在每台设备上跑语音测试；仍是实验性 alpha，0.8.0-alpha.5 未打正式版，8 枚未关议题。</div>
+  <p class="e-line"><b>版本</b>0.8.0-alpha.5（预发布）· 最近推送 2026-12-13 · 创建 2026-12-07</p>
+</div>
+
+<div class="entry">
+  <span class="entry-no">05</span>
+  <div class="e-head">
+    <h2 class="e-name">Bitty <span>avilabss/bitty.cool</span></h2>
+    <div class="e-meta">
+      <span class="tag star">★ 33</span>
+      <span class="tag">穿戴</span>
+      <span class="tag">部署：源码</span>
+      <span class="tag up">商业化：中</span>
+      <span class="tag">MIT</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>Wear OS 手表上的自托管助手，服务端跑在自己的机器上，表盘用 LED 点阵画出一张脸，按住按键说话、出声回话。</p>
+  <p class="e-line"><b>亮点</b>把编码智能体的审批搬到手腕：Claude Code、Codex 与 OpenChamber 的许可提示显示在表上，一键放行或拒绝，不提供「永久同意」；说过的常用指令一秒内直出，不经模型，重复请求会被提议固化成快捷语，仍需确认才生效；接 Hermes Agent 与 OpenClaw 当对话后端，另有一整天的旁听录音与夜间转写。</p>
+  <p class="e-line"><b>商业化</b>护城河在「离机时的审批与通知」这个位置，与桌面编码工作流绑得紧；MIT 可改造，做腕上控制面板的厂家能直接拿去当参考实现。</p>
+  <div class="risk"><b>风险与坑</b>创建第四天，仅一枚未关议题，真机覆盖靠作者自己；不自建 worker 时识别退回手表自带、也就是 Google 的语音服务，「全本地」取决于有没有部署转写端；旁听全天录音对存储与电量都是压力；v1.0.1 与首个版本只隔两小时，版本序号还不能说明稳定性。</div>
+  <p class="e-line"><b>版本</b>v1.0.1（2026-12-18）· 最近推送 2026-12-18 · 创建 2026-12-17</p>
+</div>
+
+<div class="entry">
+  <span class="entry-no">06</span>
+  <div class="e-head">
+    <h2 class="e-name">小澜 DuplexVoice <span>limit-coding/DuplexVoice</span></h2>
+    <div class="e-meta">
+      <span class="tag star">★ 31</span>
+      <span class="tag">语音终端</span>
+      <span class="tag">部署：源码</span>
+      <span class="tag up">商业化：弱</span>
+      <span class="tag">MIT</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>Apple Silicon 上的中文双工语音助手原型，一边播报一边听，插话说「停一下」就能打断，说「嗯嗯」让它继续。</p>
+  <p class="e-line"><b>亮点</b>语音活动检测与话轮判断都留在本机，Qwen3-ASR 认普通话、Qwen3-TTS 出九种音色，默认模式只复述不联网；话轮完成概率低于阈值时自动延长等待，切句按标点与长度每约 320 毫秒推一块音频；打断时只把已完整播出的句子写进历史，在推理途中取消的则丢弃。</p>
+  <p class="e-line"><b>商业化</b>纯桌面原型，没有唤醒词、工具调用与长期记忆，商用要靠别人在它上面补；价值在于把中文全双工的打断与续说做成了可读的 Swift 加 Python 实现。</p>
+  <div class="risk"><b>风险与坑</b>只在 M2 16 GB 上验证过，依赖的二进制包按 macOS 26 编译，老系统兼容性未测；首次要下 4.25 GB 模型，Jev-Tiny 权重是 CC BY-NC-SA，商用受非商业条款约束；应用用临时签名构建，挪动目录就得重编译，音频处理起不来会自动退回普通麦克风、需要戴耳机防回声。</div>
+  <p class="e-line"><b>版本</b>无 release · 最近推送 2026-12-20 · 创建 2026-12-20</p>
+</div>
+
+<div class="tail">
+  <h2>本期取舍</h2>
+  <p>服务端三条各自划了一条线。<b>ThingsBoard</b> 用许可线划分免费与付费，100 台就是它的商用分界，功能面也最全；<b>Magistrala</b> 代码最放得开但没有设备数之外的限制，社区与版本节奏都弱；<b>OpenRemote</b> 把楼宇与能源当主战场，AGPL 换来了完整的规则与 OTA 能力，也让闭源分发需要另做安排。三者都不是拿来即用的成品，选哪一个先取决于能接受哪种授权约束。</p>
+  <p>另外三条都指向同一个做法：设备只负责采集、播放与按键，识别、合成与编排全在自建主机上。<b>Spoofoogle</b> 与 <b>DuplexVoice</b> 是这条路的两端，前者改存量音箱、受固件版本牵制，后者是新的桌面原型、受机器与模型许可牵制；<b>Bitty</b> 走得最远，把手表变成审批与通知的随身端点。它们的共同短板是都还没有离开原型阶段，真机覆盖与版本稳定性要再观察。</p>
+</div>
+
+<footer>
+  <span>整理：Leion</span>
+  <span>2026-12-21 10:33 GMT+8</span>
+</footer>
+
+</div>
+</body>
+</html>

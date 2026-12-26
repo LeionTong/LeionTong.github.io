@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEION · DAILY AI 第 130 期 · 2026-12-11</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+<header class="masthead">
+<div class="mh-top"><b>LEION · DAILY AI</b><span>2026-12-11 · 第 130 期</span></div>
+<h1>四大编程 CLI 同周迭代 · Proton 推出隐私编码 Agent · BFL 收购 mimic 进军具身智能</h1>
+<p class="mh-sub">12 月 1–3 日 Claude Code、OpenCode、Codex、Gemini CLI 密集发版强化 Hook 与企业管控；Proton 开源 Lumo Code 走零访问加密路线；Black Forest Labs 九位数收购 mimic robotics 落地 FLUX-mimic 视频-动作模型；英国 CMA 调查 Meta 封锁 WhatsApp 第三方 Agent；量子位发布 2026 十大趋势把持续运行列为智能体基础能力。</p>
+</header>
+
+<div class="spec-strip">
+<div class="spec-cell"><span class="spec-k">期次</span><span class="spec-v">第 130 期</span></div>
+<div class="spec-cell"><span class="spec-k">日期</span><span class="spec-v">2026-12-11</span></div>
+<div class="spec-cell"><span class="spec-k">条目</span><span class="spec-v">5 条</span></div>
+<div class="spec-cell"><span class="spec-k">重点方向</span><span class="spec-v">AI Coding / Agent / 具身智能</span></div>
+</div>
+
+<div class="lede">
+<h2 class="lede-title">本期主线：终端智能工具链集中迭代，具身智能从模型层向部署层推进</h2>
+<p>四大主流编程 CLI（Claude Code、OpenCode、Codex、Gemini CLI）在 12 月 1–3 日接连发布，共同指向 Hook 边界收紧、MCP 连接共享、企业级守护进程锁定——标志着 AI 编码 Agent 从「好用」进入「可管、可控、可审计」的工程化阶段。Proton 以瑞士隐私法为锚点推出开源 Lumo Code，把零访问加密、本地脱敏、审计日志做进终端 Agent 基因里，提供了除「大厂托管」之外的隐私优先范式。具身智能侧，Black Forest Labs 以九位数欧元收购 Zurich 的 mimic robotics，将 FLUX 3 视频生成骨干直接接入机器人灵巧操作与生产线部署，FLUX-mimic 已在 Audi 产线验证软体操作，视频-动作统一架构从实验室走向量产。监管层面，英国 CMA 于 12 月 9 日立案调查 Meta 利用 WhatsApp 主导地位排挤第三方 Agent，拟施加临时措施恢复接入；量子位十大趋势把「Harness 开放、持续运行成标配」列为第七项，确认智能体竞争焦点已从单次任务完成率转向长周期可靠交付。</p>
+</div>
+
+<div class="sec-head"><span class="n">精选</span><span class="t">今日动态</span></div>
+
+<div class="card">
+<span class="c-num"><b>1.</b></span>
+<h2 class="c-title">四大终端编程 CLI 同周迭代：Hook 收口、MCP 共享、企业守护进程锁定</h2>
+<div class="c-tags"><span class="chip b">AI Coding</span><span class="chip">Claude Code</span><span class="chip">OpenCode</span><span class="chip">Codex</span><span class="chip">Gemini CLI</span></div>
+<div class="blk"><span class="blk-k">事件</span><p>12 月 1–3 日，Anthropic 推送 <strong>Claude Code v2.1.334 / v2.1.335</strong>，新增 <code>claude mcp add --web</code> 远程 MCP 注册、<code>/claude-api harness-audit</code> 代码审计、文件夹级 <code>REVIEW.md</code> 继承、Linux/Windows ARM 桌面支持、组织身份提供商登录；OpenCode 发布 <strong>v2.4.4</strong>，<code>session.http.request</code> Hook 支持直接返回响应、Settings 弹窗跨窗口同步、Gemini/DeepSeek 10 分钟头部超时、<code>outputPath → fullOutputPath</code> 破坏性重命名；OpenAI 标记 <strong>Codex rust-v0.173.0</strong> 稳定版，MCP 连接默认共享、同步 <code>PreToolUse</code> Hook 可阻断工具执行、企业可通过 <code>features.daemon_updates = false</code> 冻结守护进程更新、新增子 Agent 生命周期 OpenTelemetry 追踪；Gemini CLI 推进 <strong>v0.73.0-preview.2</strong> 与 12 月 3 日 nightly，收紧 Web 搜索硬性超时、修复 Windows cmd.exe 路径引用、MCP OAuth 来源一致性校验、ACP 会话关闭处理。四家同步动作的共同指向：把 Hook 边界、MCP 互联、企业管控做成出厂标配。</p></div>
+<div class="blk"><span class="blk-k">关注理由</span><p>终端智能的竞争已从「单轮编码准确率」转向「可编程的运行时边界」：<code>PreToolUse</code> 阻断、<code>harness-audit</code> 自动化合规、守护进程冻结、OTel 追踪，都是把 Agent 纳入现有软件工程治理体系（CI/CD、变更审计、合规审计）的必要基建。MCP 连接共享与远程注册则把「工具即服务」落地为可复用基础设施，降低多 Agent 协作的接入成本。对构建内部编码平台、做 Agent 编排的团队，这四个版本提供的原语可直接复用，无需自建。</p></div>
+<div class="blk"><span class="blk-k">来源</span><p><a href="https://digintoai.com/en/articles/four-ai-coding-clis-ship-early-december-updates-claude-code-v2-1-335-opencode-v2-c75f24001d99" target="_blank">DigIntoAI：Four AI Coding CLIs Ship Early-December Updates (2026-12-03)</a></p></div>
+</div>
+
+<div class="card">
+<span class="c-num"><b>2.</b></span>
+<h2 class="c-title">Proton 发布 Lumo Code：零访问加密、本地脱敏、开源可审计的终端编码 Agent</h2>
+<div class="c-tags"><span class="chip b">AI Coding</span><span class="chip">隐私优先</span><span class="chip">开源</span><span class="chip">终端智能</span></div>
+<div class="blk"><span class="blk-k">事件</span><p>瑞士隐私科技公司 Proton（Proton Mail/VPN/Drive/Pass，超 1 亿账户）于 12 月 9 日宣布推出 <strong>Lumo Code</strong> 与配套 <strong>Lumo API</strong>。Lumo Code 为开源终端 AI 编码 Agent，默认调用 Proton 自研 Lumo 2.0 Max 模型，亦兼容 OpenAI、Anthropic 及 Ollama/LM Studio 本地模型。核心隐私架构：请求在设备端加密后才发往瑞士/欧盟推理服务器，服务端不留日志、不训练；会话记录以零访问加密落盘，Proton 自身也无法解密；可选隐私模式在本地将 API Key、邮箱、电话、银行卡等敏感字段替换为占位符再上传，响应时本地还原。功能覆盖：目录级读写、Bug 探查、依赖更新、特性实现、命令执行、测试运行、多级权限模式（只读到免审编辑）、行级代码审查界面、<code>lumo verify</code> 签名活动日志审计。通过 MCP 对接 GitHub/Jira/Slack/Sentry，<strong>Hunting</strong> 功能可监控 CI 失败与错误工单、自动调查并准备草稿 MR（不自动合并）。Lumo API 提供 OpenAI 兼容端点，支持流式、多轮、图像、工具调用，密钥可配过期与撤销。使用 Proton API 需 Lumo Ultra/Business/Visionary 订阅，亦可自带任意兼容 Key。</p></div>
+<div class="blk"><span class="blk-k">关注理由</span><p>终端智能的隐私合规门槛在金融、法务、国防、医疗等强监管场景是硬约束。Lumo Code 把「零留存、零训练、本地脱敏、可审计日志」做进 Agent 运行时而非事后补丁，且开源代码接受社区审计，提供了除「大厂托管 API」与「全本地跑小模型」之外的第三条路径：<strong>隐私合规托管推理 + 可控客户端 Agent</strong>。其 MCP 生态与 Hunting 工单自动化能力，直接对标企业级编码平台的运维闭环需求，值得作为「隐私优先编码 Agent」的参考实现纳入选型对比。</p></div>
+<div class="blk"><span class="blk-k">来源</span><p><a href="https://cyberinsider.com/proton-lumo-code-private-ai-coding-agent/" target="_blank">CyberInsider：Proton launches Lumo Code, a privacy-focused AI coding agent (2026-12-09)</a></p></div>
+</div>
+
+<div class="card">
+<span class="c-num"><b>3.</b></span>
+<h2 class="c-title">Black Forest Labs 九位数收购 mimic robotics，FLUX-mimic 视频-动作模型进驻 Audi 产线</h2>
+<div class="c-tags"><span class="chip b">具身智能</span><span class="chip">视频-动作模型</span><span class="chip">机器人部署</span><span class="chip">FLUX</span></div>
+<div class="blk"><span class="blk-k">事件</span><p>生成式视觉前沿实验室 Black Forest Labs（FLUX 模型家族作者）于 12 月 10 日正式宣布以 <strong>九位数欧元</strong> 收购 Zurich 全栈机器人学习公司 <strong>mimic robotics</strong>，mimic 全体 60+ 人并入组建 <strong>Black Forest Labs Robotics</strong> 专用事业部，合并后团队超 175 人（分布 Zurich、Freiburg、San Francisco）。双方此前已联合开发 <strong>FLUX-mimic</strong>：基于 FLUX 3 多模态统一骨干（图像/视频/音频/动作联合训练）的视频-动作模型，已在 Audi 生产线针对软体操作任务完成验证。收购声明称这是欧洲机器人初创领域最大规模并购，旨在把「视频生成对物理世界的理解」直接转化为「机器人对物理世界的操作」，打通从世界模型到灵巧操作的端到端链路。mimic 自研灵巧手硬件、仿真-实物迁移管线、生产部署经验与 BFL 的视觉基础模型形成软硬一体闭环。</p></div>
+<div class="blk"><span class="blk-k">关注理由</span><p>具身智能的关键拐点在于「视频生成骨干是否能直接作动作预测」。FLUX 3 在 7 月发布时已把动作预测作为第四模态并入统一架构，而非事后蒸馏；mimic 带来真机灵巧手、仿真数据飞轮、产线部署交付能力。二者合并把「世界模型→视频-动作模型→实机策略→量产交付」全链条内部化，绕过此前「视频模型厂商与机器人厂商分别谈合作、接口对齐成本高、数据闭环断裂」的结构性痛点。Audi 产线验证软体操作（非刚体、高变形、需触觉反馈）属高难度长尾场景，成功意味着该架构在非结构化灵巧操作上已具备工程可用性。对终端智能与机器人协同的产品线，该案例是「视觉基础模型直达端侧执行」的最强外部佐证。</p></div>
+<div class="blk"><span class="blk-k">来源</span><p><a href="https://finance.yahoo.com/technology/ai/articles/black-forest-labs-acquires-mimic-080000529.html" target="_blank">GlobeNewswire / Yahoo Finance：Black Forest Labs Acquires mimic robotics To Unite Frontier AI Research And Real-World Robot Deployment (2026-12-10)</a></p></div>
+</div>
+
+<div class="card">
+<span class="c-num"><b>4.</b></span>
+<h2 class="c-title">英国 CMA 立案调查 Meta 封锁 WhatsApp 第三方 Agent，拟施加临时措施恢复接入</h2>
+<div class="c-tags"><span class="chip b">AI Agent</span><span class="chip">反垄断</span><span class="chip">平台生态</span><span class="chip">WhatsApp</span></div>
+<div class="blk"><span class="blk-k">事件</span><p>英国竞争与市场管理局（CMA）于 12 月 9 日宣布，依据《1998 年竞争法》第 II 章，正式立案调查 Meta 是否滥用主导地位，通过限制第三方 AI Agent 经 WhatsApp 接触用户、同时推广自家 <strong>Muse</strong> Agent。CMA 表示「倾向于施加临时措施」，要求 Meta 在调查期间恢复此前可用的第三方 Agent 接入条款。Muse 于 11 月 23/24 日在英国上线，两周后即触发调查。CMA 首席执行官 Sarah Cardell 指出：在 AI Agent 采用关键期，消费者应能通过关键通信渠道自由选择多元 Agent。Meta 称 WhatsApp Business API 从未向通用助理开放，Muse 亦不使用该 API。欧盟、意大利、巴西、土耳其已有类似调查或临时措施。</p></div>
+<div class="blk"><span class="blk-k">关注理由</span><p>AI Agent 的分发入口正成为新一轮平台反垄断战场。WhatsApp 拥有 20 亿+ 用户，若平台方可单方面切断第三方 Agent 接入，等于掌握了「Agent 触达用户」的生杀大权。CMA 的临时措施意向释放了明确信号：<strong>通信基础设施不得作为自家 Agent 护城河</strong>。对构建跨平台 Agent 分发、或依赖 WhatsApp/Messenger/微信等超级入口的团队，需在架构层面预留「多渠道接入、协议自适应、数据主权本地化」的冗余度，避免单一平台政策变更导致业务中断。</p></div>
+<div class="blk"><span class="blk-k">来源</span><p><a href="https://www.straitstimes.com/world/europe/uk-probes-metas-ai-dominance-on-whatsapp-exclusion-of-third-party-agents" target="_blank">The Straits Times：UK probes Meta's AI dominance on WhatsApp, exclusion of third-party agents (2026-12-09)</a></p></div>
+</div>
+
+<div class="card">
+<span class="c-num"><b>5.</b></span>
+<h2 class="c-title">量子位发布 2026 十大 AI 趋势：持续运行成智能体基础能力，物理 AI 走出实验室</h2>
+<div class="c-tags"><span class="chip b">行业趋势</span><span class="chip">智能体</span><span class="chip">具身智能</span><span class="chip">Harness</span></div>
+<div class="blk"><span class="blk-k">事件</span><p>12 月 9 日，量子位主办 MEET2027 智能未来大会在京启幕，同期发布《2026 年度 AI 十大趋势报告》。十大趋势依次为：国产算力规模化、AI 自我进化、评测基准饱和、世界模型拓展训练边界、通用 AI 进军原创科研、<strong>物理 AI 走出实验室：跨场景适配成部署关键</strong>、<strong>Harness 开放：重塑 Agent 开发分工，持续运行成智能体基础能力</strong>、Agent 重塑软件入口、智能硬件 All in Agent、AI 商业化重在协同。报告指出：过去上下文管理、任务调度、进度保存、错误恢复等 Agent 通用运行机制需应用开发者自建，今年通过开源框架、开发工具、托管服务开放为可直接复用的基础能力；任务周期从分钟级走向小时/天级；竞争焦点从「能否解决复杂任务」转向「能否以更低成本、更高可靠性持续交付结果」。物理 AI 趋势强调：技术研发从专用训练转向通用能力、产品验证从演示场景走向真实产线、客户需求倒推模型与部署共同调整、竞争从单点突破转向规模化交付。</p></div>
+<div class="blk"><span class="blk-k">关注理由</span><p>报告把「Harness 开放 / 持续运行」与「物理 AI 跨场景适配」并列为 2026 两大结构性趋势，与本栏目关注的终端智能（Agent 运行时工程化）与具身智能（模型到部署的闭环）高度重合。Harness 服务化意味着 Agent 基建层（上下文持久化、检查点、错误恢复、多轮调度）不再是各家重复造轮子的护城河，而成为可采购的标准件——这直接降低了构建长周期自主 Agent 的门槛，也把竞争推向上层业务逻辑与数据飞轮。物理 AI 趋势的四条脉络为机器人产品从 Demo 走向量产给出了清晰的工程检查清单。</p></div>
+<div class="blk"><span class="blk-k">来源</span><p><a href="https://www.ithome.com/1/039/457.htm" target="_blank">IT之家：量子位举办 MEET2027 智能未来大会，发布 2026 AI 十大趋势 (2026-12-09)</a></p></div>
+</div>
+
+<div class="colophon">
+整理：Leion · 2026-12-11 09:20 GMT+8
+</div>
+</div>
+</body>
+</html>

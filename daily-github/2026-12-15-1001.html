@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEION · DAILY GITHUB NO.77 — 2026-12-15</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+</style></head>
+<body>
+<div class="sheet">
+
+<div class="masthead">
+<div class="mh-top"><b>LEION · DAILY GITHUB</b><span>NO.77 · 2026-12-15 · 10:01 GMT+8</span></div>
+<h1>屏幕这一端从界面到亮度都由自己接管</h1>
+<p class="mh-sub">本期收录 LVGL、Monitorian、Crisp、fugleramme 与 TinyHand：装进单片机的开源界面库、批量调外接屏亮度的 Windows 托盘工具、替掉付费显示软件的 macOS 菜单栏应用、按鸟声重绘十九世纪插图的墨水屏画框、录屏讲解用的小手指针。</p>
+<div class="spec-strip">
+<div class="spec-cell"><span class="spec-k">日期</span><span class="spec-v">2026-12-15</span></div>
+<div class="spec-cell"><span class="spec-k">收录</span><span class="spec-v">5 项目</span></div>
+<div class="spec-cell"><span class="spec-k">主流</span><span class="spec-v">2 条</span></div>
+<div class="spec-cell"><span class="spec-k">小众</span><span class="spec-v">3 条（屏幕侧）</span></div>
+</div>
+</div>
+
+<div class="entry">
+<div class="entry-no">01</div>
+<div class="e-head">
+<h3 class="e-name">LVGL <span>lvgl/lvgl</span></h3>
+<div class="e-meta">
+<span class="tag star">⭐ 25,386</span>
+<span class="tag up">近 30 天 +13,701</span>
+<span class="tag">C</span>
+<span class="tag">MIT</span>
+<span class="tag">最近提交 2026-12-14</span>
+<span class="tag">v9.6.0</span>
+</div>
+</div>
+<p class="e-line"><b>定位</b>无外部依赖的 C 界面库，30 多个控件、Flex 与 Grid 布局、UTF-8 含中日韩，典型界面约 100kB RAM。</p>
+<p class="e-line"><b>痛点</b>单片机做界面要么自己啃帧缓冲与触摸采样，要么绑死芯片厂的 GUI 生成器，换芯片就得重做。</p>
+<p class="e-line"><b>付费</b>库是 MIT、可商用；编辑器、CLI 与 Figma 导入归 LVGL Pro，商用按席位买年费许可，社区许可只限非商用。</p>
+<p class="e-line"><b>规模化</b>任一厂商任一 MCU 与 MPU，NXP、Espressif、Renesas 与多家屏厂已内置，需求跨行业。</p>
+<p class="e-line"><b>边际成本</b>低，纯 C 源码，无外部依赖，也没有服务端。</p>
+<p class="e-line"><b>验证</b>浏览器打开 <code>viewer.lvgl.io</code> 直接改 XML 示例；本地 <code>git clone https://github.com/lvgl/lvgl</code> 后接 PC 模拟器工程。</p>
+<div class="risk"><b>风险与坑</b> 9.x 大版本改过 API，升版要重测；Pro 把 XML、Figma 与 CI 绑成一套，团队一上手就按月付费；墨水屏刷新策略得自己写</div>
+<div class="scores">
+<div class="sc"><span class="sc-k">商业化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+<div class="sc"><span class="sc-k">规模化</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+<div class="sc"><span class="sc-k">边际成本</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+<div class="sc"><span class="sc-k">验证速度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+<div class="sc"><span class="sc-k">成熟度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+</div>
+<div class="wsum">加权 <b>4.7</b> / 5</div>
+</div>
+
+<div class="entry">
+<div class="entry-no">02</div>
+<div class="e-head">
+<h3 class="e-name">Monitorian <span>emoacht/Monitorian</span></h3>
+<div class="e-meta">
+<span class="tag star">⭐ 4,869</span>
+<span class="tag up">近 30 天 +5,131</span>
+<span class="tag">C#</span>
+<span class="tag">MIT</span>
+<span class="tag">最近提交 2026-12-14</span>
+<span class="tag">4.16.17</span>
+</div>
+</div>
+<p class="e-line"><b>定位</b>Windows 上批量调多显示器亮度的托盘工具，走 DDC/CI，并列显示环境光照度，最多同时 4 台，亮度与对比度可单独设范围。</p>
+<p class="e-line"><b>痛点</b>Windows 没有统一的外接屏亮度入口，屏幕厂商各塞一个小工具，多屏用户只能一个个点。</p>
+<p class="e-line"><b>付费</b>本体 MIT 免费；微软商店版把热键、命令行参数、对比度与输入源切换做成订阅加值功能。</p>
+<p class="e-line"><b>规模化</b>Windows 7 起，任何开了 DDC/CI 的屏通用，安装走商店或 winget。</p>
+<p class="e-line"><b>边际成本</b>低，.NET 桌面端，无服务端无账号。</p>
+<pre>winget install Monitorian -s msstore</pre>
+<div class="risk"><b>风险与坑</b> 加值功能锁在商店订阅，自己编译的版本没有；显示器换接口就被当成新设备；扩展坞与部分屏的 DDC/CI 不生效；2017 年的老仓，单人维护</div>
+<div class="scores">
+<div class="sc"><span class="sc-k">商业化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+<div class="sc"><span class="sc-k">规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+<div class="sc"><span class="sc-k">边际成本</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+<div class="sc"><span class="sc-k">验证速度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+<div class="sc"><span class="sc-k">成熟度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+</div>
+<div class="wsum">加权 <b>4.4</b> / 5</div>
+</div>
+
+<div class="entry">
+<div class="entry-no">03</div>
+<div class="e-head">
+<h3 class="e-name">Crisp <span>didriksg/Crisp</span></h3>
+<div class="e-meta">
+<span class="tag star">⭐ 2,699</span>
+<span class="tag up">近 30 天 +1,225</span>
+<span class="tag">Swift</span>
+<span class="tag">MIT</span>
+<span class="tag">最近提交 2026-12-14</span>
+<span class="tag">v1.8.2</span>
+</div>
+</div>
+<p class="e-line"><b>定位</b>macOS 菜单栏的显示控制，HiDPI 缩放、DDC 亮度与音量、预设、虚拟屏、输入源切换，全部免费、没有 Pro 层。</p>
+<p class="e-line"><b>痛点</b>这些能力 macOS 全藏在系统设置里不给，用户只能买 BetterDisplay Pro（21.99 美元）或 Lunar Pro（23 美元）。</p>
+<p class="e-line"><b>付费</b>MIT 全开源、无许可证密钥；替掉的是上面两笔一次性与按年付费，自身只靠赞助覆盖 99 美元的签名年费。</p>
+<p class="e-line"><b>规模化</b>macOS 14 起，外接屏即插即用，crispctl 与快捷指令可脚本化。</p>
+<p class="e-line"><b>边际成本</b>低，本地 Swift 应用，签名公证后分发。</p>
+<pre>brew install --cask crisp</pre>
+<div class="risk"><b>风险与坑</b> 自身不收费，商业回报薄；不做 EDID 覆写与画中画，硬需求还得回 BetterDisplay；只发签名公证的包，源码自编译要自己配证书</div>
+<div class="scores">
+<div class="sc"><span class="sc-k">商业化</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+<div class="sc"><span class="sc-k">规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+<div class="sc"><span class="sc-k">边际成本</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+<div class="sc"><span class="sc-k">验证速度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+<div class="sc"><span class="sc-k">成熟度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+</div>
+<div class="wsum">加权 <b>4.1</b> / 5</div>
+</div>
+
+<div class="entry">
+<div class="entry-no">04</div>
+<div class="e-head">
+<h3 class="e-name">fugleramme <span>arnegiacomo/fugleramme</span></h3>
+<div class="e-meta">
+<span class="tag star">⭐ 4,203</span>
+<span class="tag up">近 30 天 +3,777</span>
+<span class="tag">Python</span>
+<span class="tag">MIT + 插图 CC-BY-SA 4.0</span>
+<span class="tag">最近提交 2026-12-14</span>
+<span class="tag">v1.0.0</span>
+</div>
+</div>
+<p class="e-line"><b>定位</b>院里麦克风听到的鸟交给 BirdNET-Go 识别，按物种配十九世纪手绘插图拼版面，鸟变了才重画，输出到 13.3 寸墨水屏或任意屏幕。</p>
+<p class="e-line"><b>痛点</b>观鸟记录停在数字列表里，挂上墙才有日常价值；识别全程本机，离线可用。</p>
+<p class="e-line"><b>付费</b>代码 MIT，插图 CC-BY-SA 4.0（要署名、衍生同协议），作者只开了赞助，商业化靠整机与托管。</p>
+<p class="e-line"><b>规模化</b>容器能跑 NAS 与旧笔记本，页面自适应任何屏，也能指向公共 BirdWeather 站点、不装麦克风。</p>
+<p class="e-line"><b>边际成本</b>中，整机含 Pi 5 与 Inky Impression 面板，软件本身近零。</p>
+<pre>mkdir fugleramme &amp;&amp; cd fugleramme
+curl -fsSL https://raw.githubusercontent.com/arnegiacomo/fugleramme/main/examples/docker-compose.yml -o docker-compose.yml
+docker compose up -d      # 画面在 :8080，设置页 :8080/admin</pre>
+<div class="risk"><b>风险与坑</b> 容器版驱动不了 SPI 墨水屏，接面板得走普通安装；插图协议对整机包装有约束；v1.0.0 刚发，客户端程序与猜鸟游戏分散在另两个仓库</div>
+<div class="scores">
+<div class="sc"><span class="sc-k">商业化</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+<div class="sc"><span class="sc-k">规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+<div class="sc"><span class="sc-k">边际成本</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+<div class="sc"><span class="sc-k">验证速度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+<div class="sc"><span class="sc-k">成熟度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+</div>
+<div class="wsum">加权 <b>3.5</b> / 5</div>
+</div>
+
+<div class="entry">
+<div class="entry-no">05</div>
+<div class="e-head">
+<h3 class="e-name">TinyHand <span>nilbuild/tinyhand</span></h3>
+<div class="e-meta">
+<span class="tag star">⭐ 907</span>
+<span class="tag up">近 30 天 +1,229</span>
+<span class="tag">Swift</span>
+<span class="tag">MIT</span>
+<span class="tag">最近提交 2026-12-12</span>
+<span class="tag">v1.0.2</span>
+</div>
+</div>
+<p class="e-line"><b>定位</b>Mac 屏幕上的一只小手，跟着鼠标指向，点击出轻响、按住拖拽画线，3 秒后自动淡出，37 种手型加一个激光点。</p>
+<p class="e-line"><b>痛点</b>录屏、演示与远程讲解时指针太细小、点击看不见，观众跟不上在说哪。</p>
+<p class="e-line"><b>付费</b>MIT 免费，没有 Pro、没有账号；靠官网导流，站内没有收费位置。</p>
+<p class="e-line"><b>规模化</b>macOS 13 起、Apple 芯片与 Intel 通用，brew 一行装，URL scheme 能被 Raycast 与脚本调起。</p>
+<p class="e-line"><b>边际成本</b>低，本地应用，签名后分发。</p>
+<pre>brew install --cask tinyhand</pre>
+<div class="risk"><b>风险与坑</b> 要授辅助功能权限才能把点击变成敲击；只换外观，不加投屏与录制，容易被同类免费功能盖过去；回报在五条里最薄</div>
+<div class="scores">
+<div class="sc"><span class="sc-k">商业化</span><div class="bar"><i style="width:40%"></i></div><span class="sc-v">2/5</span></div>
+<div class="sc"><span class="sc-k">规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+<div class="sc"><span class="sc-k">边际成本</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+<div class="sc"><span class="sc-k">验证速度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+<div class="sc"><span class="sc-k">成熟度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+</div>
+<div class="wsum">加权 <b>3.7</b> / 5</div>
+</div>
+
+<div class="tail">
+<h2>今日首选 · 组合观察 · 暂不建议碰</h2>
+
+<h3 class="sec-sub">今日首选</h3>
+<p><b>Crisp</b>（didriksg/Crisp，⭐ 2,699，MIT）—— 一条 <code>brew install --cask crisp</code> 装完，替掉的是 21.99 美元的 BetterDisplay Pro 与 23 美元的 Lunar Pro，HiDPI 缩放、亮度、预设、虚拟屏全在菜单栏里，全开源可编译。反悔的代价是一句 <code>brew uninstall</code>。</p>
+
+<h3 class="sec-sub">组合观察</h3>
+<p>屏幕这一端的控制权正被单独拎出来重写：亮度、HiDPI、主屏、面板刷新这些被系统与厂商藏起来的能力，被一个个小工具与库接管，付费位置也随之从软件许可挪到商店订阅、企业席位与配套硬件上。硬件那层没有变轻，变的是上面这层软件归谁。</p>
+
+<h3 class="sec-sub">暂不建议碰</h3>
+<ol>
+<li><b>BetterDisplay</b>（waydabber/BetterDisplay，⭐ 34,961）—— 功能最深（EDID 覆写、画中画），但仓库没有 LICENSE 文件，源码可读而授权不明，想内嵌进产品得自己找作者；21.99 美元的 Pro 已把收入锁在自家渠道，开源版只是入口。</li>
+<li><b>kiosk-satellite</b>（jxlarrea/kiosk-satellite，⭐ 3,417）—— 许可证写的是 Other，整条价值绑在 Home Assistant 上，离开 HA 就只剩一块被锁死的安卓面板，近 30 天也只 +6。</li>
+</ol>
+</div>
+
+<footer class="colophon">
+<span>整理：Leion · 2026-12-15 10:01 GMT+8</span>
+<span>LEION · DAILY GITHUB · NO.77</span>
+</footer>
+
+</div>
+</body>
+</html>
