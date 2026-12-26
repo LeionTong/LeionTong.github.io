@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEION · DAILY GITHUB NO.86 — 2026-12-26</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="masthead">
+    <div class="mh-top"><b>LEION · DAILY GITHUB</b><span>NO.86 · 2026-12-26 · 11:42 GMT+8</span></div>
+    <h1>模型流量治理、代码体检与轻量运维</h1>
+    <p class="mh-sub">Manifest 统一模型调用与成本观测，Fallow 给 TypeScript 代码库做可执行体检，Dive Makeup、Agentrail、Statlite 分别补上桌面代理、Agent 可观测与轻量监控的缺口。</p>
+    <div class="spec-strip">
+      <div class="spec-cell"><span class="spec-k">ISSUE</span><span class="spec-v">NO.86</span></div>
+      <div class="spec-cell"><span class="spec-k">DATE</span><span class="spec-v">2026-12-26</span></div>
+      <div class="spec-cell"><span class="spec-k">WEEKDAY</span><span class="spec-v">周六 Saturday</span></div>
+      <div class="spec-cell"><span class="spec-k">PICKS</span><span class="spec-v">5 项 · 主流 2 / 小众 3</span></div>
+      <div class="spec-cell"><span class="spec-k">SOURCES</span><span class="spec-v">GitHub Trending+Search · HN / PH / Reddit · HelloGitHub / 开源中国</span></div>
+    </div>
+  </header>
+
+  <section class="entry">
+    <div class="e-head">
+      <div class="entry-no">01</div>
+      <div class="e-title">
+        <div class="e-name">fallow （fallow-rs/fallow）</div>
+        <div class="e-meta">⭐ 5,596（近 30 天 +2,410） · Rust · MIT · 最近提交 2026-12-26</div>
+        <div class="e-tags"><span class="tag hl">主流</span><span class="tag">代码质量</span><span class="tag">开发者工具</span><span class="tag">CI 门禁</span></div>
+      </div>
+    </div>
+    <div class="e-line"><b>一句话定位</b>面向 TypeScript/JavaScript 代码库的本地健康检查工具，用一条命令暴露死代码、重复与复杂度债务。</div>
+    <div class="e-line"><b>解决什么痛点</b>自动生成代码提速后，重复实现、未使用导出和循环依赖堆积更快，人工 review 难以持续覆盖。</div>
+    <div class="e-line"><b>谁会付钱·怎么收费</b>有存量前端仓库的工程团队；按席位卖团队版 CI 门禁、策略模板、合规报告与私有规则包。</div>
+    <div class="e-line"><b>规模化判断</b>纯 CLI 规则引擎，接入方式标准，可跨仓库复制，不依赖驻场实施。</div>
+    <div class="e-line"><b>边际成本</b><span class="chip low">低</span>核心是本地二进制与规则包，新增客户主要是分发与许可证管理。</div>
+    <div class="e-line"><b>快速验证</b><pre>cargo install fallow && fallow check .</pre>或从 <code>github.com/fallow-rs/fallow/releases</code> 下载二进制，在一个 TS 仓库执行检查。</div>
+    <div class="e-line risk"><b>风险与坑</b>当前聚焦 TS/JS；误报会损耗 CI 信任；与 ESLint、Sonar 等现有工具存在能力重叠，需要把“可执行修复建议”做成差异化。</div>
+    <div class="scores">
+      <div class="sc"><span class="sc-k">商业化清晰度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3 / 5</span></div>
+      <div class="sc"><span class="sc-k">场景可规模化</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">边际成本优势</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">验证迭代速度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">项目成熟度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+    </div>
+    <div class="wsum">加权总分 <b>4.30</b> / 5</div>
+  </section>
+
+  <section class="entry">
+    <div class="e-head">
+      <div class="entry-no">02</div>
+      <div class="e-title">
+        <div class="e-name">Manifest (LLM Gateway) （mnfst/llm-gateway）</div>
+        <div class="e-meta">⭐ 7,726（近 30 天 +97） · TypeScript · MIT · 最近提交 2026-12-23</div>
+        <div class="e-tags"><span class="tag hl">主流</span><span class="tag">LLM 网关</span><span class="tag">成本观测</span><span class="tag">OpenAI 兼容</span></div>
+      </div>
+    </div>
+    <div class="e-line"><b>一句话定位</b>OpenAI 兼容的 LLM 网关，把多模型路由、成本、限流与 OTel 可观测收进同一入口。</div>
+    <div class="e-line"><b>解决什么痛点</b>多供应商接入后，密钥、计费、故障切换和调用追踪分散在应用代码里，排障和控费成本高。</div>
+    <div class="e-line"><b>谁会付钱·怎么收费</b>正在上线 LLM 功能的产品团队；托管云按调用量收费，企业版卖 SSO、审计、配额策略与私有部署支持。</div>
+    <div class="e-line"><b>规模化判断</b>标准网关形态，接入协议统一，可跨行业复用，不绑定单一业务流程。</div>
+    <div class="e-line"><b>边际成本</b><span class="chip low">低</span>核心为纯软件；托管版边际成本主要是算力与存储转售，不涉及重人工交付。</div>
+    <div class="e-line"><b>快速验证</b><pre>npx manifest</pre>启动后将应用的 OpenAI Base URL 指向本地网关，观察路由与调用记录。</div>
+    <div class="e-line risk"><b>风险与坑</b>网关赛道拥挤，LiteLLM、OneAPI 等已有用户心智；差异化要靠 OTel 原生体验与运维细节；自托管用户要承担升级与安全责任。</div>
+    <div class="scores">
+      <div class="sc"><span class="sc-k">商业化清晰度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">场景可规模化</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">边际成本优势</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">验证迭代速度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">项目成熟度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+    </div>
+    <div class="wsum">加权总分 <b>4.55</b> / 5</div>
+  </section>
+
+  <section class="entry">
+    <div class="e-head">
+      <div class="entry-no">03</div>
+      <div class="e-title">
+        <div class="e-name">Dive Makeup （web-casa/divemakeup）</div>
+        <div class="e-meta">⭐ 1,481（近 30 天 +1,481） · Go · Apache-2.0 · 最近提交 2026-12-25</div>
+        <div class="e-tags"><span class="tag hl">小众</span><span class="tag">桌面 Agent</span><span class="tag">BYOK</span><span class="tag">MCP</span></div>
+      </div>
+    </div>
+    <div class="e-line"><b>一句话定位</b>单二进制桌面 AI 代理，提供语音交互、屏幕标注与工具调用，默认只读。</div>
+    <div class="e-line"><b>解决什么痛点</b>桌面 agent 往往绑定封闭客户端、体积重、权限边界不清，个人与小团队难以自控模型与数据。</div>
+    <div class="e-line"><b>谁会付钱·怎么收费</b>需要桌面自动化助手的知识工作者与小团队；企业版卖权限策略、审计、SSO、私有模型接入与部署支持。</div>
+    <div class="e-line"><b>规模化判断</b>Go 单文件分发、BYOK 配置简单，适合通过标准安装包和策略模板扩展到团队。</div>
+    <div class="e-line"><b>边际成本</b><span class="chip low">低</span>纯软件分发，模型费用由用户自带，边际交付主要是版本发布。</div>
+    <div class="e-line"><b>快速验证</b>从 <code>github.com/web-casa/divemakeup/releases</code> 下载 v0.9.1，填入 API Key 启动并测试语音与屏幕标注。</div>
+    <div class="e-line risk"><b>风险与坑</b>项目创建仅 9 天，稳定性与安全边界仍需验证；桌面自动化权限容易误用；多平台打磨成本会随用户增长上升。</div>
+    <div class="scores">
+      <div class="sc"><span class="sc-k">商业化清晰度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3 / 5</span></div>
+      <div class="sc"><span class="sc-k">场景可规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">边际成本优势</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">验证迭代速度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">项目成熟度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3 / 5</span></div>
+    </div>
+    <div class="wsum">加权总分 <b>3.85</b> / 5</div>
+  </section>
+
+  <section class="entry">
+    <div class="e-head">
+      <div class="entry-no">04</div>
+      <div class="e-title">
+        <div class="e-name">Agentrail （agentrail-co/agentrail）</div>
+        <div class="e-meta">⭐ 386（近 30 天 +386） · TypeScript · Apache-2.0 · 最近提交 2026-12-24</div>
+        <div class="e-tags"><span class="tag hl">小众</span><span class="tag">Agent 可观测</span><span class="tag">AX</span><span class="tag">MCP</span></div>
+      </div>
+    </div>
+    <div class="e-line"><b>一句话定位</b>面向网站与 API 的 Agent 可观测平台，追踪 AI agent 访问路径、失败点与接口就绪度。</div>
+    <div class="e-line"><b>解决什么痛点</b>外部 agent 跨文档、浏览器、鉴权、API 与 MCP 访问时，传统埋点只能看到碎片请求，看不清失败原因。</div>
+    <div class="e-line"><b>谁会付钱·怎么收费</b>对外提供文档、API 或 MCP 服务的 SaaS 团队；云版按站点与事件量收费，企业版卖告警、合规报告与私有部署。</div>
+    <div class="e-line"><b>规模化判断</b>SDK 与中间件接入模式可复制到电商、开发者平台和文档站，交付以配置为主。</div>
+    <div class="e-line"><b>边际成本</b><span class="chip low">低</span>自托管核心是软件组件；云版按流量扩容，边际交付成本可控。</div>
+    <div class="e-line"><b>快速验证</b><pre>git clone https://github.com/agentrail-co/agentrail && cd agentrail && docker compose up</pre>启动本地栈后按 README 接入一个测试站点。</div>
+    <div class="e-line risk"><b>风险与坑</b>项目创建 13 天，产品边界和数据模型仍在变；品类教育成本高；需要与现有网关、日志和风控链路打通才有留存。</div>
+    <div class="scores">
+      <div class="sc"><span class="sc-k">商业化清晰度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3 / 5</span></div>
+      <div class="sc"><span class="sc-k">场景可规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">边际成本优势</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">验证迭代速度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">项目成熟度</span><div class="bar"><i style="width:40%"></i></div><span class="sc-v">2 / 5</span></div>
+    </div>
+    <div class="wsum">加权总分 <b>3.70</b> / 5</div>
+  </section>
+
+  <section class="entry">
+    <div class="e-head">
+      <div class="entry-no">05</div>
+      <div class="e-title">
+        <div class="e-name">Statlite （PVRLabs/statlite）</div>
+        <div class="e-meta">⭐ 361（近 30 天 -9） · Go · MIT · 最近提交 2026-12-23</div>
+        <div class="e-tags"><span class="tag hl">小众</span><span class="tag">自托管监控</span><span class="tag">单机运维</span><span class="tag">SQLite</span></div>
+      </div>
+    </div>
+    <div class="e-line"><b>一句话定位</b>面向单机与小团队的轻量应用监控，单二进制加 SQLite 覆盖健康检查、延迟与告警。</div>
+    <div class="e-line"><b>解决什么痛点</b>Prometheus 加 Grafana 对少量服务过重，小团队只需要快速知道服务是否正常、哪里变慢。</div>
+    <div class="e-line"><b>谁会付钱·怎么收费</b>自托管小团队、独立开发者与边缘节点运维者；托管版按节点收费，商业版卖告警通道、权限与支持。</div>
+    <div class="e-line"><b>规模化判断</b>部署形态简单，配置文件可模板化，适合批量分发到小规模服务场景。</div>
+    <div class="e-line"><b>边际成本</b><span class="chip low">低</span>核心是单二进制软件，无重人工交付；托管版主要承担基础设施成本。</div>
+    <div class="e-line"><b>快速验证</b><pre>statlite inspect 'http://localhost:8080' --create-config ./app.yaml
+statlite --config ./app.yaml</pre>打开本地 9090 端口查看面板。</div>
+    <div class="e-line risk"><b>风险与坑</b>近 30 天 star 增量为 -9，增长不突出；与 Uptime Kuma、Beszel 等轻量监控重叠；当前维护信号偏单人项目。</div>
+    <div class="scores">
+      <div class="sc"><span class="sc-k">商业化清晰度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3 / 5</span></div>
+      <div class="sc"><span class="sc-k">场景可规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">边际成本优势</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">验证迭代速度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">项目成熟度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3 / 5</span></div>
+    </div>
+    <div class="wsum">加权总分 <b>3.85</b> / 5</div>
+  </section>
+
+  <div class="tail">
+    <h2><em>今日首选</em></h2>
+    <p><b>mnfst/llm-gateway（Manifest）</b>。它把模型接入、路由、成本与 OTel 观测压到同一个 OpenAI 兼容入口，验证路径短，且从开源自托管到托管云的收费路径清楚。对于已经开始接多模型的团队，这类网关是绕不过去的基础组件。</p>
+
+    <h2><em>组合观察</em></h2>
+    <p>今天的 5 个项目都在补“agent 落地后的基础设施缺口”：模型调用要有网关，代码产出要有体检，桌面代理要可控，外部 agent 访问要可观测，服务运行要有轻量监控。共同信号是，工具链正在从演示能力转向可运维、可计费、可回滚的工程底座。</p>
+
+    <h2><em>暂不建议碰</em></h2>
+    <ol>
+      <li><b>nvdriver/nvdriver-windows</b>（2,153★，Rust，NOASSERTION）。热度来自驱动逆向话题，但核心交付依赖硬件兼容与高风险系统层行为，许可证状态不清，商业化与合规边界都不稳。</li>
+      <li><b>OrchestratorInc/agent-orchestrator</b>（16,203★，近 30 天 +118，2,618 open issues）。关注度高，但问题积压大、赛道拥挤，短期难以验证稳定交付与清晰付费切口。</li>
+    </ol>
+  </div>
+
+  <footer class="colophon">
+    <span>LEION · DAILY GITHUB · NO.86</span>
+    <span>2026-12-26 · 11:42 GMT+8 · 数据来自 GitHub API / star-history 实测</span>
+  </footer>
+
+</div>
+</body>
+</html>

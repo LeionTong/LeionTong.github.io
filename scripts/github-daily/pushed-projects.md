@@ -1,8 +1,3 @@
-- 2026-10-26 · deepseek-ai/DeepInfer · DeepSeek 开源生产推理栈，先放离线批量推理（MoE 专家并行 + 零开销批调度）
-- 2026-10-26 · trycompai/crm · agent 主位的开源 CRM，自托管跑自己的作业队列
-- 2026-10-26 · michaelfeil/infinity · Rust 重写的 embedding 与重排服务，一个进程载多个模型
-- 2026-10-26 · ModernRelay/omnigraph · 跑在对象存储上的图数据库，给多 agent 当共享记忆
-- 2026-10-26 · pgrundev/pgx · 一个进程装几千个 Postgres，毫秒建库、按分支计费
 - 2026-10-27 · akitaonrails/ai-memory · 跨厂商编码智能体长期记忆，32 种工具共用一套交接协议
 - 2026-10-27 · anthropics/sandbox-runtime · 操作系统层给进程加文件与网络限制，不需要容器
 - 2026-10-27 · rasonyang/ai-native-callcenter · 自托管 AI 呼叫中心，FreeSWITCH 接自有 SIP 中继、AI 先接人工后补
@@ -273,3 +268,8 @@
 - 2026-12-25 · RayLabsHQ/gitea-mirror · 定时镜像 GitHub/GitLab 仓库到自托管 Gitea/Forgejo
 - 2026-12-25 · David-Crty/databasement · 多数据库备份恢复调度面板，Docker 一键拉起
 - 2026-12-25 · s1t5/mail-archiver · 自托管邮件归档系统，多邮箱 IMAP 收取检索导出
+- 2026-12-26 · fallow-rs/fallow · TS/JS 代码库健康检查，死代码重复复杂度一条命令暴露
+- 2026-12-26 · mnfst/llm-gateway · OpenAI 兼容 LLM 网关，路由成本限流与 OTel 观测统一入口
+- 2026-12-26 · web-casa/divemakeup · 单二进制桌面 AI 代理，语音屏幕标注与 MCP 默认只读
+- 2026-12-26 · agentrail-co/agentrail · Agent 访问可观测平台，追踪文档到 API/MCP 的失败路径
+- 2026-12-26 · PVRLabs/statlite · 单机轻量应用监控，单二进制加 SQLite 覆盖健康检查与告警

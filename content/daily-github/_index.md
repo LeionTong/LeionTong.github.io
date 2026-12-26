@@ -6,6 +6,12 @@ title: "Daily Github"
 > 点击任意卡片，直达当期的完整图文报告（含五维评分与 30 分钟验证路径）。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-github/2026-12-26-1142.html">
+    <div class="da-card-date">2026-12-26 · 11:42</div>
+    <div class="da-card-title">模型流量治理、代码体检与轻量运维</div>
+    <div class="da-card-main">Manifest 统一模型调用与成本观测，Fallow 给 TypeScript 代码库做可执行体检，Dive Makeup、Agentrail、Statlite 分别补上桌面代理、Agent 可观测与轻量监控的缺口。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-github/2026-12-25-0955.html">
     <div class="da-card-date">2026-12-25 · 09:55</div>
     <div class="da-card-title">自托管接手客服台、代码镜像与备份归档</div>
