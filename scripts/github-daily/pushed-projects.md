@@ -1,8 +1,3 @@
-- 2026-10-27 · akitaonrails/ai-memory · 跨厂商编码智能体长期记忆，32 种工具共用一套交接协议
-- 2026-10-27 · anthropics/sandbox-runtime · 操作系统层给进程加文件与网络限制，不需要容器
-- 2026-10-27 · rasonyang/ai-native-callcenter · 自托管 AI 呼叫中心，FreeSWITCH 接自有 SIP 中继、AI 先接人工后补
-- 2026-10-27 · Nexting-ai/nexting · 用手机与领夹 PIN 远控本机编码智能体，仓库开源设备 SDK
-- 2026-10-27 · reality-opened/openreality · 手机视频重建可查询三维场景，41 个 MCP 工具给编码智能体
 - 2026-10-28 · agentgateway/agentgateway · 智能体的连接层：一个代理同时管模型路由、MCP 工具接入与代理间通信
 - 2026-10-28 · cloudflare/security-audit-skill · 把编码智能体改成安全审计员的技能，六个阶段含独立复核
 - 2026-10-28 · perplexityai/SPACE · Firecracker 微虚拟机上的代码执行沙箱平台，带 E2B 兼容层
@@ -273,3 +268,8 @@
 - 2026-12-26 · web-casa/divemakeup · 单二进制桌面 AI 代理，语音屏幕标注与 MCP 默认只读
 - 2026-12-26 · agentrail-co/agentrail · Agent 访问可观测平台，追踪文档到 API/MCP 的失败路径
 - 2026-12-26 · PVRLabs/statlite · 单机轻量应用监控，单二进制加 SQLite 覆盖健康检查与告警
+- 2026-12-27 · fastrepl/anarlog · 本地优先开源会议记录本，不派机器人入会，Pro 14 美元一席
+- 2026-12-27 · kalil0321/reverse-api-engineer · 代理走一遍站点并生成类型化 API 客户端，桌面版按运行计费
+- 2026-12-27 · weavon/weavon · 11 MB 单文件重写 Pandoc，自带 PDF 引擎免装 TeX
+- 2026-12-27 · erkamyaman/safe-anything · 单条命令扫代码与 MCP 配置的注入、密钥与依赖漏洞
+- 2026-12-27 · meka-im/google-trends-for-agent · pytrends 替代，把趋势曲线换算成日搜索量供 CLI 与 MCP 调用

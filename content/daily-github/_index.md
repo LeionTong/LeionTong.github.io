@@ -6,6 +6,12 @@ title: "Daily Github"
 > 点击任意卡片，直达当期的完整图文报告（含五维评分与 30 分钟验证路径）。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-github/2026-12-27-1006.html">
+    <div class="da-card-date">2026-12-27 · 10:06</div>
+    <div class="da-card-title">会议、抓取、文档与扫描都改由本地程序承担</div>
+    <div class="da-card-main">Anarlog 把会议录音与纪要紧到本机 SQLite 并给出 14 美元一席的 Pro，Reverse API Engineer 把网站录成类型化客户端，Weavon 重写 Pandoc，Safe Anything 扫代码与代理配置，google-trends-for-agent 供趋势数据。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-github/2026-12-26-1142.html">
     <div class="da-card-date">2026-12-26 · 11:42</div>
     <div class="da-card-title">模型流量治理、代码体检与轻量运维</div>
