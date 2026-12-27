@@ -7,6 +7,12 @@ title: "Daily Terminal"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-terminal/2026-12-27-1036.html">
+    <div class="da-card-date">2026-12-27 · 10:36</div>
+    <div class="da-card-title">圆屏设备补上开放系统层，腕带公开原始健康数据，端侧日语音声合成脱离云端</div>
+    <div class="da-card-main">本期四项都来自近三十天新建仓库：圆屏手表系统 figOS 带桌面模拟器与免刷机应用，无屏腕带 LOOPØ 公开心电与皮温的原始数据通路，Koyori-TTS Nano 把日语音声合成塞进无 PSRAM 的 ESP32，Jarvis Arc 公开圆屏语音徽章固件与桌面接管协议笔记。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-terminal/2026-12-26-1242.html">
     <div class="da-card-date">2026-12-26 · 12:42</div>
     <div class="da-card-title">家庭看板落到墙面屏幕，人形机器人开放整机图纸，定位平台与MQTT代理同步更新</div>

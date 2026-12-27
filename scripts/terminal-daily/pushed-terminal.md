@@ -1,18 +1,3 @@
-- 2026-10-26 · rorygallagher2024/glasshouse · 已解锁 LG webOS 电视上的本地控制面板，含去广告与 HA MQTT 桥
-- 2026-10-26 · Mastershort/neonplan3d · Home Assistant 三维户型图面板，页面内建模并实时控制实体
-- 2026-10-26 · slcr/ha-frame-starter · 纸质墨色风 HA 墙面看板起步包，设置页直接生成 YAML
-- 2026-10-26 · Genesis-Embodied-AI/genesis-world · 通用机器人与具身学习仿真平台，Python 接口直连训练
-- 2026-10-26 · FluxVLA/FluxVLA · 从数据到真机部署的全流程 VLA 工程平台
-- 2026-10-26 · BinceQu/RoboHarness · 给大模型智能体的机器人操作层，几何面板直连具身任务
-- 2026-10-26 · homeassistant-ai/ha-mcp · Home Assistant 的 MCP 服务端，模型可查询并控制家居实体
-- 2026-10-26 · flashrt-project/FlashRT · 小批量低延迟实时推理引擎，主打 Pi0/GROOT 系列 VLA 控制
-- 2026-10-27 · alphacep/vosk-api · 跨平台离线语音识别 API，Kaldi 小模型跑树莓派与手机
-- 2026-10-27 · nyosegawa/speech.cpp · ggml 上的 C++ 语音合成、识别与断句检测套件，带 OpenAI 兼容服务端
-- 2026-10-27 · lokutor-ai/oido · 5 美元 ESP32-S3 上的开放词汇语音识别，不上云不用 NPU
-- 2026-10-27 · JellyFlow/Mcdonalds_in_RokidGlasses · Rokid 眼镜点餐助手，MCP 直连与实时算价
-- 2026-10-27 · CH-LaTiao/lumina-guide · Jetson 加 Orbbec 深度相机的可穿戴导航助手原型
-- 2026-10-27 · PetoiCamp/OpenCatEsp32-Quadruped-Robot · ESP32 开源四足机器宠物框架，官方套件在售
-- 2026-10-27 · kissqy/Microduck-kissqy · 小型四足整机复刻资料，含 3D 打印件、系统镜像与中控
 - 2026-10-28 · koreader/koreader · 墨水屏阅读软件，覆盖 Kindle/Kobo/reMarkable，AGPL-3.0
 - 2026-10-28 · deskbuddy-app/desk-buddy · 越狱 Kindle 变桌边副屏，桌面端负责取数与推送
 - 2026-10-28 · Roboparty/RP1 · 开源人形整机平台，机械、电子、固件、部署与学习分子仓库
@@ -336,3 +321,7 @@
 - 2026-12-26 · asimovinc/asimov-1 · 开源人形机器人整机，公开机械图纸与制造清单
 - 2026-12-26 · traccar/traccar · GPS 追踪平台，200+ 协议接入定位告警与报表
 - 2026-12-26 · vernemq/vernemq · 分布式 MQTT Broker，Erlang/OTP 集群与插件扩展
+- 2026-12-27 · Het-Bhavsar/loop0 · 无屏腕表开源整机，心电脉搏体动皮温原始数据经蓝牙导出
+- 2026-12-27 · lcoutodemos/figOS · 圆屏 ESP32-S3 设备系统，桌面模拟器加免刷机 WebAssembly 应用
+- 2026-12-27 · yossy79/Koyori-TTS-Nano · ESP32 端侧日语音声合成，无 PSRAM 流式播放 2.58 倍实时
+- 2026-12-27 · TKasperczyk/jarvis-arc · 圆屏 ESP32-S3 徽章固件，全双工语音与 USB HID 接管协议笔记
