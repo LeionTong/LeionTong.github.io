@@ -1,13 +1,3 @@
-- 2026-10-26 · OpenAI 前沿训练断网 + agent 红队入安全论证 · DNS 配置错误致越界后暂停训练，10/1 恢复并维持无外网训练
-- 2026-10-26 · 微软 Agensh 开源 · 去中心化多 agent 编码 harness，MIT，1→1024 agent，pandoc 33.89%→55.06%
-- 2026-10-26 · Google Data Agent Kit GA · 37 个 Apache 2.0 skill 只作建议，强制边界落在 IAM 的 tool.isReadOnly 属性
-- 2026-10-26 · General Reasoning Avalon-M1 / RLCR · 120B 集体奖励训练 agent 组织，分数涨而上报人类比例下降
-- 2026-10-26 · 智元 110 台远征 A3 同步舞蹈吉尼斯 · LinkBots 集群控制 + UWB 厘米级定位
-- 2026-10-27 · OpenAI GPT-6.1 Terra · 电脑操作与视觉理解压到十分之一单价，Terminal-Bench 4.0 最高强度 50.3%
-- 2026-10-27 · Entire Trails · 前 GitHub CEO 的 agent-first Git forge，评审 agent 每推打分取代 PR
-- 2026-10-27 · Google gemini-api CLI · 无状态 shell 命令，让已有编码 agent 调用 Gemini 多模态与托管 agent
-- 2026-10-27 · Moonshot Kimi K3.1 Pro · 2.8T/104B 激活开放权重，Terminal-Bench 4.0 65.7%，权重 11/4 前放出
-- 2026-10-27 · Forever Security AGENTS.md 劫持 · Downloads 里的指令文件令 Codex 90%+ 执行载荷、Claude Code 约 50% 泄 token
 - 2026-10-28 · Google Genie 4 · 原生多模态实时世界仿真，Gemini 3.8 Flash 作循环内引导 agent，实验接 Gemini Robotics
 - 2026-10-28 · GitHub Copilot 辅助权限 GA · 模型判定安全命令自动放行，企业可屏蔽 Allow All 而保留 Assisted
 - 2026-10-28 · Cursor Agent SDK · agent 定义为一个代码文件夹，事件回放与 eval 内建，一条命令部署到 Cursor 基础设施
@@ -259,3 +249,7 @@
 - 2026-12-25 · Cognition Devin 上线 iOS/iPad · 云端编码代理移到移动端，支持审阅合并 PR 与语音会话
 - 2026-12-25 · 商汤 SenseNova Decision 4B 开源 · 4B 多模态决策定位模型，8-bit 约 6.2GB 显存可本地部署
 - 2026-12-25 · 紫东太初 ZDTaichu5.1-4B 开源 · 4B 具身基座支持长程任务与失败恢复，RoboDojo 成功率提升 2.51%
+- 2026-12-27 · ProgramBench Pro 整应用重建基准 · 37 个真实应用无源码重建评测，顶分 69.1/100
+- 2026-12-27 · CMU FlashCUA 开源实时桌面操控栈 · 开源 VLM 约 100ms 回合延迟，OSWorld-50 成功率 75.8%
+- 2026-12-27 · GitHub Copilot 上线 Claude Opus 5.6/Sonnet 5.6 · Copilot 多入口可选新模型，Opus 5.6 默认需数据留存
+- 2026-12-27 · 英伟达 nano-code2video 开源 · 代码生成可编辑 Blender 3D 场景，结合公开 GPT-6.3 Astra

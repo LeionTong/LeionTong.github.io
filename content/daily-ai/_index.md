@@ -6,6 +6,12 @@ title: "Daily AI"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-ai/2026-12-27-0942.html">
+    <div class="da-card-date">2026-12-27 · 09:42</div>
+    <div class="da-card-title">编码智能体评测转向整应用重建，实时桌面操控栈开源</div>
+    <div class="da-card-main">每日精选 本期收录 4 条：整应用重建基准 ProgramBench Pro 公布 37 个应用成绩，CMU 开源 FlashCUA 实时桌面操控栈，GitHub Copilot 上线 Claude Opus 5.6 与 Sonnet 5.6，英伟达研究者开源代码生成可编辑 3D 场景智能体。 LEION</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-ai/2026-12-25-0939.html">
     <div class="da-card-date">2026-12-25 · 09:39</div>
     <div class="da-card-title">智能体上岗前的动作审计与终端里的随身编码</div>
