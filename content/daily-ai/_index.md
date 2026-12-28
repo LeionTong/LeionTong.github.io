@@ -6,10 +6,16 @@ title: "Daily AI"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-ai/2026-12-28-0925.html">
+    <div class="da-card-date">2026-12-28 · 09:25</div>
+    <div class="da-card-title">长程编码把稳定性写进运行框架，机器人训练转向仿真器多样性</div>
+    <div class="da-card-main">五条分别落在模型与运行框架、智能体主机、凭据防护、机器人训练数据与计算机使用的外部检索。Ling-3.3-flash 把长程任务的恢复与压缩做成框架代码，t3os 把权限边界从单条命令挪到整台机器，GitHub 把模型凭据的拦截点放在推送时刻，RUA-R1 把泛化来源换成仿真器与物理引擎的异质性，DeepSeek 让智能体直接拿屏幕上的局部画面去检索。涉及成绩与降幅的数字多为厂商或研究方自报口径，独立复现尚不充分。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-ai/2026-12-27-0942.html">
     <div class="da-card-date">2026-12-27 · 09:42</div>
     <div class="da-card-title">编码智能体评测转向整应用重建，实时桌面操控栈开源</div>
-    <div class="da-card-main">每日精选 本期收录 4 条：整应用重建基准 ProgramBench Pro 公布 37 个应用成绩，CMU 开源 FlashCUA 实时桌面操控栈，GitHub Copilot 上线 Claude Opus 5.6 与 Sonnet 5.6，英伟达研究者开源代码生成可编辑 3D 场景智能体。 LEION</div>
+    <div class="da-card-main">四条分别落在编码智能体评测、桌面操控开源栈、模型入口与 3D 场景生成：整站重建基准把测评对象从局部修补换成完整软件交付，同时暴露成本倍数与自写测试的验证落差；桌面操控与场景生成把智能体输出推向可继续操作、可继续修改的对象；Copilot 的模型开放则把数据留存要求与接入条件绑进同一条发布。</div>
     <div class="da-card-go">阅读完整报告 →</div>
   </a>
   <a class="da-card" href="/daily-ai/2026-12-25-0939.html">
