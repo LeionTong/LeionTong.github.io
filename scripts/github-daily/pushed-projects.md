@@ -1,8 +1,3 @@
-- 2026-10-28 · agentgateway/agentgateway · 智能体的连接层：一个代理同时管模型路由、MCP 工具接入与代理间通信
-- 2026-10-28 · cloudflare/security-audit-skill · 把编码智能体改成安全审计员的技能，六个阶段含独立复核
-- 2026-10-28 · perplexityai/SPACE · Firecracker 微虚拟机上的代码执行沙箱平台，带 E2B 兼容层
-- 2026-10-28 · SoMarkAI/OXR · 1.3B 文档解析模型，输出带版面坐标的 Markdown 与 JSON
-- 2026-10-28 · incoai/splash · Apple 芯片上的本地推理引擎，一条命令接住编码智能体
 - 2026-10-29 · ruvnet/RuView · 拿普通 WiFi 的信道状态做无摄像头的存在与生命体征感知，配套硬件 Seed 卖 257 美元
 - 2026-10-29 · pollen-robotics/microduck · 25 厘米双足小机器人，全身动作由强化学习策略驱动，整机 399 美元
 - 2026-10-29 · trymirai/uzu · 可嵌进应用的本地推理引擎，Apple 统一内存，MIT 开源配商业许可
@@ -273,3 +268,8 @@
 - 2026-12-27 · weavon/weavon · 11 MB 单文件重写 Pandoc，自带 PDF 引擎免装 TeX
 - 2026-12-27 · erkamyaman/safe-anything · 单条命令扫代码与 MCP 配置的注入、密钥与依赖漏洞
 - 2026-12-27 · meka-im/google-trends-for-agent · pytrends 替代，把趋势曲线换算成日搜索量供 CLI 与 MCP 调用
+- 2026-12-28 · xibosignage/xibo-cms · 开源标牌 CMS，云托管与安卓/webOS/Tizen 播放器永久授权并卖
+- 2026-12-28 · Screenly/Anthias · 树莓派标牌镜像，v2026.12.1 与 12 月 22 日劫持事件（更新追踪）
+- 2026-12-28 · screentinker/screentinker · 自托管标牌 CMS，云版 99 美元/月管 22 屏，MIT 不按屏授权
+- 2026-12-28 · RushB-fr/freekiosk · 安卓 kiosk 锁屏应用，云版按台收费首台永久免费
+- 2026-12-28 · damongolding/immich-kiosk · 把 Immich 相册做成浏览器轮播，旧屏复用
