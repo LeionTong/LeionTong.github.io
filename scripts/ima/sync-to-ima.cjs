@@ -3,9 +3,10 @@
  * GitHub 每日优质项目简报 -> ima 知识库同步脚本
  *
  * 用法:
- *   node sync-to-ima.cjs --file "<md 文件绝对路径>" [--kb "<知识库名称>"]
+ *   node sync-to-ima.cjs --file "<md 文件绝对路径>" [--kb "<知识库名称>"] [--allow-duplicate]
  *
  * 缺省知识库名称: Daily-Github
+ * 同名文档已存在时默认失败（避免同一天重复同步留下两份稿）；确需保留副本时加 --allow-duplicate
  * 输出: 单行 JSON 到 stdout { ok, title, kb_name, media_id, message }
  * 失败: 非 0 退出码，错误信息写 stderr
  */
@@ -33,6 +34,7 @@ function parseArgs(argv) {
   for (let i = 2; i < argv.length; i += 1) {
     if (argv[i] === '--file') args.file = argv[i + 1];
     if (argv[i] === '--kb') args.kb = argv[i + 1];
+    if (argv[i] === '--allow-duplicate') args.allowDuplicate = true;
   }
   return args;
 }
@@ -113,6 +115,10 @@ async function main() {
   );
   const rep = ((repResp.data && repResp.data.results) || [])[0];
   if (rep && rep.is_repeated) {
+    if (!args.allowDuplicate) {
+      fail(`知识库「${args.kb}」已有同名文档 ${fileName}。同一天重复同步会在知识库里留下两份不同内容的稿，且旧的留在原名下。`
+        + `先确认要不要覆盖语义：把旧稿改名后再同步，或确需保留两份时加 --allow-duplicate。`);
+    }
     const dot = fileName.lastIndexOf('.');
     const base = dot > 0 ? fileName.slice(0, dot) : fileName;
     const ext = dot > 0 ? fileName.slice(dot + 1) : '';
