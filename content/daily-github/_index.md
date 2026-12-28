@@ -6,6 +6,12 @@ title: "Daily Github"
 > 点击任意卡片，直达当期的完整图文报告（含五维评分与 30 分钟验证路径）。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-github/2026-12-28-1003.html">
+    <div class="da-card-date">2026-12-28 · 10:03</div>
+    <div class="da-card-title">一块屏的成本正从每屏授权移到自建服务端</div>
+    <div class="da-card-main">Xibo 把云托管、播放器永久授权与支持合同三条线并卖，Anthias 刷镜像即用并在本月补了安全事件，ScreenTinker 用 MIT 对准 Yodeck 的 16 美元/屏，FreeKiosk 按台收云管理费，Immich Kiosk 让旧屏读自家相册。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-github/2026-12-27-1006.html">
     <div class="da-card-date">2026-12-27 · 10:06</div>
     <div class="da-card-title">会议、抓取、文档与扫描都改由本地程序承担</div>

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEION · DAILY GITHUB NO.88 — 2026-12-28</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="masthead">
+    <div class="mh-top"><b>LEION · DAILY GITHUB</b><span>NO.88 · 2026-12-28 · 1003 GMT+8</span></div>
+    <h1>一块屏的成本正从每屏授权移到自建服务端</h1>
+    <p class="mh-sub">Xibo 把云托管、播放器永久授权与支持合同三条线并卖，Anthias 刷镜像即用并在本月补了安全事件，ScreenTinker 用 MIT 对准 Yodeck 的 16 美元/屏，FreeKiosk 按台收云管理费，Immich Kiosk 让旧屏读自家相册。</p>
+    <div class="spec-strip">
+      <div class="spec-cell"><span class="spec-k">ISSUE</span><span class="spec-v">NO.88</span></div>
+      <div class="spec-cell"><span class="spec-k">DATE</span><span class="spec-v">2026-12-28</span></div>
+      <div class="spec-cell"><span class="spec-k">WEEKDAY</span><span class="spec-v">周一 Monday</span></div>
+      <div class="spec-cell"><span class="spec-k">PICKS</span><span class="spec-v">5 项 · 主流 2 / 小众 3</span></div>
+      <div class="spec-cell"><span class="spec-k">SOURCES</span><span class="spec-v">GitHub Trending+Search · HN · 比价与定价页实测</span></div>
+    </div>
+  </header>
+
+  <section class="entry">
+    <div class="e-head">
+      <div class="entry-no">01</div>
+      <div class="e-title">
+        <div class="e-name">Xibo （xibosignage/xibo-cms）</div>
+        <div class="e-meta">⭐ 527（近 30 天 未获取到） · TypeScript · AGPL-3.0 · 最近提交 2026-12-23</div>
+        <div class="e-tags"><span class="tag hl">主流</span><span class="tag">标牌 CMS</span><span class="tag">播放器授权</span><span class="tag">云托管</span></div>
+      </div>
+    </div>
+    <div class="e-line"><b>一句话定位</b>做了十七年的开源标牌平台，网页端管内容与排程，播放器覆盖 Windows、安卓、webOS 与 Tizen 电视。</div>
+    <div class="e-line"><b>解决什么痛点</b>标牌采购常被播放器授权与云托管两头收费绑住；自建又要接得住多区域排程、离线播放与播放证明。</div>
+    <div class="e-line"><b>谁会付钱·怎么收费</b>云托管套餐、安卓与 webOS、Tizen 播放器永久授权、支持合同；CMS 与 Windows 播放器按 AGPL 免费，自托管不收软件费。</div>
+    <div class="e-line"><b>规模化判断</b>广告运营、连锁门店、校园与展馆共用一套 CMS，播放器按机型另购，交付是镜像加授权文件。</div>
+    <div class="e-line"><b>边际成本</b><span class="chip low">低</span>一套 CMS 服务多客户，云托管按屏扩容，播放器授权只是许可复制，不产生交付人力。</div>
+    <div class="e-line"><b>快速验证</b><pre>tar xzf xibo-docker-2026.12.59.tar.gz &amp;&amp; cp .env.template .env &amp;&amp; docker compose up -d</pre>开 80 端口，用 xibo_admin / password 登录后立刻改密。</div>
+    <div class="e-line risk"><b>风险与坑</b>AGPL 对二次分发有传染性，做闭源发行得先看许可；功能分免费与商业两档，采购时容易以为开源就什么都有；中文资料比 Anthias 少。</div>
+    <div class="scores">
+      <div class="sc"><span class="sc-k">商业化清晰度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">场景可规模化</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">边际成本优势</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">验证迭代速度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">项目成熟度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+    </div>
+    <div class="wsum">加权总分 <b>4.85</b> / 5</div>
+  </section>
+
+  <section class="entry">
+    <div class="e-head">
+      <div class="entry-no">02</div>
+      <div class="e-title">
+        <div class="e-name">Anthias （Screenly/Anthias）</div>
+        <div class="e-meta">⭐ 3,785（近 30 天 未获取到） · Python · GPLv2 与商业双许可 · 最近提交 2026-12-27</div>
+        <div class="e-tags"><span class="tag hl">主流</span><span class="tag">更新追踪</span><span class="tag">数字标牌</span><span class="tag">树莓派</span></div>
+      </div>
+    </div>
+    <div class="e-line"><b>一句话定位</b>树莓派与 PC 上的开源标牌，刷镜像开机就进播控台；距上期推送后发了 v2026.12.1。</div>
+    <div class="e-line"><b>解决什么痛点</b>Yodeck 每屏 16 美元/月、Screenly 自家 Starter 15 美元/屏/月，屏一多预算就压在授权费上。</div>
+    <div class="e-line"><b>谁会付钱·怎么收费</b>本体是 GPLv2 与商业双许可，闭源集成商买商业授权；商业版 Screenly 卖订阅与整机，公开价 15 美元/屏/月。</div>
+    <div class="e-line"><b>规模化判断</b>零售菜单牌、大堂导视、学校与工厂看板同构，镜像即复制，新增一块屏只是再刷一张卡。</div>
+    <div class="e-line"><b>边际成本</b><span class="chip low">低</span>软件复制不产生成本，硬件是客户自备的树莓派或 x86 小主机，服务端只在客户机房。</div>
+    <div class="e-line"><b>快速验证</b><pre>bash &lt;(curl -sL https://install-anthias.srly.io)</pre>在 Debian 或 Pi OS Lite 上跑完重启，浏览器进控制台加一条素材。</div>
+    <div class="e-line risk"><b>风险与坑</b>12 月 22 日 Screenly 博客披露标牌屏被劫持去挖矿并发起 DDoS，远程暴露面要先算清；社区版没有多屏集中管理与审计，SD 卡寿命是长期隐患。</div>
+    <div class="scores">
+      <div class="sc"><span class="sc-k">商业化清晰度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">场景可规模化</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">边际成本优势</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">验证迭代速度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">项目成熟度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+    </div>
+    <div class="wsum">加权总分 <b>4.55</b> / 5</div>
+  </section>
+
+  <section class="entry">
+    <div class="e-head">
+      <div class="entry-no">03</div>
+      <div class="e-title">
+        <div class="e-name">ScreenTinker （screentinker/screentinker）</div>
+        <div class="e-meta">⭐ 336（近 30 天 未获取到） · JavaScript · MIT · 最近提交 2026-12-27</div>
+        <div class="e-tags"><span class="tag">小众</span><span class="tag">标牌 CMS</span><span class="tag">自托管</span><span class="tag">多租户</span></div>
+      </div>
+    </div>
+    <div class="e-line"><b>一句话定位</b>自托管的标牌内容管理系统，一个面板管多地点电视、视频墙与 kiosk，MIT 授权不按屏收钱。</div>
+    <div class="e-line"><b>解决什么痛点</b>标牌 SaaS 按屏计价，22 屏一年 3,564 至 4,224 美元；连锁门店还得把内容传到第三方云上。</div>
+    <div class="e-line"><b>谁会付钱·怎么收费</b>连锁零售、快餐菜单牌、园区与 MSP；云版 Pro 99 美元/月管 22 屏（年付 989），自托管零软件费，支持计划另售。</div>
+    <div class="e-line"><b>规模化判断</b>多租户加工作区分层，新屏开机凭注册密钥自入网，媒体可挂 S3 或 Azure，一套面板服务多家客户。</div>
+    <div class="e-line"><b>边际成本</b><span class="chip low">低</span>Node 与 SQLite 跑在单个容器，媒体走对象存储，新增一块屏不增加服务端实例。</div>
+    <div class="e-line"><b>快速验证</b><pre>cp docker-compose.example.yml docker-compose.yml &amp;&amp; docker compose up -d</pre>开 3001 端口，SELF_HOSTED=true 时首个注册用户即管理员。</div>
+    <div class="e-line risk"><b>风险与坑</b>README 自述单人维护，企业采购会要支持条款与响应时限；播放器覆盖十几类机型，每类都要单独验证；社区规模比 Xibo 与 Anthias 小得多。</div>
+    <div class="scores">
+      <div class="sc"><span class="sc-k">商业化清晰度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">场景可规模化</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">边际成本优势</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">验证迭代速度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">项目成熟度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3 / 5</span></div>
+    </div>
+    <div class="wsum">加权总分 <b>4.65</b> / 5</div>
+  </section>
+
+  <section class="entry">
+    <div class="e-head">
+      <div class="entry-no">04</div>
+      <div class="e-title">
+        <div class="e-name">FreeKiosk （RushB-fr/freekiosk）</div>
+        <div class="e-meta">⭐ 850（近 30 天 未获取到） · TypeScript · MIT · 最近提交 2026-12-23</div>
+        <div class="e-tags"><span class="tag">小众</span><span class="tag">kiosk 锁屏</span><span class="tag">设备集群</span><span class="tag">按台计费</span></div>
+      </div>
+    </div>
+    <div class="e-line"><b>一句话定位</b>把安卓平板锁成单一用途终端，Device Owner 级锁屏，四十余个 REST 接口与 MQTT 上报。</div>
+    <div class="e-line"><b>解决什么痛点</b>Fully Kiosk Browser 按台买永久授权，设备换代要再买一次；自己写 kiosk 又要处理各家 ROM 差异。</div>
+    <div class="e-line"><b>谁会付钱·怎么收费</b>门店展示、前台签到、工厂工位与展馆；云版按台收费，首台永久免费，其余每台订阅，自托管版计划 2027 年出。</div>
+    <div class="e-line"><b>规模化判断</b>ADB 无头批量装机，十一种语言，Play Store 与 App Store 双渠道分发，配置档一次推给整组设备。</div>
+    <div class="e-line"><b>边际成本</b><span class="chip low">低</span>客户端在设备上运行，云端只收三十秒一次的心跳与命令，新增设备不增加计算资源。</div>
+    <div class="e-line"><b>快速验证</b><pre>adb install FreeKiosk.apk</pre>或在 Play Store 装好后打开 Lock Mode，两分钟锁住一台平板。</div>
+    <div class="e-line risk"><b>风险与坑</b>集中管理依赖联网，纯内网环境只能逐台配置；iOS 端功能少于安卓；应用商店政策变动会直接影响分发渠道。</div>
+    <div class="scores">
+      <div class="sc"><span class="sc-k">商业化清晰度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">场景可规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">边际成本优势</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">验证迭代速度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">项目成熟度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+    </div>
+    <div class="wsum">加权总分 <b>4.65</b> / 5</div>
+  </section>
+
+  <section class="entry">
+    <div class="e-head">
+      <div class="entry-no">05</div>
+      <div class="e-title">
+        <div class="e-name">Immich Kiosk （damongolding/immich-kiosk）</div>
+        <div class="e-meta">⭐ 1,800（近 30 天 未获取到） · Go · AGPL-3.0 · 最近提交 2026-12-27</div>
+        <div class="e-tags"><span class="tag">小众</span><span class="tag">相册轮播</span><span class="tag">旧屏复用</span><span class="tag">Docker</span></div>
+      </div>
+    </div>
+    <div class="e-line"><b>一句话定位</b>把 Immich 相册做成可配置轮播，浏览器即播，单台设备的规则写在网址参数里。</div>
+    <div class="e-line"><b>解决什么痛点</b>成品数字相框按台买硬件并绑厂商云相册；家里已有 Immich 时，旧平板与旧显示器其实够用。</div>
+    <div class="e-line"><b>谁会付钱·怎么收费</b>现阶段只有赞助入口，没有付费档；付费场景在相框整机、酒店与诊所的展示位集成，需要自行搭配服务。</div>
+    <div class="e-line"><b>规模化判断</b>Docker 一处部署，多屏靠网址参数派生不同相册与人脸，不需要为每块屏写代码。</div>
+    <div class="e-line"><b>边际成本</b><span class="chip low">低</span>解码与轮播在浏览器侧完成，服务端只出配置与元数据，新增屏几乎不占资源。</div>
+    <div class="e-line"><b>快速验证</b><pre>curl -o docker-compose.yaml https://raw.githubusercontent.com/damongolding/immich-kiosk/refs/heads/main/docker-compose.yaml &amp;&amp; docker compose up -d</pre>config.yaml 填 immich_url 与 immich_api_key 两项必需值。</div>
+    <div class="e-line risk"><b>风险与坑</b>必须接 Immich 3.2 以上；没有商业档，全靠单人维护；AGPL 对嵌入硬件出货的厂商有传染性，谈代工前要先厘清授权。</div>
+    <div class="scores">
+      <div class="sc"><span class="sc-k">商业化清晰度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3 / 5</span></div>
+      <div class="sc"><span class="sc-k">场景可规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">边际成本优势</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">验证迭代速度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">项目成熟度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+    </div>
+    <div class="wsum">加权总分 <b>4.15</b> / 5</div>
+  </section>
+
+  <div class="tail">
+    <h2><em>今日首选</em></h2>
+    <p><b>xibosignage/xibo-cms（Xibo）</b>。同一套代码同时卖出云托管、播放器永久授权与支持合同，三条收入线都已经在跑。自托管 AGPL 免费，是把客户先装进来的入口；想验证，下一个 Docker 包就够。</p>
+
+    <h2><em>组合观察</em></h2>
+    <p>标牌这一层已经分成两种生意：Xibo 与 ScreenTinker 卖托管与集中管理，Anthias 与 FreeKiosk 用免费客户端抢装机量、再从云服务收钱。Immich Kiosk 仍只有赞助入口，说明相框类需求还停在自建阶段，谁把整机与运维打包起来，谁才有收费位置。</p>
+
+    <h2><em>暂不建议碰</em></h2>
+    <ol>
+      <li><b>jxlarrea/kiosk-satellite</b>。3,619★，Home Assistant 专用 kiosk 应用，11 月 15 日上过 Hacker News。许可证是 CC BY-NC-ND 4.0，禁止商用与改作，任何收费分发从授权上就行不通。</li>
+      <li><b>sandydargoport/prism、jeremiaa/magic-frame</b>。149★ 与 549★，家庭墙历与相框看板，替代 Skylight 与 DAKboard 的故事讲得通。两份许可证都是 PolyForm Noncommercial 1.0，明文禁止商业用途，只能自用。</li>
+    </ol>
+  </div>
+
+  <footer class="colophon">
+    <span>LEION · DAILY GITHUB · NO.88</span>
+    <span>2026-12-28 · 1003 GMT+8 · 数据来自 GitHub API 与 Trending 实测</span>
+  </footer>
+
+</div>
+</body>
+</html>
