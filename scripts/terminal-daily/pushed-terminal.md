@@ -1,11 +1,3 @@
-- 2026-10-28 · koreader/koreader · 墨水屏阅读软件，覆盖 Kindle/Kobo/reMarkable，AGPL-3.0
-- 2026-10-28 · deskbuddy-app/desk-buddy · 越狱 Kindle 变桌边副屏，桌面端负责取数与推送
-- 2026-10-28 · Roboparty/RP1 · 开源人形整机平台，机械、电子、固件、部署与学习分子仓库
-- 2026-10-28 · YanjieZe/GMR · 人体动作实时重定向到 17 种人形机器人，CPU 可跑
-- 2026-10-28 · isaac-sim/IsaacLab-Arena · Isaac Lab 之上的策略评测与基准编排框架
-- 2026-10-28 · alibaba/MNN · 阿里端侧推理引擎，覆盖手机、嵌入式与边缘设备
-- 2026-10-28 · cosmo-wander-ai/cosmo-edge · 视频分析用 C++ 边缘推理引擎，覆盖算能与瑞芯微
-- 2026-10-28 · XiaoMi/ha_xiaomi_home · 小米官方 Home Assistant 集成，许可限非商业用途
 - 2026-10-29 · pollen-robotics/reachy_mini · 开源桌面机器人 SDK，整机在售含对话与手部跟随应用
 - 2026-10-29 · jlcjak/neurband · 仿 Meta Neural Band 的八通道肌电腕带，KiCad/FreeCAD/Zephyr 全开源
 - 2026-10-29 · andrisgauracs/whistle-esp32 · ESP32-S3 全离线语音识别，14.5MB 模型放片上 PSRAM
@@ -325,3 +317,10 @@
 - 2026-12-27 · lcoutodemos/figOS · 圆屏 ESP32-S3 设备系统，桌面模拟器加免刷机 WebAssembly 应用
 - 2026-12-27 · yossy79/Koyori-TTS-Nano · ESP32 端侧日语音声合成，无 PSRAM 流式播放 2.58 倍实时
 - 2026-12-27 · TKasperczyk/jarvis-arc · 圆屏 ESP32-S3 徽章固件，全双工语音与 USB HID 接管协议笔记
+- 2026-12-28 · colloqi/piSignage · 树莓派数字标牌播放器，服务端排期加断网续播，自托管服务器按域名授权
+- 2026-12-28 · homeframe/homeframe · 墙面触屏与墨水屏统一成房间看板的自托管系统
+- 2026-12-28 · hivemq/hivemq-community-edition · 企业连接平台的开源 MQTT 代理底座，可内嵌挂扩展
+- 2026-12-28 · h-mdm/hmdm-server · 安卓企业机队 MDM 服务端，开源版加企业版双轨
+- 2026-12-28 · OpenSenseNova/SenseNova-RoboRSI · 商汤自改进具身框架，带 RoboDojo 基准与 27B 权重
+- 2026-12-28 · houlong-xiong/Harmonic-Reasoning · openpi 上异步连续时间去噪，单模型边感知边出动作
+- 2026-12-28 · wikieden/EmbodiedRT · Rust 具身推理运行时，Jetson 上确定性调度与算子优化
