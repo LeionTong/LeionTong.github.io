@@ -253,3 +253,8 @@
 - 2026-12-27 · CMU FlashCUA 开源实时桌面操控栈 · 开源 VLM 约 100ms 回合延迟，OSWorld-50 成功率 75.8%
 - 2026-12-27 · GitHub Copilot 上线 Claude Opus 5.6/Sonnet 5.6 · Copilot 多入口可选新模型，Opus 5.6 默认需数据留存
 - 2026-12-27 · 英伟达 nano-code2video 开源 · 代码生成可编辑 Blender 3D 场景，结合公开 GPT-6.3 Astra
+- 2026-12-28 · 蚂蚁百灵 Ling-3.3-flash 与 Ling-Harness · 560B/25B 激活 MIT 开源，智能指数 30→41，长程恢复写成框架逻辑
+- 2026-12-28 · Theo t3os 智能体主机 · Ubuntu 26.04 改造 Alpha 0.0.4，每会话独立虚拟屏幕，sudo 免密免休眠
+- 2026-12-28 · GitHub secret scanning 加 Anthropic 凭据 · 六种检测器，三类 OAuth 凭据推送保护默认拦截
+- 2026-12-28 · 清华 RUA-R1 跨仿真器在线强化学习 · 13,890 场景七仿真器，四基准均分 80.0%，权重已开放
+- 2026-12-28 · DeepSeek 图片搜索 API · 每千次 5 元支持四坐标框选局部区域，供计算机使用智能体检索
