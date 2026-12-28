@@ -7,6 +7,12 @@ title: "Daily Terminal"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-terminal/2026-12-28-1030.html">
+    <div class="da-card-date">2026-12-28 · 10:30</div>
+    <div class="da-card-title">标牌播放器与设备管理补上服务端，具身三仓分头压缩实时推理延迟</div>
+    <div class="da-card-main">本期七条：piSignage 与 Homeframe 管显示端播放，HiveMQ CE 与 Headwind MDM 接设备接入与机队，SenseNova-RoboRSI、Harmonic-Reasoning、EmbodiedRT 分别从自我改进、调度与运行时分头做实时控制。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-terminal/2026-12-27-1036.html">
     <div class="da-card-date">2026-12-27 · 10:36</div>
     <div class="da-card-title">圆屏设备补上开放系统层，腕带公开原始健康数据，端侧日语音声合成脱离云端</div>
