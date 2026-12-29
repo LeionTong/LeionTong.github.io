@@ -1,8 +1,3 @@
-- 2026-10-29 · ruvnet/RuView · 拿普通 WiFi 的信道状态做无摄像头的存在与生命体征感知，配套硬件 Seed 卖 257 美元
-- 2026-10-29 · pollen-robotics/microduck · 25 厘米双足小机器人，全身动作由强化学习策略驱动，整机 399 美元
-- 2026-10-29 · trymirai/uzu · 可嵌进应用的本地推理引擎，Apple 统一内存，MIT 开源配商业许可
-- 2026-10-29 · elliothux/open-compute · 单个二进制把 Workers、KV、D1、R2 那一整套搬到自有机器上
-- 2026-10-29 · FlashML-org/FreeVideo · 8 GB 显存本地跑 MiniMax H3 出片，桌面端四档质量加时间线编辑
 - 2026-10-30 · pengchujin/aerial-tv · 参照 tvOS 的电视桌面，靠 adb 脚本接管小米与 TCL 的开机页，MIT
 - 2026-10-30 · dograh-hq/dograh · 自托管语音智能体平台，一条 docker 命令替掉按分钟计费的 Vapi 与 Retell
 - 2026-10-30 · Pomerado/pomerado · 把没有 API 的网站生成为确定性 MCP 工具，MIT 核心加托管云收费
@@ -273,3 +268,8 @@
 - 2026-12-28 · screentinker/screentinker · 自托管标牌 CMS，云版 99 美元/月管 22 屏，MIT 不按屏授权
 - 2026-12-28 · RushB-fr/freekiosk · 安卓 kiosk 锁屏应用，云版按台收费首台永久免费
 - 2026-12-28 · damongolding/immich-kiosk · 把 Immich 相册做成浏览器轮播，旧屏复用
+- 2026-12-29 · 78/xiaozhi-esp32 · ESP32 语音终端固件与通信协议，离线唤醒加云侧智能体，官方云未公布价目
+- 2026-12-29 · QwenAudio/qwen-audio-agent · 实时语音运行时，工具调用期间对话不断，接百炼按量计费
+- 2026-12-29 · HuskerMinion/techo5 · 把 15 款 Echo 设备刷成 Home Assistant 语音卫星，签名 OTA 加双槽回退
+- 2026-12-29 · bolna-ai/bolna · 自托管电话语音智能体，云版每分钟 4 美分，自托管可自带模型 key
+- 2026-12-29 · izwi-ai/izwi · 单机私有化语音运行时，OpenAI 兼容接口，按私有化部署与托管运维收费
