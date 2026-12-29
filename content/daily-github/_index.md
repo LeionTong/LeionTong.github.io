@@ -6,6 +6,12 @@ title: "Daily Github"
 > 点击任意卡片，直达当期的完整图文报告（含五维评分与 30 分钟验证路径）。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-github/2026-12-29-1004.html">
+    <div class="da-card-date">2026-12-29 · 10:04</div>
+    <div class="da-card-title">语音终端竞争转向旧设备刷机与实时语音运行时</div>
+    <div class="da-card-main">小智 ESP32 用一套固件覆盖七种芯片平台，Qwen 音频智能体在工具调用期间保持对话，TECHO5 把二手 Echo 刷成 Home Assistant 语音卫星，Bolna 按分钟卖电话语音智能体，Izwi 把整套语音能力装进客户机房。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-github/2026-12-28-1003.html">
     <div class="da-card-date">2026-12-28 · 10:03</div>
     <div class="da-card-title">一块屏的成本正从每屏授权移到自建服务端</div>
