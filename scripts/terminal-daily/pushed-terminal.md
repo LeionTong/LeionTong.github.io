@@ -1,8 +1,3 @@
-- 2026-10-29 · pollen-robotics/reachy_mini · 开源桌面机器人 SDK，整机在售含对话与手部跟随应用
-- 2026-10-29 · jlcjak/neurband · 仿 Meta Neural Band 的八通道肌电腕带，KiCad/FreeCAD/Zephyr 全开源
-- 2026-10-29 · andrisgauracs/whistle-esp32 · ESP32-S3 全离线语音识别，14.5MB 模型放片上 PSRAM
-- 2026-10-29 · oxnw/ai-phone · Mac 上的本地语音电话代理，选本地模型并接 SIP 线路
-- 2026-10-29 · MeshLive/meshlive-android · 蓝牙 mesh 离网语音通话，多跳中继无需网络与 SIM
 - 2026-10-30 · Screenly/Anthias · 树莓派与 PC 数字标牌平台，GPLv2 加商业双授权，支持通用 ARM 单板
 - 2026-10-30 · RushB-fr/freekiosk · 安卓平板自助机锁屏，设备所有者策略加 40 余个 REST 接口，MIT
 - 2026-10-30 · mcer12/PixelFonts · 兼容 AdafruitGFX 与 u8g2 的手绘窄体点阵字体，MIT
@@ -324,3 +319,9 @@
 - 2026-12-28 · OpenSenseNova/SenseNova-RoboRSI · 商汤自改进具身框架，带 RoboDojo 基准与 27B 权重
 - 2026-12-28 · houlong-xiong/Harmonic-Reasoning · openpi 上异步连续时间去噪，单模型边感知边出动作
 - 2026-12-28 · wikieden/EmbodiedRT · Rust 具身推理运行时，Jetson 上确定性调度与算子优化
+- 2026-12-29 · iMike78/nest-mini-drop-in-pcb · Nest Mini 二代整块替换主板，跑 ESPHome 当本地语音卫星
+- 2026-12-29 · KoljaB/RealtimeSTT · 实时语音转写库，语音活动检测加唤醒词与流式识别一条链路
+- 2026-12-29 · TouchTechClub/openmemeband · 小米手环独立安卓配套应用，健康数据只留手机本地
+- 2026-12-29 · nathanbolda/visionclaude-glasses · Ray-Ban 眼镜接自建 Claude Code 会话，按新版眼镜 SDK 修好
+- 2026-12-29 · summer-exe/deskbot · 圆屏 AMOLED 桌面小机器人，四十二美元物料加 Grok Voice
+- 2026-12-29 · xlistenz/SO-ARM103_Unseen_Hand · 双臂打印机械臂，拓扑优化结构加内藏走线

@@ -7,6 +7,12 @@ title: "Daily Terminal"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-terminal/2026-12-29-1037.html">
+    <div class="da-card-date">2026-12-29 · 10:37</div>
+    <div class="da-card-title">存量智能音箱换块主板当本地语音卫星，手环与眼镜各自绕开厂商云</div>
+    <div class="da-card-main">本期六条：Nest Mini 替换主板把旧音箱改成 ESPHome 语音卫星，RealtimeSTT 补终端侧实时转写；小米手环 10 与 Ray-Ban 眼镜各有一款独立配套应用；桌面机器人侧是四十美元的圆屏舵机小件与一副双臂打印机械臂。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-terminal/2026-12-28-1030.html">
     <div class="da-card-date">2026-12-28 · 10:30</div>
     <div class="da-card-title">标牌播放器与设备管理补上服务端，具身三仓分头压缩实时推理延迟</div>
