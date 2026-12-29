@@ -6,6 +6,12 @@ title: "Daily AI"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-ai/2026-12-29-0933.html">
+    <div class="da-card-date">2026-12-29 · 09:33</div>
+    <div class="da-card-title">编码智能体写出厂默认应用，验证速度成为交付上限</div>
+    <div class="da-card-main">微软的工程复盘给出了可核对的记录：五周内 1,021 次提交，装机系统应用的前端主要由编码智能体写成，此后瓶颈从产出转到验证，团队为此建了约 30 个 skill 与一套并行审查流程。RSIBench 把同一问题放到研究侧，用留出任务测智能体改写自身 harness 的收益，七个模型总提升为正，只有 Claude Opus 5 在每个领域都提高。终端侧 freefall 把语音与读屏合成桌面助手，两周获 4.6 万星；具身侧原力灵机开源 5B 的 DM1-Flash，主打单卡推理与每小时成功次数；生态侧 MITNC 许可开始按厂商行为划界，扩散到 1.7 万个仓库。成绩、耗时与倍数多为厂商或研究方自报口径，独立复现有限。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-ai/2026-12-28-0925.html">
     <div class="da-card-date">2026-12-28 · 09:25</div>
     <div class="da-card-title">长程编码把稳定性写进运行框架，机器人训练转向仿真器多样性</div>

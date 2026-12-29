@@ -1,13 +1,3 @@
-- 2026-10-28 · Google Genie 4 · 原生多模态实时世界仿真，Gemini 3.8 Flash 作循环内引导 agent，实验接 Gemini Robotics
-- 2026-10-28 · GitHub Copilot 辅助权限 GA · 模型判定安全命令自动放行，企业可屏蔽 Allow All 而保留 Assisted
-- 2026-10-28 · Cursor Agent SDK · agent 定义为一个代码文件夹，事件回放与 eval 内建，一条命令部署到 Cursor 基础设施
-- 2026-10-28 · Liquid AI LFM3 · 同一 backbone 六个 2B 级模型，1.7B 超前代 2.6B，256K 上下文，4-bit 约 1GB
-- 2026-10-28 · 云深处 DEEPRobotics-Brain 五项研究 · DR-WM-1.0 把地形接触动力学纳入动作后果预测，258 万图像-掩码对
-- 2026-10-29 · Google Gemini 4 Carbon · 智能指数 v5.0 以 59 分登顶，安全三段基准齐发，先向防御方开放
-- 2026-10-29 · GitHub Copilot Fusion + Octoverse 2026 · 任务级路由让单任务成本 11.42→5.59 美元，40% 拉取请求由 agent 起草
-- 2026-10-29 · 智元 Genie Master · EEP 协议接住判断与执行反馈，真实便利店验证部署后自进化
-- 2026-10-29 · 腾讯 WorkBuddy 远程控制 · 手机实时接管桌面上运行的 agent，只耗流量不耗 Token
-- 2026-10-29 · TrendAI CyberStrikeAI 44 agents · 开源渗透平台多 agent 分工完成侦察到报告，19 家组织被扫描
 - 2026-10-30 · Forever Security EMBRACE 五款编码助手浏览器越权 · Cursor 静默修复，Codex 与 VS Code 公开时仍未修复
 - 2026-10-30 · Mistral Large 4 万亿参数权重开放 · 自托管网络防御定位，Terminal-Bench 4.0 41%，MaaS 需单独许可
 - 2026-10-30 · 智元 GO-3 Preview 与灵渠 OS 1.0 + Worken 度量 · 三个具身评测列第一并年内开源，便利店成功率 28.6%→85.7%
@@ -258,3 +248,8 @@
 - 2026-12-28 · GitHub secret scanning 加 Anthropic 凭据 · 六种检测器，三类 OAuth 凭据推送保护默认拦截
 - 2026-12-28 · 清华 RUA-R1 跨仿真器在线强化学习 · 13,890 场景七仿真器，四基准均分 80.0%，权重已开放
 - 2026-12-28 · DeepSeek 图片搜索 API · 每千次 5 元支持四坐标框选局部区域，供计算机使用智能体检索
+- 2026-12-29 · 微软 Win11 照片图库前端 · 装机应用前端主要由编码智能体写成，五周 1,021 次提交，验证成为上限
+- 2026-12-29 · RSIBench 智能体自改 harness · 冻结权重五轮修订，Opus 5 留出提升 8.33 个百分点，GPT-5.5 科学类 -8.33
+- 2026-12-29 · 原力灵机 DM1-Flash · 5B 具身模型 Apache 2.0 开源，单卡 4090 推理，自建评测零样本 62.92%
+- 2026-12-29 · freefall 语音桌面智能体 · MIT 开源 Skydive 替代，两周 4.6 万星，自带模型与本机语音识别
+- 2026-12-29 · MITNC 许可扩散 · 17,122 个仓库采用，蚂蚁 InclusionAI 表模型排除 Anthropic，1.1 版改为按行为划界
