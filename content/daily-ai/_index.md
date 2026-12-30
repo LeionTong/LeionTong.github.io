@@ -6,6 +6,12 @@ title: "Daily AI"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-ai/2026-12-30-0935.html">
+    <div class="da-card-date">2026-12-30 · 09:35</div>
+    <div class="da-card-title">编码智能体脚手架向机器人本体与自组织团队延伸</div>
+    <div class="da-card-main">本期三条线索落在同一处：编码智能体积累的上下文管理、工具调用与错误恢复，正被整体搬到别的场景。腾讯混元 Hypa 不改 harness，只加五个工具接口就把机器人接了上去，Hy4-Hypa 在两项仿真基准上把平均成功率从 34.0% 提到 64.7%；微软 SMAT 把团队组织权从设计者与编排者手里交还给每个成员，最多 147 个成员同时在线。运营侧京东把智能体、机器人、无人车、无人机的调度与维修做成独立中心，五年采购计划以百万台计。监管侧人工智能法草案提请初次审议，六章 81 条，把分级分类治理与全生命周期风险防治写入基础性法律。工具信任侧 Anthropic 承认 Claude 桌面端的设备校验代码超出需要，关闭测试并删除已采集数据。基准成绩、成本与采购规模多为机构自述口径，独立复现有限。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-ai/2026-12-29-0933.html">
     <div class="da-card-date">2026-12-29 · 09:33</div>
     <div class="da-card-title">编码智能体写出厂默认应用，验证速度成为交付上限</div>
