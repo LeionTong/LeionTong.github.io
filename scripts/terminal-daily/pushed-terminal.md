@@ -1,10 +1,3 @@
-- 2026-10-30 · Screenly/Anthias · 树莓派与 PC 数字标牌平台，GPLv2 加商业双授权，支持通用 ARM 单板
-- 2026-10-30 · RushB-fr/freekiosk · 安卓平板自助机锁屏，设备所有者策略加 40 余个 REST 接口，MIT
-- 2026-10-30 · mcer12/PixelFonts · 兼容 AdafruitGFX 与 u8g2 的手绘窄体点阵字体，MIT
-- 2026-10-30 · toyxyz/toyxyz_RGBMocap · Windows 本地视频动捕，三套人体估计模型加重定向导出 FBX/VMD，MIT
-- 2026-10-30 · Roboparty/P-BFM · 人形行为基础模型，平地动作加在线地形交互，G1 与 RP1 双机型配置，CC BY-NC
-- 2026-10-30 · emqx/emqx · 物联网 MQTT 消息中间件，MQTT over QUIC 与多协议网关，BSL 1.1
-- 2026-10-30 · nanomq/nanomq · 边缘侧轻量 MQTT 代理，NNG 异步架构，MIT
 - 2026-10-31 · ygelfand/LANovo · 联想智能屏与 JBL Link View 刷成 Home Assistant 本地语音卫星，Go 主机侧 CLI，AGPL-3.0
 - 2026-10-31 · Dicklesworthstone/frankensonos · Rust 版 Sonos 控制器，自带 CLI/HTTP/MCP 三接口与模拟器测试，MIT 加附加条款
 - 2026-10-31 · LordixDemon/apple_watch_connector · Apple Watch 接安卓/Linux/Windows，Magisk 模块加 Rust 桌面后端，无 LICENSE
@@ -325,3 +318,9 @@
 - 2026-12-29 · nathanbolda/visionclaude-glasses · Ray-Ban 眼镜接自建 Claude Code 会话，按新版眼镜 SDK 修好
 - 2026-12-29 · summer-exe/deskbot · 圆屏 AMOLED 桌面小机器人，四十二美元物料加 Grok Voice
 - 2026-12-29 · xlistenz/SO-ARM103_Unseen_Hand · 双臂打印机械臂，拓扑优化结构加内藏走线
+- 2026-12-30 · alexistb2904/DashHub · 旧手机旧平板变 PC 触控面板，单键批准 Claude Code 与 Codex
+- 2026-12-30 · steanlab/ZBee213 · 汉朔 2.13 寸电子价签 Zigbee 3.0 固件，直连 Z2M 与 ZHA
+- 2026-12-30 · physical-superintelligence-lab/Psi0 · 人形全身 VLA 模型，权重数据配方与 G1 部署全开源
+- 2026-12-30 · unitreerobotics/unitree_dex5s_vision_teleop · Dex5-S 灵巧手单目视觉遥操作，普通摄像头追裸手
+- 2026-12-30 · dmellok/tesserae · 自建多屏墨水屏与 LCD 看板服务器，MCP 让代理排版
+- 2026-12-30 · JustAnotherPU/mova-local-ha · 局域网顶替 MOVA 云，扫地机原厂固件直连 Home Assistant

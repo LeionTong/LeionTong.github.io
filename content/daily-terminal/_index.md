@@ -7,6 +7,12 @@ title: "Daily Terminal"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-terminal/2026-12-30-1035.html">
+    <div class="da-card-date">2026-12-30 · 10:35</div>
+    <div class="da-card-title">闲置电子价签刷成 Zigbee 看板，人形全身策略与灵巧手遥操作同日放出</div>
+    <div class="da-card-main">本期六条：DashHub 把旧手机旧平板变成 PC 触控面板，ZBee213 让汉朔电子价签直连 Zigbee；具身侧是南加州大学 PSI 实验室的人形全身策略与宇树 Dex5-S 单目遥操作；服务端侧是 Tesserae 的多屏墨水屏渲染服务器与顶替厂商云的 MOVA 加载项。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-terminal/2026-12-29-1037.html">
     <div class="da-card-date">2026-12-29 · 10:37</div>
     <div class="da-card-title">存量智能音箱换块主板当本地语音卫星，手环与眼镜各自绕开厂商云</div>
