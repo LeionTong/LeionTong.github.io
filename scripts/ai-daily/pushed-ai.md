@@ -1,8 +1,3 @@
-- 2026-10-30 · Forever Security EMBRACE 五款编码助手浏览器越权 · Cursor 静默修复，Codex 与 VS Code 公开时仍未修复
-- 2026-10-30 · Mistral Large 4 万亿参数权重开放 · 自托管网络防御定位，Terminal-Bench 4.0 41%，MaaS 需单独许可
-- 2026-10-30 · 智元 GO-3 Preview 与灵渠 OS 1.0 + Worken 度量 · 三个具身评测列第一并年内开源，便利店成功率 28.6%→85.7%
-- 2026-10-30 · Android Studio Rabbit 2 接入 40 余个 ACP agent · 30 多个 Android skills，AppFunctions 与端侧 Agentic API 开放
-- 2026-10-30 · Oracle 云 Vera Rubin NVL72 与 Vera CPU GA · agent 沙箱的 CPU 侧算力可独立扩容，不可信代码硬件隔离
 - 2026-11-01 · DeepSeek Super-agent 原型开源 · Router/Worker 双层常驻 agent，投机执行与 Watchdog，模拟任务 95 分位 15.7 分钟
 - 2026-11-01 · Cursor 市场 Claude Code 扩展 2.1.313 被篡改 · 最多 5000 用户，SSH 后门与反向隧道，卸载不清除持久化
 - 2026-11-01 · Claude 订阅改名 Max/Ultra · Ultra 取消五小时窗口，周额度为 Pro 十倍，价格维持 100/200 美元
@@ -253,3 +248,8 @@
 - 2026-12-29 · 原力灵机 DM1-Flash · 5B 具身模型 Apache 2.0 开源，单卡 4090 推理，自建评测零样本 62.92%
 - 2026-12-29 · freefall 语音桌面智能体 · MIT 开源 Skydive 替代，两周 4.6 万星，自带模型与本机语音识别
 - 2026-12-29 · MITNC 许可扩散 · 17,122 个仓库采用，蚂蚁 InclusionAI 表模型排除 Anthropic，1.1 版改为按行为划界
+- 2026-12-30 · 腾讯混元 Hypa 物理世界智能体 · 固定 Claude Code 与 Codex harness，五接口操控机器人，仿真成功率 34.0%→64.7%
+- 2026-12-30 · 微软 SMAT 自管理智能体团队 · 取消负责人角色，最多 147 个成员同时在线，三小时建出 SMT 求解器
+- 2026-12-30 · 京东智能体全球运控中心 · 宿迁六大中心启用，五年采购 300 万台机器人、采集千万小时具身数据
+- 2026-12-30 · 人工智能法草案初次审议 · 六章 81 条，分级分类治理与全生命周期安全风险防治
+- 2026-12-30 · Anthropic 关闭 Umber Finch · Claude 桌面端隐藏设备校验 153 次查询、136 字段，测试 12 月 15 至 27 日
