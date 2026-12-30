@@ -6,6 +6,12 @@ title: "Daily Github"
 > 点击任意卡片，直达当期的完整图文报告（含五维评分与 30 分钟验证路径）。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-github/2026-12-30-1006.html">
+    <div class="da-card-date">2026-12-30 · 10:06</div>
+    <div class="da-card-title">眼镜与腕带设备把感知和数据从厂商云收回本地</div>
+    <div class="da-card-main">Google 的 Apache-2.0 参数化人头模型 GNM 补上商用许可这一环，RuView 用 ESP32 读 WiFi 信道状态做无摄像头生命体征，QuietFrame 置信不足时只说「不确定」，OpenStrap Edge 与 PairFree 分别绕开 WHOOP 订阅和厂商耳机 App。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-github/2026-12-29-1004.html">
     <div class="da-card-date">2026-12-29 · 10:04</div>
     <div class="da-card-title">语音终端竞争转向旧设备刷机与实时语音运行时</div>

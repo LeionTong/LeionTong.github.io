@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEION · DAILY GITHUB NO.90 — 2026-12-30</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="masthead">
+    <div class="mh-top"><b>LEION · DAILY GITHUB</b><span>NO.90 · 2026-12-30 · 1006 GMT+8</span></div>
+    <h1>眼镜与腕带设备把感知和数据从厂商云收回本地</h1>
+    <p class="mh-sub">Google 的 Apache-2.0 参数化人头模型 GNM 补上商用许可这一环，RuView 用 ESP32 读 WiFi 信道状态做无摄像头生命体征，QuietFrame 置信不足时只说「不确定」，OpenStrap Edge 与 PairFree 分别绕开 WHOOP 订阅和厂商耳机 App。</p>
+    <div class="spec-strip">
+      <div class="spec-cell"><span class="spec-k">ISSUE</span><span class="spec-v">NO.90</span></div>
+      <div class="spec-cell"><span class="spec-k">DATE</span><span class="spec-v">2026-12-30</span></div>
+      <div class="spec-cell"><span class="spec-k">WEEKDAY</span><span class="spec-v">周三 Wednesday</span></div>
+      <div class="spec-cell"><span class="spec-k">PICKS</span><span class="spec-v">5 项 · 主流 2 / 小众 3</span></div>
+      <div class="spec-cell"><span class="spec-k">SOURCES</span><span class="spec-v">GitHub Trending+Search · HN · 中文开源社区</span></div>
+    </div>
+  </header>
+
+  <section class="entry">
+    <div class="e-head">
+      <div class="entry-no">01</div>
+      <div class="e-title">
+        <div class="e-name">GNM 人体参数化模型 （google/GNM）</div>
+        <div class="e-meta">⭐ 11,405（近 30 天 未获取到 · 本周 +3,589） · Python · Apache-2.0 · 最近提交 2026-12-29</div>
+        <div class="e-tags"><span class="tag hl">主流</span><span class="tag">人体建模</span><span class="tag">OpenXR avatar</span><span class="tag">GNM Head</span></div>
+      </div>
+    </div>
+    <div class="e-line"><b>一句话定位</b>Google 的 3D 参数化人体模型与感知栈，先放头部模型（皮肤、眼球、牙齿、舌头可调），身体预览与单目拟合套件在 12 月中下旬接连放出。</div>
+    <div class="e-line"><b>解决什么痛点</b>FLAME、SMPL-X 这类头部与人体模型只给研究许可，商用要另谈授权；眼镜、耳机做佩戴贴合与电商试戴，还要自己拼拟合、渲染与 avatar 导出。</div>
+    <div class="e-line"><b>谁会付钱·怎么收费</b>付的是省下的授权与工时：眼镜耳机品牌做贴合设计、电商做虚拟试戴、XR 平台出数字人。模型与拟合代码 Apache-2.0，README 写明许可覆盖商业用途；可变现的部分是私有数据微调、托管拟合接口与 avatar 交付。</div>
+    <div class="e-line"><b>规模化判断</b>头部与身体两套模型，OpenXR avatar 导出，NumPy、JAX、PyTorch、TensorFlow 四套后端，同一份权重进不同管线。</div>
+    <div class="e-line"><b>边际成本</b><span class="chip low">低</span>权重与代码是复制件，单目拟合的算力压在买家的 GPU 上。</div>
+    <div class="e-line"><b>快速验证</b><pre>git clone https://github.com/google/gnm.git &amp;&amp; cd gnm &amp;&amp; pip install -e ".[all]"</pre>要 Python 3.12；渲染走 Mitsuba，Linux 装 libllvm，Windows 要自己补 LLVM-C.dll。</div>
+    <div class="e-line risk"><b>风险与坑</b>身体模型仍是 preview；87 个未关 issue；环境依赖比模型难装，Windows 上缺 LLVM-C.dll 这一步经常卡住；头部模型赛道有 Meta、Apple 与老牌学术模型，差异在商用许可与官方维护，精度要自己拿数据比。</div>
+    <div class="scores">
+      <div class="sc"><span class="sc-k">商业化清晰度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">场景可规模化</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">边际成本优势</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">验证迭代速度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3 / 5</span></div>
+      <div class="sc"><span class="sc-k">项目成熟度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+    </div>
+    <div class="wsum">加权总分 <b>4.50</b> / 5</div>
+  </section>
+
+  <section class="entry">
+    <div class="e-head">
+      <div class="entry-no">02</div>
+      <div class="e-title">
+        <div class="e-name">RuView 无线感知 （ruvnet/RuView）</div>
+        <div class="e-meta">⭐ 110,818（近 30 天 未获取到 · 本周 +1,485） · Rust · MIT · 最近提交 2026-12-24</div>
+        <div class="e-tags"><span class="tag hl">主流</span><span class="tag">WiFi 感知</span><span class="tag">无摄像头</span><span class="tag">居家监护</span></div>
+      </div>
+    </div>
+    <div class="e-line"><b>一句话定位</b>用 ESP32 采集 WiFi 信道状态，把呼吸、心率、跌倒、房间占用变成 Home Assistant 里的实体，不装摄像头也不用佩戴设备。</div>
+    <div class="e-line"><b>解决什么痛点</b>独居老人监护要装雷达或摄像头，雷达一套几百美元，摄像头进卧室多数家庭不接受，采到的还是视频流。</div>
+    <div class="e-line"><b>谁会付钱·怎么收费</b>养老机构、居家护理商、智能家居集成商按点位报；社区版 MIT 免费，官方另有 Cognitum 主机与 Matter 桥接，告警与报告按订阅卖钱。</div>
+    <div class="e-line"><b>规模化判断</b>21 个实体加 3 个 Home Assistant Blueprint，同时接 Apple Home、Google Home、Alexa 与 Matter，换房间只换标定。</div>
+    <div class="e-line"><b>边际成本</b><span class="chip mid">中</span>每个点位要一枚 CSI 节点并现场标定，软件侧复制成本低。</div>
+    <div class="e-line"><b>快速验证</b><pre>npx @ruvnet/ruview@0.9.1 doctor</pre>再接上 ESP32 节点看实时 CSI；手上没有节点只能跑诊断和指引。</div>
+    <div class="e-line risk"><b>风险与坑</b>README 自认射频世界模型的精度验证仍靠合成数据，真实房间的呼吸心率误差没有公开对照；486 个未关 issue，版本号跳到 v4009 难追；仓库 430 MB，宣称的「穿墙看人」落地前要自己压测。</div>
+    <div class="scores">
+      <div class="sc"><span class="sc-k">商业化清晰度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">场景可规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">边际成本优势</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">验证迭代速度</span><div class="bar"><i style="width:40%"></i></div><span class="sc-v">2 / 5</span></div>
+      <div class="sc"><span class="sc-k">项目成熟度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3 / 5</span></div>
+    </div>
+    <div class="wsum">加权总分 <b>3.60</b> / 5</div>
+  </section>
+
+  <section class="entry">
+    <div class="e-head">
+      <div class="entry-no">03</div>
+      <div class="e-title">
+        <div class="e-name">OpenStrap Edge （OpenStrap/edge）</div>
+        <div class="e-meta">⭐ 1,269（近 30 天 未获取到） · Dart · AGPL-3.0 · 最近提交 2026-12-29</div>
+        <div class="e-tags"><span class="tag">小众</span><span class="tag">腕带订阅</span><span class="tag">WHOOP</span><span class="tag">v0.15.0</span></div>
+      </div>
+    </div>
+    <div class="e-line"><b>一句话定位</b>Flutter 写的第三方客户端，直连 WHOOP 4.0、5.0、MG 与 Polar Loop，把心率、睡眠、训练记录读回手机本地。</div>
+    <div class="e-line"><b>解决什么痛点</b>WHOOP 靠年费绑定，会员一停硬件变砖；传感器在手腕上，昨天的记录却取不出来。</div>
+    <div class="e-line"><b>谁会付钱·怎么收费</b>项目没有公司也没有订阅，只开打赏；付费冲动来自消费者不肯续费，替代的是每年两百多美元的会员费。机构侧可接健身房、教练团队做批量设备管理。</div>
+    <div class="e-line"><b>规模化判断</b>每多支持一款设备加一个解码器，现有 Android 三个 ABI 与 iOS 的 TestFlight，同一套逻辑两端复用。</div>
+    <div class="e-line"><b>边际成本</b><span class="chip low">低</span>客户端软件一次适配，多端分发，没有服务端成本。</div>
+    <div class="e-line"><b>快速验证</b><pre>curl -LO https://github.com/OpenStrap/edge/releases/latest/download/openstrap-edge-v0.15.0.apk</pre>装到安卓机，让腕带留在官方 App 之外，蓝牙配对后看今日与睡眠面板。</div>
+    <div class="e-line risk"><b>风险与坑</b>WHOOP 5.0 固件 50.43.1.0 起要 ES256 签名令牌，未接官方 App 就不给传感器数据，项目写明暂无解法；AGPL-3.0 对二次分发有约束；协议靠逆推，厂商更新即可失效。</div>
+    <div class="scores">
+      <div class="sc"><span class="sc-k">商业化清晰度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3 / 5</span></div>
+      <div class="sc"><span class="sc-k">场景可规模化</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3 / 5</span></div>
+      <div class="sc"><span class="sc-k">边际成本优势</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">验证迭代速度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">项目成熟度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+    </div>
+    <div class="wsum">加权总分 <b>3.80</b> / 5</div>
+  </section>
+
+  <section class="entry">
+    <div class="e-head">
+      <div class="entry-no">04</div>
+      <div class="e-title">
+        <div class="e-name">QuietFrame 低视力眼镜 （DresdenGman/QuietFrame）</div>
+        <div class="e-meta">⭐ 775（近 30 天 +724） · Python · Apache-2.0 · 最近提交 2026-12-28</div>
+        <div class="e-tags"><span class="tag">小众</span><span class="tag">低视力辅助</span><span class="tag">置信门控</span><span class="tag">v1.9.1</span></div>
+      </div>
+    </div>
+    <div class="e-line"><b>一句话定位</b>物料 35 美元的开源眼镜，识别红绿灯、路障、斑马线并念出来；置信度低于 0.70 时只说「不确定」。</div>
+    <div class="e-line"><b>解决什么痛点</b>低视力用户没法用眼睛复核 AI 的结论，一句编造的「可以过」就会把人带上马路。</div>
+    <div class="e-line"><b>谁会付钱·怎么收费</b>无障碍与康复机构、残联采购、社区工坊按套件买；项目只有 OSHWA 认证与公开物料清单，尚未收费，机构版能收装配、培训与维护。</div>
+    <div class="e-line"><b>规模化判断</b>电路与 3D 件全公开，物料 32.29 美元、中国境内 20 美元以内，各地社区自己造，换个语言包就能落地。</div>
+    <div class="e-line"><b>边际成本</b><span class="chip low">低</span>固件与判断逻辑是复制件，硬件走通用模块。</div>
+    <div class="e-line"><b>快速验证</b><pre>git clone https://github.com/DresdenGman/QuietFrame.git &amp;&amp; cd QuietFrame &amp;&amp; python -m venv .venv &amp;&amp; pip install -r requirements.txt &amp;&amp; python main.py</pre>不用摄像头与权重，打开 8081 端口点四个场景看门控输出。</div>
+    <div class="e-line risk"><b>风险与坑</b>自述研究原型、非医疗器械；lifelog 演示用虚构数据；775 星、13 个未关 issue；0.70 是内部阈值，不是校准过的概率；只做提示，不参与过街决策。</div>
+    <div class="scores">
+      <div class="sc"><span class="sc-k">商业化清晰度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3 / 5</span></div>
+      <div class="sc"><span class="sc-k">场景可规模化</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3 / 5</span></div>
+      <div class="sc"><span class="sc-k">边际成本优势</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">验证迭代速度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">项目成熟度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3 / 5</span></div>
+    </div>
+    <div class="wsum">加权总分 <b>3.55</b> / 5</div>
+  </section>
+
+  <section class="entry">
+    <div class="e-head">
+      <div class="entry-no">05</div>
+      <div class="e-title">
+        <div class="e-name">PairFree 耳机控制 （Omega-Destroyer/PairFree）</div>
+        <div class="e-meta">⭐ 633（近 30 天 +510） · Kotlin · GPL-3.0 · 最近提交 2026-12-28</div>
+        <div class="e-tags"><span class="tag">小众</span><span class="tag">耳机控制</span><span class="tag">跨品牌</span><span class="tag">v0.45.0</span></div>
+      </div>
+    </div>
+    <div class="e-line"><b>一句话定位</b>一个客户端管二十多个品牌的耳机与头戴：降噪、均衡器、触控、电量，Android、Windows、Linux 三端同一套界面。</div>
+    <div class="e-line"><b>解决什么痛点</b>这些设置关在厂商手机 App 里，电脑上没有对应客户端，只剩一根蓝牙音频线；换个品牌就要再装一套带账号的应用。</div>
+    <div class="e-line"><b>谁会付钱·怎么收费</b>消费者不付费，替代的是厂商 App；能收钱的是耳机品牌与代工厂想给老机型补桌面端，或渠道做定制版，GPL-3.0 下走商业支持。</div>
+    <div class="e-line"><b>规模化判断</b>一层协议适配，二十多品牌共用界面；Android 版连联网权限都没申请，桌面版免安装。</div>
+    <div class="e-line"><b>边际成本</b><span class="chip low">低</span>纯客户端软件，协议适配是一次性工程。</div>
+    <div class="e-line"><b>快速验证</b><pre>curl -LO https://github.com/Omega-Destroyer/PairFree/releases/latest/download/PairFree.exe</pre>Windows 双击即用，先在系统蓝牙里把耳机配好。</div>
+    <div class="e-line risk"><b>风险与坑</b>两个月前建仓，v0.45.0 仍在 0.x，98 个未关 issue；AirPods 要 Android 17 才开设置通道，Windows 不支持；部分协议靠抓包验证，固件更新就失效；GPL-3.0 不适合闭源集成。</div>
+    <div class="scores">
+      <div class="sc"><span class="sc-k">商业化清晰度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3 / 5</span></div>
+      <div class="sc"><span class="sc-k">场景可规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">边际成本优势</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">验证迭代速度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">项目成熟度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3 / 5</span></div>
+    </div>
+    <div class="wsum">加权总分 <b>3.95</b> / 5</div>
+  </section>
+
+  <div class="tail">
+    <h2><em>今日首选</em></h2>
+    <p><b>google/GNM</b>。头部模型选择 Apache-2.0 并写明覆盖商用，把 3D 人体模型这块要单独谈授权的环节打开；12 月又补齐单目拟合与 OpenXR avatar 导出，眼镜贴合、电商试戴、数字人三条线共用一份权重。</p>
+
+    <h2><em>组合观察</em></h2>
+    <p>荷兰法院 12 月 24 日判 Meta 在境内停售智能眼镜，一周内 Hacker News 上该条超过一千分，摄像头与录音的合规压力正在往设备侧压。同一批项目给出的答案是少采、可解释、数据留本地：GNM 提供人体几何底座，RuView 用 WiFi 替掉摄像头，QuietFrame 置信不足就闭口，OpenStrap 与 PairFree 把记录和设置从厂商账号里取回。收钱的位置仍在给品牌与机构做工程件，消费端应用更多换来口碑。</p>
+
+    <h2><em>暂不建议碰</em></h2>
+    <ol>
+      <li><b>thisnick/agent-wechat</b>。⭐ 5,204，本周 4,352 星，把微信客户端重写成桌面端、命令行与智能体接口。微信 PC 客户端本身免费，付费方缺席；第三方登录与消息通道随时被风控，账号封禁与条款风险落在用户身上。</li>
+      <li><b>Ray-lea/Argus</b>。⭐ 43,782，本周 10,896 星，Rust 重写 Windows 任务管理器。系统自带工具已经免费且覆盖九成需求，找不到愿意付钱的一方；AGPL-3.0 对闭源分发有传染性，265 个未关 issue。</li>
+    </ol>
+  </div>
+
+  <footer class="colophon">
+    <span>LEION · DAILY GITHUB · NO.90</span>
+    <span>2026-12-30 · 1006 GMT+8 · 数据来自 GitHub API 与 Trending 实测</span>
+  </footer>
+
+</div>
+</body>
+</html>

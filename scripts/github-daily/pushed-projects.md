@@ -1,13 +1,3 @@
-- 2026-10-30 · pengchujin/aerial-tv · 参照 tvOS 的电视桌面，靠 adb 脚本接管小米与 TCL 的开机页，MIT
-- 2026-10-30 · dograh-hq/dograh · 自托管语音智能体平台，一条 docker 命令替掉按分钟计费的 Vapi 与 Retell
-- 2026-10-30 · Pomerado/pomerado · 把没有 API 的网站生成为确定性 MCP 工具，MIT 核心加托管云收费
-- 2026-10-30 · dmellok/tesserae · 电子墨水看板服务端，浏览器排版后按 REST 或 MQTT 推屏
-- 2026-10-30 · pathsim/pathsim · Python 方块图动力学仿真，MIT，作者另接闭源工具迁移咨询
-- 2026-10-31 · tangency-labs/solidcraft · Rust 参数化三维 CAD，桌面与浏览器通用并开放 MCP 给智能体
-- 2026-10-31 · callstack/agent-device · 给编码智能体的设备层，真机与模拟器上验证改动，MIT
-- 2026-10-31 · net-merge/net-merge · 把 Wi-Fi、有线与热点叠成一个链路，跨四平台的 MIT 免费工具
-- 2026-10-31 · facebookincubator/muse-gadget-sdk · Meta 外设端 SDK 与固件，ESP32 与树莓派接进语音助手
-- 2026-10-31 · nanaism/yomiyasu · 日语文章结构级润色的智能体技能，MIT
 - 2026-11-01 · Gathin23/cleanyourtv · ADB 清掉 Android 电视预装广告位并换 572KB 原生桌面，407 机型，MIT
 - 2026-11-01 · Droid-Deck/DroidDeck · Android 掌机装 Steam 与 ARM64 Proton，开机进 Big Picture，GPL-3.0
 - 2026-11-01 · RayrenSX/iPhoneMirror · Windows 经 USB 与 AirPlay 采 iPhone 画面并直出 OBS，GPL-3.0
@@ -273,3 +263,8 @@
 - 2026-12-29 · HuskerMinion/techo5 · 把 15 款 Echo 设备刷成 Home Assistant 语音卫星，签名 OTA 加双槽回退
 - 2026-12-29 · bolna-ai/bolna · 自托管电话语音智能体，云版每分钟 4 美分，自托管可自带模型 key
 - 2026-12-29 · izwi-ai/izwi · 单机私有化语音运行时，OpenAI 兼容接口，按私有化部署与托管运维收费
+- 2026-12-30 · google/GNM · Google 参数化人体模型，Apache-2.0 写明覆盖商用，补齐单目拟合与 OpenXR avatar 导出
+- 2026-12-30 · ruvnet/RuView · ESP32 读 WiFi 信道状态，无摄像头做呼吸心率与跌倒检测，接 Home Assistant
+- 2026-12-30 · OpenStrap/edge · WHOOP 4.0/5.0 与 Polar Loop 免订阅读取，记录留手机本地
+- 2026-12-30 · DresdenGman/QuietFrame · 35 美元物料低视力辅助眼镜，置信低于 0.70 只说「不确定」
+- 2026-12-30 · Omega-Destroyer/PairFree · 二十多品牌耳机统一控制，无账号无联网，三端同界面
