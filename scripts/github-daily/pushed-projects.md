@@ -268,3 +268,8 @@
 - 2026-12-30 · OpenStrap/edge · WHOOP 4.0/5.0 与 Polar Loop 免订阅读取，记录留手机本地
 - 2026-12-30 · DresdenGman/QuietFrame · 35 美元物料低视力辅助眼镜，置信低于 0.70 只说「不确定」
 - 2026-12-30 · Omega-Destroyer/PairFree · 二十多品牌耳机统一控制，无账号无联网，三端同界面
+- 2026-12-31 · anthropics/sandbox-runtime · Claude Code 进程沙箱，系统原生原语限文件与网络，不启容器
+- 2026-12-31 · NVIDIA/garak · 190 多个探针的 LLM 漏洞扫描器，打裸模型与带工具的应用
+- 2026-12-31 · BitMiracle-AI/Dormice · 自托管 E2B 兼容沙箱，同名沙箱常驻、空闲冻结不计费
+- 2026-12-31 · kernel/kernel-images · 浏览器 agent 的 Chromium 底座镜像，Docker 与 unikernel 两种跑法
+- 2026-12-31 · eunomia-bpf/agentsight · eBPF 加 TLS 抓包从内核看 agent 的进程、文件与网络

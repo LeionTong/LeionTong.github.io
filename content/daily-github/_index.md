@@ -6,6 +6,12 @@ title: "Daily Github"
 > 点击任意卡片，直达当期的完整图文报告（含五维评分与 30 分钟验证路径）。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-github/2026-12-31-1005.html">
+    <div class="da-card-date">2026-12-31 · 10:05</div>
+    <div class="da-card-title">给智能体配齐沙箱、红队扫描与内核观测的开源工具</div>
+    <div class="da-card-main">Anthropic 的 srt 用系统原生原语限制进程的文件与网络，NVIDIA garak 用 190 多个探针扫模型漏洞，Dormice 把 E2B 接口搬回自己机器且空闲不计费，Kernel 开源自家浏览器镜像，AgentSight 从内核看智能体的每个动作。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-github/2026-12-30-1006.html">
     <div class="da-card-date">2026-12-30 · 10:06</div>
     <div class="da-card-title">眼镜与腕带设备把感知和数据从厂商云收回本地</div>
