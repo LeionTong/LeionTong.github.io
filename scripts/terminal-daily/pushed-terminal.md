@@ -1,10 +1,3 @@
-- 2026-10-31 · ygelfand/LANovo · 联想智能屏与 JBL Link View 刷成 Home Assistant 本地语音卫星，Go 主机侧 CLI，AGPL-3.0
-- 2026-10-31 · Dicklesworthstone/frankensonos · Rust 版 Sonos 控制器，自带 CLI/HTTP/MCP 三接口与模拟器测试，MIT 加附加条款
-- 2026-10-31 · LordixDemon/apple_watch_connector · Apple Watch 接安卓/Linux/Windows，Magisk 模块加 Rust 桌面后端，无 LICENSE
-- 2026-10-31 · lcoutodemos/chums · 把 Claude Code 与 Codex 搬到 Apple Watch，按角色演动作，经 Tailscale 回连 Mac，Apache-2.0
-- 2026-10-31 · whyy1/watch-unlock-windows · Apple Watch 走近解锁 Windows，DPAPI 存密钥，Rust，AGPL-3.0
-- 2026-10-31 · Z-billi/roboArm · 三轴桌面机械臂图纸与上位机，SolidWorks 加 Arduino UNO，MIT
-- 2026-10-31 · HetaoLu-Creater/uwb-localisation · 桌面小车 UWB 实时定位，三基站加滤波链与回放，MIT
 - 2026-11-01 · fatihak/InkyPi · 树莓派水墨屏显示系统，网页配插件与定时播放列表，GPL-3.0
 - 2026-11-01 · MagicMirrorOrg/MagicMirror · 模块化镜面屏平台，Electron 外壳与第三方模块生态，MIT
 - 2026-11-01 · Open-X-Humanoid/TienKung-Lab · 全尺寸人形机器人 IsaacLab 训练与 Sim2Sim 工作流，BSD-3-Clause
@@ -324,3 +317,9 @@
 - 2026-12-30 · unitreerobotics/unitree_dex5s_vision_teleop · Dex5-S 灵巧手单目视觉遥操作，普通摄像头追裸手
 - 2026-12-30 · dmellok/tesserae · 自建多屏墨水屏与 LCD 看板服务器，MCP 让代理排版
 - 2026-12-30 · JustAnotherPU/mova-local-ha · 局域网顶替 MOVA 云，扫地机原厂固件直连 Home Assistant
+- 2026-12-31 · OnlyTerp/TerpPilot · Windows 语音助手，在已开应用里按真实按钮并画图，后台运行
+- 2026-12-31 · AYproject/XIAO-Robot-Lab · 闲置安卓手机加 ESP32-S3 机身变桌宠，蓝牙驱动手臂
+- 2026-12-31 · mattt21/torc · 开源健康手环，Rev D 六层板配 nRF54L15，原始信号全开
+- 2026-12-31 · sunsky007007-tech/esp32-voice-memory · 微雪 ESP32-S3 墨水屏板语音记事，数据存 SD 卡
+- 2026-12-31 · howill-tech/zhiban-ui · 智伴 1X 第三方桌面与小智语音一键刷机包，含离线绘本
+- 2026-12-31 · south20/Xiaoxiaobai-Microrobot-replica · 小小白桌面人形机器人低成本复刻，二十舵机
