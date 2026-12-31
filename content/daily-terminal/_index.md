@@ -7,6 +7,12 @@ title: "Daily Terminal"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-terminal/2026-12-31-1036.html">
+    <div class="da-card-date">2026-12-31 · 10:36</div>
+    <div class="da-card-title">语音直接操作电脑的助手、旧手机改桌宠与开源健康手环</div>
+    <div class="da-card-main">本期六条：TerpPilot 用语音在 Windows 应用里按按钮并画图，Spark 把闲置安卓手机加 ESP32 拼成桌宠；穿戴侧是六层板健康手环 Torc 的原始信号方案；另两侧是两款国产陪伴机器人的第三方桌面与低成本复刻。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-terminal/2026-12-30-1035.html">
     <div class="da-card-date">2026-12-30 · 10:35</div>
     <div class="da-card-title">闲置电子价签刷成 Zigbee 看板，人形全身策略与灵巧手遥操作同日放出</div>
