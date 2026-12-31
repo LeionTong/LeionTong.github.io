@@ -6,6 +6,12 @@ title: "Daily AI"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-ai/2026-12-31-1015.html">
+    <div class="da-card-date">2026-12-31 · 10:15</div>
+    <div class="da-card-title">Google 关闭 Jules、百度文心智能体平台停服，独立智能体产品收缩</div>
+    <div class="da-card-main">同一天里两个智能体产品结束运营。Google 按 10 月 29 日公告，在 12 月 31 日永久关闭异步编码智能体 Jules，会话与经验并入 Google Antigravity；百度文心智能体平台在 12 月 31 日零点停止运营，能力并入数字人平台百度一镜。编码智能体的入口向 IDE 与任务编排收拢，国内面向开发者的独立智能体搭建台让位于数字人形态。另一侧的能力仍在扩张：Codex Cloud 把 iPhone 与 iPad 的 SwiftUI 预览做进浏览器，载体是 Linux 上编译出的 WebAssembly 模块；蚂蚁开源的 LLaDA3.0-Live 用 7.9B 的混合专家结构做全双工语音，把耗时任务派给后台子智能体。具身侧智元以 103 个自由度与 30 多种微表情推进“具身偶像”这一品类。当日出现的参数规模、时延、基准成绩与自由度均为厂商口径，未见独立复现。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-ai/2026-12-30-0935.html">
     <div class="da-card-date">2026-12-30 · 09:35</div>
     <div class="da-card-title">编码智能体脚手架向机器人本体与自组织团队延伸</div>

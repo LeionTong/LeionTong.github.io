@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEION · DAILY AI · 第 145 期 · 2026-12-31</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="masthead">
+    <div class="mh-top">
+      <b>LEION · DAILY AI</b>
+      <span>2026-12-31 · 第 145 期</span>
+    </div>
+    <h1>Google 关闭 Jules、百度文心智能体平台停服，<em>独立智能体产品收缩</em></h1>
+    <p class="mh-sub">Google 在 12 月 31 日永久关闭异步编码智能体 Jules，百度文心智能体平台同日零点停止运营；OpenAI 把 iPhone 与 iPad 的实时预览做进 Codex Cloud 的浏览器；蚂蚁开源 7.9B 的全双工语音模型 LLaDA3.0-Live；智元发布 103 个自由度的具身偶像 NORA。</p>
+    <div class="spec-strip">
+      <div class="spec-cell">
+        <span class="spec-k">窗口</span>
+        <span class="spec-v">2026-12-25 ~ 2026-12-31</span>
+      </div>
+      <div class="spec-cell">
+        <span class="spec-k">条目</span>
+        <span class="spec-v">5 条</span>
+      </div>
+      <div class="spec-cell">
+        <span class="spec-k">信号</span>
+        <span class="spec-v">编码智能体 / 智能体平台 / 全双工语音 / 具身本体</span>
+      </div>
+      <div class="spec-cell">
+        <span class="spec-k">筛选</span>
+        <span class="spec-v">公开信息 · 可溯源</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="lede">
+    <span class="tag">每日精选</span>
+    <p>同一天里两个智能体产品结束运营。Google 按 10 月 29 日公告，在 12 月 31 日永久关闭异步编码智能体 Jules，会话与经验并入 Google Antigravity；百度文心智能体平台在 12 月 31 日零点停止运营，能力并入数字人平台百度一镜。编码智能体的入口向 IDE 与任务编排收拢，国内面向开发者的独立智能体搭建台让位于数字人形态。另一侧的能力仍在扩张：Codex Cloud 把 iPhone 与 iPad 的 SwiftUI 预览做进浏览器，载体是 Linux 上编译出的 WebAssembly 模块；蚂蚁开源的 LLaDA3.0-Live 用 7.9B 的混合专家结构做全双工语音，把耗时任务派给后台子智能体。具身侧智元以 103 个自由度与 30 多种微表情推进“具身偶像”这一品类。当日出现的参数规模、时延、基准成绩与自由度均为厂商口径，未见独立复现。</p>
+  </div>
+
+  <div class="sec-head">
+    <span class="n">01 / SIGNAL · 5 ITEMS</span>
+    <span class="t">今日信号</span>
+  </div>
+
+  <article class="card">
+    <span class="c-num"><b>01</b> / 05</span>
+    <h2 class="c-title">Google 在 12 月 31 日关闭 Jules，异步编码智能体并入 Antigravity</h2>
+    <div class="c-tags">
+      <span class="chip b">AI 编码</span>
+      <span class="chip">产品收敛</span>
+    </div>
+    <div class="blk">
+      <div class="blk-k">事件</div>
+      <p>12 月 31 日，Google 按 10 月 29 日发布的公告永久关闭 Jules。Jules 于 2024 年 12 月以异步编码智能体形态上线，在云端克隆仓库、阅读代码、开分支并提交改动。11 月 11 日起该服务已转为只读，不能再创建新任务，已有会话仍可查看；今日起网页端与接口全部不可用。Google 在公告中把这次下线归入“统一智能体编码工作”的安排，Jules 的经验转入 Google Antigravity，官方没有提供会话自动迁移。需要保留记录的用户要在下线前用 Jules Tools 导出会话、计划、改动 diff、记忆与设置。</p>
+    </div>
+    <div class="blk why">
+      <div class="blk-k">关注理由</div>
+      <p>云端异步写 PR 的编码机器人作为一种独立产品形态，在 Google 这里结束，编码智能体的入口收拢到与 IDE、任务编排一体的 Antigravity。把编码流程交给单一供应商时，会话与记忆能否导出决定了迁移成本，Jules Tools 导出的文件能否被其他智能体读入，官方未给说明。已接入 Jules 接口的团队需要在下一次配额与定价调整前重排流水线。</p>
+    </div>
+    <div class="datum">来源：Google Jules 变更日志 / timesof.ai <a href="https://jules.google/docs/changelog" target="_blank" rel="noopener">https://jules.google/docs/changelog</a> · <a href="https://timesof.ai/2026/10/google-jules-shutdown-december-31-antigravity.md" target="_blank" rel="noopener">https://timesof.ai/2026/10/google-jules-shutdown-december-31-antigravity.md</a></div>
+  </article>
+
+  <article class="card">
+    <span class="c-num"><b>02</b> / 05</span>
+    <h2 class="c-title">OpenAI 在 Codex Cloud 加入 iPhone 与 iPad 应用的浏览器预览</h2>
+    <div class="c-tags">
+      <span class="chip b">AI 编码</span>
+      <span class="chip">移动端</span>
+    </div>
+    <div class="blk">
+      <div class="blk-k">事件</div>
+      <p>12 月 28 日（美国时间），OpenAI 宣布 Codex Cloud 可以为 iPhone 与 iPad 应用生成可交互预览。用户先在网页端或桌面端创建一个云环境，随后在 ChatGPT 里描述应用，智能体在云端用 Swift 与 SwiftUI 写代码，改完把一段私有链接放回对话，用创建环境的同一账号在手机浏览器打开，即可按手机尺寸操作界面，提一处改动再刷新。预览不在真机或 iOS 模拟器里运行：代码在 Linux x64 环境编译为 app.wasm，由浏览器内的 WebAssembly 运行时执行，SwiftUI 只覆盖子集，UIKit、Metal 等框架不在其中，Android 与 Apple Watch 不在支持范围。打开链接不会安装应用，手机上仍是网页预览。构建、签名与安装仍需 Mac 与 Xcode，同一套源码可打包为 Xcode 工程下载。每个任务运行在独立的云虚拟机，状态保留 7 天，合盖休眠后任务继续；ChatGPT Plus、Pro、Business 用户可用。</p>
+    </div>
+    <div class="blk why">
+      <div class="blk-k">关注理由</div>
+      <p>编码智能体的反馈环节从读 diff 移到上手点原型，提出需求、看界面、改一处的循环在手机上就能走完，原型阶段的往返次数会增加。WebAssembly 把 iOS 预览搬到 Linux 云，本地 Xcode 不再是看界面的前提，预览表现与真机之间的差异仍要靠 Mac 上的最终构建确认。做交互方案对比、在正式开发前确认样式与流程的团队，可以直接用这一条链路。</p>
+    </div>
+    <div class="datum">来源：OpenAI 帮助文档（经 9to5Mac 转述） / Sulat <a href="https://news.sulat.com/2026/12/29/codex-cloud-iphone-app-previews" target="_blank" rel="noopener">https://news.sulat.com/2026/12/29/codex-cloud-iphone-app-previews</a> · <a href="https://www.zgeo.com.cn/news/openai-codex-cloud-ios-live-preview-webassembly-vibe-coding" target="_blank" rel="noopener">https://www.zgeo.com.cn/news/openai-codex-cloud-ios-live-preview-webassembly-vibe-coding</a></div>
+  </article>
+
+  <article class="card">
+    <span class="c-num"><b>03</b> / 05</span>
+    <h2 class="c-title">百度文心智能体平台零点停止运营，能力整合进百度一镜</h2>
+    <div class="c-tags">
+      <span class="chip b">智能体平台</span>
+      <span class="chip">业务整合</span>
+    </div>
+    <div class="blk">
+      <div class="blk-k">事件</div>
+      <p>按 12 月 16 日发布的停服公告，百度文心智能体平台于 12 月 31 日 0 点停止运营，用户在该平台创建的智能体、插件、工作流、知识库及相关服务同时不可用；百度提示尽早备份与迁移，平台内收益尽快提现。该平台 8 月 31 日已关闭智能体创建、做同款与工作流创建入口。据澎湃新闻，百度对文心智能体平台做了业务整合与策略升级，把智能体能力与数字人业务融合，相关能力并入“百度一镜”；百度一镜是百度全场景数字人平台，原名慧播星。文心智能体平台 AgentBuilder 基于文心大模型，向开发者提供低门槛的智能体搭建方式。</p>
+    </div>
+    <div class="blk why">
+      <div class="blk-k">关注理由</div>
+      <p>面向开发者的独立智能体搭建平台从国内大厂的产品序列里撤出，能力去向是数字人与多模态形态，靠提示词、插件与知识库拼装的通用搭建台难以形成独立入口。在这类平台沉淀过工作流与知识库的团队，需要自行接管数据并重新适配其他平台的工具调用与知识库格式。停服公告没有说明数据保留期限与后续导出通道，眼下可用的备份窗口已过。</p>
+    </div>
+    <div class="datum">来源：澎湃新闻（新浪新闻转载） <a href="https://www.sina.cn/news/detail/5376851935756377.html" target="_blank" rel="noopener">https://www.sina.cn/news/detail/5376851935756377.html</a></div>
+  </article>
+
+  <article class="card">
+    <span class="c-num"><b>04</b> / 05</span>
+    <h2 class="c-title">蚂蚁 InclusionAI 开源 LLaDA3.0-Live，7.9B 全双工语音模型边聊边派任务</h2>
+    <div class="c-tags">
+      <span class="chip b">语音终端</span>
+      <span class="chip">开源模型</span>
+    </div>
+    <div class="blk">
+      <div class="blk-k">事件</div>
+      <p>12 月 28 日，蚂蚁集团 InclusionAI 在 Hugging Face 开源 LLaDA3.0-Live（arXiv:2612.44721），许可为 Apache-2.0。模型总参数 7.9B、每 token 激活 1.3B，由 Thinker、Talker、Router 三部分组成：Thinker 用掩码扩散从噪声还原语义 token，Talker 是单层流式解码器，Router 用轻量分类头判断当前该听、该说还是该把任务交给后台。模型端到端处理全双工语音，不需要先转成文字再合成。官方给出的数据是：语音打断到停止响应实测 0.60 秒，回复时延 990 毫秒，Artificial Analysis 对话动态指标 94.3 位列开源模型第一，Full-Duplex-Bench v3 的 Pass@1 为 53.0%；借助自投机解码，单次前向平均输出 2.63 个语音 token，一张 24GB 以上显卡即可运行，支持中英双语。Router 可把搜索、计算一类耗时操作派给异步子智能体，对话不中断，子任务完成后凭工具 ID 返回结果。</p>
+    </div>
+    <div class="blk why">
+      <div class="blk-k">关注理由</div>
+      <p>全双工与后台委派把语音助手从一问一答推进到边聊边办，打断响应压到 600 毫秒以内，是语音终端与陪伴类产品能否自然对话的门槛指标。7.9B 总参数、单卡 24GB 的部署条件，让端侧与边缘侧的私有化部署有可行路径。权重开源，训练数据与扩散解码的细节没有全部公开，53.0% 的基准成绩与 990 毫秒时延均为官方口径。</p>
+    </div>
+    <div class="datum">来源：Hugging Face 模型页 / GitHub（InclusionAI） <a href="https://huggingface.co/inclusionAI/LLaDA3.0-Live" target="_blank" rel="noopener">https://huggingface.co/inclusionAI/LLaDA3.0-Live</a> · <a href="https://github.com/inclusionAI/LLaDA3.0-Live" target="_blank" rel="noopener">https://github.com/inclusionAI/LLaDA3.0-Live</a></div>
+  </article>
+
+  <article class="card">
+    <span class="c-num"><b>05</b> / 05</span>
+    <h2 class="c-title">智元发布具身偶像 NORA，103 个自由度与 30 多种微表情</h2>
+    <div class="c-tags">
+      <span class="chip b">具身智能</span>
+      <span class="chip">人形本体</span>
+    </div>
+    <div class="blk">
+      <div class="blk-k">事件</div>
+      <p>12 月 29 日，智元机器人在横琴长隆飞船乐园首秀 NORA（中文名诺拉），官方称其为全球首个具身偶像。本体 174 厘米、49 公斤，全身 103 个自由度，其中头部 29 个、双手各为 21 个自由度的直驱灵巧手；面部由 40 多组仿生肌肉单元驱动 30 多种微表情，面部响应时间 200 毫秒以内，眼球追踪误差不超过 3 度；本体配 20 个麦克风与 6 路摄像头。软件侧用 WITA-Omni 做全模态交互，可全双工对话并记住此前对话内容，AGILE 负责全身运控，GO-3 Preview 提供灵巧手能力；结构上采用 MyoDrive 拟人肌腱动力、SlimJoint 超薄一体化关节与 BioForm 本体架构，直线执行器峰值推力 8000 牛、速度 550 毫米每秒。NORA 会 30 多种舞蹈，能弹钢琴、打武术、走秀。官方定位为概念版，品牌合作即日开放，商业版本预计 2027 年推出，售价、续航与首批客户未公布。</p>
+    </div>
+    <div class="blk why">
+      <div class="blk-k">关注理由</div>
+      <p>具身本体的竞争点从搬运与行走转向面部微表情、眼球追踪与多轮记忆，这些指标决定了设备在文娱与零售场景里能否承担角色化的交互。103 个自由度与 21 自由度灵巧手抬高成本与维护复杂度，而人形机器人当前六成以上的出货流向文娱商演，付费方是场景运营方。关节、肌腱与手部方案能否批量交付，要看 2027 年商用版本的成本口径。</p>
+    </div>
+    <div class="datum">来源：动点科技 / The Robo Radar <a href="https://cn.technode.com/post/2026-12-30/agibot-nora-humanoid-robot" target="_blank" rel="noopener">https://cn.technode.com/post/2026-12-30/agibot-nora-humanoid-robot</a> · <a href="https://theroboradar.com/news/agibot-nora-humanoid-embodied-idol-c63b24" target="_blank" rel="noopener">https://theroboradar.com/news/agibot-nora-humanoid-embodied-idol-c63b24</a></div>
+  </article>
+
+  <div class="tail">
+    <h2>采编说明</h2>
+    <p>本期条目基于官方公告、帮助文档、模型卡与公开报道整理，时间窗口 2026-12-25 至 2026-12-31。涉及参数规模、时延、基准成绩与自由度的数字保留原始口径与来源；厂商自测结果未替代独立复现，未公布的售价、交付与迁移方案按原文标注。来源链接见各条目“来源”字段。</p>
+  </div>
+
+  <footer class="footer">
+    <span>LEION · DAILY AI · 第 145 期</span>
+    <span>公开信息整理 · 仅供参考 · 2026-12-31 10:15 GMT+8</span>
+  </footer>
+
+</div>
+</body>
+</html>
