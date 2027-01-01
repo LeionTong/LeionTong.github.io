@@ -6,6 +6,12 @@ title: "Daily AI"
 > 点击任意卡片，直达当期的完整图文报告。
 
 <div class="da-cards">
+  <a class="da-card" href="/daily-ai/2027-01-01-0920.html">
+    <div class="da-card-date">2027-01-01 · 09:20</div>
+    <div class="da-card-title">XPENG IRON 一月量产，智能体自纠偏与 Gemini 定价同日生效</div>
+    <div class="da-card-main">两条主线同步推进：具身侧 XPENG 把车规级自动驾驶的感知-决策-控制链路直接迁移到人形本体，IRON 硬件量产自 1 月启动，这是主机厂把既有资产复用到具身智能的首个规模化样本；智能体侧 Anthropic 把自我批评树与强化检查点写进模型架构，直接在层面上抑制长程任务中的 agent drift。定价端 Gemini 3.7 Flash 的标准价 1 月 1 日生效，结束 50% 入门价，轻量 agent 模型的价格带继续下压。企业侧 Claude Enterprise 1 月 5 日强制把 Opus 5.6 与 Sonnet 5.6 默认开启，未做评估的组织将被动升级，编码智能体选型的迁移成本在同步收敛。涉及量产节奏、时延、基准与定价的数字均为厂商或媒体口径，未见独立复现。</div>
+    <div class="da-card-go">阅读完整报告 →</div>
+  </a>
   <a class="da-card" href="/daily-ai/2026-12-31-1015.html">
     <div class="da-card-date">2026-12-31 · 10:15</div>
     <div class="da-card-title">Google 关闭 Jules、百度文心智能体平台停服，独立智能体产品收缩</div>
