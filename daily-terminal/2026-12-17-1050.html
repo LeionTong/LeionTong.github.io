@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEION · DAILY TERMINAL · NO.83 · 2026-12-17</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header class="masthead">
+  <div class="mh-top">
+    <b>LEION · DAILY TERMINAL</b>
+    <span>NO.83 · 2026-12-17 · 10:50 GMT+8</span>
+  </div>
+  <h1>语音卫星重回闲置音箱，穿戴侧换成彩色 MIP 屏与钛戒指</h1>
+  <p class="mh-sub">本期五项：两套把闲置 Echo 改成局域网语音卫星的固件、一套只认主人声音的电脑端助手，以及卡西欧壳内的彩色 MIP 手表改装与 8 毫米钛合金智能戒指的完整设计文件。</p>
+  <div class="spec-strip">
+    <div class="spec-cell"><span class="spec-k">入选</span><span class="spec-v">5 项</span></div>
+    <div class="spec-cell"><span class="spec-k">扇区</span><span class="spec-v">语音终端 · 穿戴</span></div>
+    <div class="spec-cell"><span class="spec-k">许可</span><span class="spec-v">MIT 3 · Apache-2.0 1 · CERN-OHL-P 1</span></div>
+    <div class="spec-cell"><span class="spec-k">采集</span><span class="spec-v">GitHub 全站实测</span></div>
+  </div>
+</header>
+
+<div class="lede">
+  <span class="tag">本期主线</span>
+  <p>音箱改成语音卫星这条路线已经稳定下来：两套项目都保留亚马逊原机的麦克风链路与唤醒词引擎，只把云端助手换成本机进程，走 ESPHome 或 Wyoming 协议接入自建语音服务。这类做法的价值在存量硬件，几千万台旧 Echo 不必报废。</p>
+  <p>穿戴侧今天的两个新项目走的是相反方向——从零设计硬件。一个是把段码液晶换成 JDI 彩色 MIP 屏，塞进卡西欧 F-91W 外壳；另一个是 8 毫米钛壳智能戒指，双指手势加无线充电。桌面机器人扇区本次检索到的候选全部与近 60 天已收录条目重复，本期不填充。</p>
+</div>
+
+<div class="entry">
+  <span class="entry-no">01</span>
+  <div class="e-head">
+    <h2 class="e-name">echo-dot-assist <span>Gamer92000/echo-dot-assist</span></h2>
+    <div class="e-meta">
+      <span class="tag star">★ 2482</span>
+      <span class="tag">语音终端</span>
+      <span class="tag">部署：固件</span>
+      <span class="tag up">商业化：中</span>
+      <span class="tag">MIT</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>把二代、三代 Echo Dot 和 Echo 二代改成局域网语音卫星，替换 Alexa，保留原机麦克风处理与唤醒词引擎。</p>
+  <p class="e-line"><b>亮点</b>本体是一个小体积 C 守护进程，对外说 ESPHome 或 Wyoming 协议，Home Assistant 直接当卫星收编；音乐走 Music Assistant 多房间，蓝牙可当音箱或代理，全程不出公网。支持的机型写在仓库标题里：Echo Dot 3、Echo Dot 2、Echo 2，等于覆盖二手市场存量最大的三档。</p>
+  <p class="e-line"><b>商业化</b>软件本身 MIT 免费，价值在把闲置硬件重新激活，做集成服务、预刷机整机或托管语音服务的商家拿到的是现成装机基础。</p>
+  <div class="risk"><b>风险与坑</b>要动原机固件，回退路径依赖事先备份；不同批次主板的串口与刷写方式有差异，118 个未关议题里相当一部分是机型识别与刷写失败。</div>
+  <p class="e-line"><b>版本</b>v2026.12.08.160405（2026-12-08）· 最近推送 2026-12-17 · 创建 2026-09-21</p>
+</div>
+
+<div class="entry">
+  <span class="entry-no">02</span>
+  <div class="e-head">
+    <h2 class="e-name">linux-voice-assistant <span>OHF-Voice/linux-voice-assistant</span></h2>
+    <div class="e-meta">
+      <span class="tag star">★ 796</span>
+      <span class="tag">语音终端</span>
+      <span class="tag">部署：容器 / 源码</span>
+      <span class="tag up">商业化：中</span>
+      <span class="tag">Apache-2.0</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>在任意 Linux 主机上跑一个 Home Assistant 语音卫星，复用 ESPHome 的设备协议，不必买专用硬件。</p>
+  <p class="e-line"><b>亮点</b>Python 实现，麦克风与扬声器用本机声卡，树莓派、迷你主机、旧笔记本都能当终端用；协议与 ESPHome 一致之后，Home Assistant 侧的唤醒词、语音转文字、对话代理全部原样复用，不需要为它单独改造服务端。</p>
+  <p class="e-line"><b>商业化</b>适合做整机方案的厂家：同一套服务端，配不同价位的 Linux 主板就能铺多条产品线，软件免费、毛利在硬件与预配置。</p>
+  <div class="risk"><b>风险与坑</b>没有专用音频前端，远场拾音与回声消除要靠系统声卡和房间布置，实际体验与 ESP32 硬件卫星差距明显；101 个未关议题集中在声卡兼容与音频管线。</div>
+  <p class="e-line"><b>版本</b>v2.2.1（2026-12-10）· 最近推送 2026-12-16 · 创建 2025-08-06</p>
+</div>
+
+<div class="entry">
+  <span class="entry-no">03</span>
+  <div class="e-head">
+    <h2 class="e-name">OpenUltron <span>codeWithNitish01/OpenUltron</span></h2>
+    <div class="e-meta">
+      <span class="tag star">★ 936</span>
+      <span class="tag">语音终端</span>
+      <span class="tag">部署：源码</span>
+      <span class="tag up">商业化：弱</span>
+      <span class="tag">Apache-2.0</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>电脑端常驻语音助手，离线唤醒加声纹判别，只回应主人本人，不对电视或旁人的声音起反应。</p>
+  <p class="e-line"><b>亮点</b>界面是实时跳动的神经球 HUD；推理可选免费额度（NVIDIA Nemotron / OpenRouter）或本地 Ollama 兜底，全套零成本起步；工程底座取自斯坦福 OpenJarvis，从创建到千星只用了十八天，v1.1.0 已带离线唤醒词。</p>
+  <p class="e-line"><b>商业化</b>纯软件、无硬件绑定，可卖的是定制集成与私有部署，单机授权空间有限。</p>
+  <div class="risk"><b>风险与坑</b>声纹判别在多人同室、外放环境下的误触发率没有公开数据；依赖免费额度，模型服务调整政策时会直接影响可用性。</div>
+  <p class="e-line"><b>版本</b>ultron-v1.1.0（2026-12-13）· 最近推送 2026-12-16 · 创建 2026-11-28</p>
+</div>
+
+<div class="entry">
+  <span class="entry-no">04</span>
+  <div class="e-head">
+    <h2 class="e-name">Ollee MIP <span>lorah2262-ops/ollee-mip</span></h2>
+    <div class="e-meta">
+      <span class="tag star">★ 164</span>
+      <span class="tag">穿戴</span>
+      <span class="tag">部署：固件</span>
+      <span class="tag up">商业化：弱</span>
+      <span class="tag">MIT</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>把 Ollee Watch 的段码液晶换成 JDI LPM009M360A 彩色 MIP 屏，装进卡西欧 F-91W / F-84W 壳，配一套从零写的固件。</p>
+  <p class="e-line"><b>亮点</b>72×144、8 色、阳光下可读，靠秒间休眠做到纽扣电池撑数月；31 个表盘含三维国际象棋与扑克，蓝牙 OTA 不需要数据线与手机应用，网页端还能在线试玩全部表盘并直接从 Chrome 刷机；焊接步骤带照片，物料清单与协议文档齐全。</p>
+  <p class="e-line"><b>商业化</b>个人改装项目，商业价值集中在彩色 MIP 屏这颗料的替代方案——低功耗常显屏加彩色，是墨水屏之外的一条显示路线。</p>
+  <div class="risk"><b>风险与坑</b>需要拆表、脱焊、换屏，作者自己就裂过一块屏的玻璃，且明确要求先向原厂索取官方固件以便回退；保修随即失效。</div>
+  <p class="e-line"><b>版本</b>v3.9（2026-12-07）· 最近推送 2026-12-08 · 创建 2026-12-07（零未关议题）</p>
+</div>
+
+<div class="entry">
+  <span class="entry-no">05</span>
+  <div class="e-head">
+    <h2 class="e-name">Onion Ring <span>oniondas/Onion-Ring</span></h2>
+    <div class="e-meta">
+      <span class="tag star">★ 38</span>
+      <span class="tag">穿戴</span>
+      <span class="tag">部署：源码</span>
+      <span class="tag up">商业化：中</span>
+      <span class="tag">CERN-OHL-P v2 / MIT</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>8 毫米钛合金智能戒指的完整二代设计：原理图、六层软硬结合板、固件、仿真、结构 CAD 与网页端配套应用。</p>
+  <p class="e-line"><b>亮点</b>心率、心率变异性、血氧、单导心电、皮温与运动六类传感集成在戒圈内，配轻触与旋转两种手势、环形氛围灯与密封无线充电；硬件走 CERN-OHL-P v2、软件走 MIT，商用授权清晰；天线、充电线圈、热与故障模型、电源与信号完整性、壳体有限元全部在仿真里跑过，PCB 通过 DRC、ERC 与原理图一致性检查。</p>
+  <p class="e-line"><b>商业化</b>戒指形态的传感方案长期被两三家厂商把持，一份可商用的完整设计等于给白牌与品牌都开了入口，真正的门槛在试产与医学口径验证。</p>
+  <div class="risk"><b>风险与坑</b>状态是仿真验证版 E3，尚无实机台架数据，作者自述测量结果要等第一版打样；心电与血氧的精度指标在仿真阶段无法证明。</div>
+  <p class="e-line"><b>版本</b>无 release · 最近推送 2026-12-13 · 创建 2026-12-12（零未关议题）</p>
+</div>
+
+<div class="tail">
+  <h2>本期取舍</h2>
+  <p>语音终端的三项都在解决同一个问题：把语音入口从厂商云里拿出来，放到局域网内。区别在硬件起点——<b>echo-dot-assist</b> 用存量 Echo，<b>linux-voice-assistant</b> 用任意 Linux 主机，<b>OpenUltron</b> 干脆用电脑本身。对手上没有专用语音硬件的团队，这三条都是当天能验证的路径。</p>
+  <p>穿戴侧的两项值得对照看：Ollee MIP 证明低功耗彩色常显屏在纽扣电池预算内可行，Onion Ring 证明八毫米戒圈内塞进六类传感的板级设计能被完整开源。前者是显示方案，后者是传感方案，都停在可制造性验证之前。</p>
+</div>
+
+<footer>
+  <span>整理：Leion</span>
+  <span>2026-12-17 10:50 GMT+8</span>
+</footer>
+
+</div>
+</body>
+</html>

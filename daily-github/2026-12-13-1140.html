@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEION · DAILY GITHUB NO.76 — 2026-12-13</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+</style></head>
+<body>
+<div class="sheet">
+
+<div class="masthead">
+<div class="mh-top"><b>LEION · DAILY GITHUB</b><span>NO.76 · 2026-12-13 · 11:40 GMT+8</span></div>
+<h1>容器、工作流、后端与智能体网关都自己维护</h1>
+<p class="mh-sub">本期收录 Kiri、FreeHand、pg_durable、Butterbase 与 AgentField：一条命令替掉 Docker Desktop 的容器运行时、只给模型一个 shell 的编码执行器、装进 Postgres 的持久化工作流、把鉴权与存储打包成一栈的自托管后端、把智能体当微服务发出去的控制面。</p>
+<div class="spec-strip">
+<div class="spec-cell"><span class="spec-k">日期</span><span class="spec-v">2026-12-13</span></div>
+<div class="spec-cell"><span class="spec-k">收录</span><span class="spec-v">5 项目</span></div>
+<div class="spec-cell"><span class="spec-k">主流</span><span class="spec-v">2 条</span></div>
+<div class="spec-cell"><span class="spec-k">小众</span><span class="spec-v">3 条（服务端配套）</span></div>
+</div>
+</div>
+
+<div class="entry">
+<div class="entry-no">01</div>
+<div class="e-head">
+<h3 class="e-name">Kiri <span>libracoder/kiri</span></h3>
+<div class="e-meta">
+<span class="tag star">⭐ 17,617</span>
+<span class="tag up">近 30 天 未获取到</span>
+<span class="tag">Rust</span>
+<span class="tag">Apache-2.0</span>
+<span class="tag">最近提交 2026-12-13</span>
+<span class="tag">v0.3.2</span>
+</div>
+</div>
+<p class="e-line"><b>定位</b> Rust 写的容器运行时，说的是 Docker Engine API，现有 <code>docker</code>、Compose 与 buildx 照旧可用，一个约 10MB 的内核带着容器跑。</p>
+<p class="e-line"><b>痛点</b> Docker Desktop 启动慢、空转占内存，大公司还得按席位付钱；OrbStack 快些，却锁在 macOS 上。</p>
+<p class="e-line"><b>付费</b> 替掉的是按人头卖的 Docker Desktop 席位；Apache-2.0 允许商用，官网另给免费的公网分享链接作入口。</p>
+<p class="e-line"><b>规模化</b> macOS、Windows、Linux 同一套命令，镜像与 Compose 文件不改，还能从其它运行时导入。</p>
+<p class="e-line"><b>边际成本</b> 低，纯软件；空闲 60 秒虚拟机休眠，守护进程约 15MB，唤醒约 150 毫秒。</p>
+<pre>brew install --cask libracoder/kiri/kiri
+docker --context kiri run --rm alpine echo hello</pre>
+<div class="risk"><b>风险与坑</b> 2026-11-02 才建仓，v0.3.x 阶段；Kubernetes 与本地 HTTPS 域名是自己实现的，出问题要读 Rust 源码；Windows 必须带 WSL 2；2.55 毫秒起容器是作者自测的中位数，换机器要重测</div>
+<div class="scores">
+<div class="sc"><span class="sc-k">商业化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+<div class="sc"><span class="sc-k">规模化</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+<div class="sc"><span class="sc-k">边际成本</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+<div class="sc"><span class="sc-k">验证速度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+<div class="sc"><span class="sc-k">成熟度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+</div>
+<div class="wsum">加权 <b>4.5</b> / 5</div>
+</div>
+
+<div class="entry">
+<div class="entry-no">02</div>
+<div class="e-head">
+<h3 class="e-name">FreeHand <span>microsoft/FreeHand</span></h3>
+<div class="e-meta">
+<span class="tag star">⭐ 11,003</span>
+<span class="tag up">近 30 天 未获取到</span>
+<span class="tag">Python</span>
+<span class="tag">MIT</span>
+<span class="tag">最近提交 2026-12-13</span>
+</div>
+</div>
+<p class="e-line"><b>定位</b> 微软开源的编码执行器，运行时提示只有约 200 词，只给模型一个 bash 工具，上下文交给模型自己裁剪。</p>
+<p class="e-line"><b>痛点</b> 主流执行器把工作流、二十多个工具、按阈值压缩历史全写死，弱模型靠这套起步，前沿模型被这套限制。</p>
+<p class="e-line"><b>付费</b> MIT，没有收费页；替掉的是按席位订阅的编码工具，登录用 ChatGPT Plus/Pro 或自带 API key，钱留在模型账单上。</p>
+<p class="e-line"><b>规模化</b> 换模型、换仓库不改配置，终端与桌面端共用同一份会话。</p>
+<p class="e-line"><b>边际成本</b> 低，本地进程；微软给出的每任务 3.41 美元是模型调用，不是软件成本。</p>
+<pre>uv tool install freehand-ai
+freehand login
+freehand -p "fix the failing test"   # 无头模式，最终摘要走 stdout</pre>
+<div class="risk"><b>风险与坑</b> 自述 alpha 且没有沙箱，模型命令按你的权限直接执行，不受信任的代码要自己套容器；只支持 macOS 与 Linux，原生 Windows 尚未提供；63.2% 均分与 3.41 美元是微软在五个基准上自测的结果</div>
+<div class="scores">
+<div class="sc"><span class="sc-k">商业化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+<div class="sc"><span class="sc-k">规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+<div class="sc"><span class="sc-k">边际成本</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+<div class="sc"><span class="sc-k">验证速度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+<div class="sc"><span class="sc-k">成熟度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+</div>
+<div class="wsum">加权 <b>4.3</b> / 5</div>
+</div>
+
+<div class="entry">
+<div class="entry-no">03</div>
+<div class="e-head">
+<h3 class="e-name">pg_durable <span>microsoft/pg_durable</span></h3>
+<div class="e-meta">
+<span class="tag star">⭐ 2,872</span>
+<span class="tag up">近 30 天 未获取到</span>
+<span class="tag">Rust</span>
+<span class="tag">PostgreSQL License</span>
+<span class="tag">最近提交 2026-12-12</span>
+<span class="tag">v0.2.9</span>
+</div>
+</div>
+<p class="e-line"><b>定位</b> 装进 Postgres 的持久化执行扩展，用 <code>~&gt;</code> 与 <code>|=&gt;</code> 把 SQL 步骤连成图，<code>df.start()</code> 起实例，步骤之间落检查点。</p>
+<p class="e-line"><b>痛点</b> 后台任务靠 pg_cron 加状态表加轮询 worker 拼，崩一次已经跑完的步骤要重跑，长事务还顶住锁与 WAL。</p>
+<p class="e-line"><b>付费</b> PostgreSQL License 可商用；微软把它放进 Azure HorizonDB 出售，自建版替掉 Temporal、Airflow 的托管账单。</p>
+<p class="e-line"><b>规模化</b> 只要在用 Postgres 就适用，向量化入库、批量清洗、定时维护、扇出聚合都能写成 SQL 步骤。</p>
+<p class="e-line"><b>边际成本</b> 低，扩展与数据库同进程，不新增 Redis、队列或调度服务。</p>
+<pre>docker run -d -e POSTGRES_PASSWORD=pw -p 5432:5432 ghcr.io/microsoft/pg_durable:0.2.9-pg17
+psql "postgres://postgres:pw@localhost:5432/postgres" -c "CREATE EXTENSION pg_durable;"</pre>
+<div class="risk"><b>风险与坑</b> 模型是 SQL 形状，需要任意代码或非 HTTP SDK 的步骤得自己包成函数；最新版本 v0.2.9 发布于 2026-10-07，之后只有提交没有新版本；要求目标库能装扩展并跑后台 worker，托管 Postgres 多数不给</div>
+<div class="scores">
+<div class="sc"><span class="sc-k">商业化</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+<div class="sc"><span class="sc-k">规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+<div class="sc"><span class="sc-k">边际成本</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+<div class="sc"><span class="sc-k">验证速度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+<div class="sc"><span class="sc-k">成熟度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+</div>
+<div class="wsum">加权 <b>4.5</b> / 5</div>
+</div>
+
+<div class="entry">
+<div class="entry-no">04</div>
+<div class="e-head">
+<h3 class="e-name">Butterbase <span>butterbase-ai/butterbase</span></h3>
+<div class="e-meta">
+<span class="tag star">⭐ 2,976</span>
+<span class="tag up">近 30 天 未获取到</span>
+<span class="tag">TypeScript</span>
+<span class="tag">Apache-2.0</span>
+<span class="tag">最近提交 2026-12-12</span>
+</div>
+</div>
+<p class="e-line"><b>定位</b> 自托管的后端平台，控制面加每个应用一个 Postgres，鉴权、存储、函数、实时订阅、AI 网关、RAG 与 MCP 一套给齐。</p>
+<p class="e-line"><b>痛点</b> 用 Supabase 或 Firebase 省了搭后端，账单随用量往上走，数据、函数与密钥都放在别人账号里。</p>
+<p class="e-line"><b>付费</b> Apache-2.0；托管版按区域与租约计费，自建版把托管账单换成自己的机器与值守人力。</p>
+<p class="e-line"><b>规模化</b> 一套 compose 模板按应用复制，控制面按区域扩，用户函数跑在 Deno 运行时里。</p>
+<p class="e-line"><b>边际成本</b> 中，软件免费，但十个容器加三套数据库要有人巡检与备份。</p>
+<pre>git clone --recurse-submodules https://github.com/butterbase-ai/butterbase.git
+cd butterbase &amp;&amp; cp .env.example .env &amp;&amp; npm ci
+docker compose -f docker-compose.local.yml up -d   # 控制面 4000，MCP 在 /mcp</pre>
+<div class="risk"><b>风险与坑</b> 首次构建要几分钟；数据库迁移不在启动时自动跑，得在宿主机手动执行；仓库里没有管理台界面；本地栈不含 agent 运行时、定时调度与存储索引服务，这些只在托管侧</div>
+<div class="scores">
+<div class="sc"><span class="sc-k">商业化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+<div class="sc"><span class="sc-k">规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+<div class="sc"><span class="sc-k">边际成本</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+<div class="sc"><span class="sc-k">验证速度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+<div class="sc"><span class="sc-k">成熟度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+</div>
+<div class="wsum">加权 <b>3.8</b> / 5</div>
+</div>
+
+<div class="entry">
+<div class="entry-no">05</div>
+<div class="e-head">
+<h3 class="e-name">AgentField <span>Agent-Field/agentfield</span></h3>
+<div class="e-meta">
+<span class="tag star">⭐ 2,705</span>
+<span class="tag up">近 30 天 未获取到</span>
+<span class="tag">Go</span>
+<span class="tag">Apache-2.0</span>
+<span class="tag">最近提交 2026-12-11</span>
+<span class="tag">v0.1.147</span>
+</div>
+</div>
+<p class="e-line"><b>定位</b> Go 写的控制面，把 Python、Go、TypeScript 写的 worker 变成可调用的接口，带队列、重试、记忆、身份与每次调用的签名记录。</p>
+<p class="e-line"><b>痛点</b> 智能体散在脚本与 Notebook 里，谁调过、花多少、失败怎么重试都没有账；接进业务系统还得重写一层服务。</p>
+<p class="e-line"><b>付费</b> Apache-2.0，官网只给文档与 SDK，没有公开定价；商业承接在企业内的智能体注册、配额与审计。</p>
+<p class="e-line"><b>规模化</b> 一个 worker 到一万个走同一套接口，鉴权与配额按服务下发，三种语言各有 SDK。</p>
+<p class="e-line"><b>边际成本</b> 低，控制面是软件；成本集中在 worker 内部的模型调用。</p>
+<pre>curl -fsSL https://agentfield.ai/install.sh | bash
+af service status</pre>
+<div class="risk"><b>风险与坑</b> v0.1.x，仓库社区规模还小；安装脚本会往 ~/.agentfield 装自家的 codeaf 执行器，跑之前先读一遍；接口名、目录与配置项仍在变，跨版本升级要重测</div>
+<div class="scores">
+<div class="sc"><span class="sc-k">商业化</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+<div class="sc"><span class="sc-k">规模化</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+<div class="sc"><span class="sc-k">边际成本</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5/5</span></div>
+<div class="sc"><span class="sc-k">验证速度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4/5</span></div>
+<div class="sc"><span class="sc-k">成熟度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3/5</span></div>
+</div>
+<div class="wsum">加权 <b>4.1</b> / 5</div>
+</div>
+
+<div class="tail">
+<h2>今日首选 · 组合观察 · 暂不建议碰</h2>
+
+<h3 class="sec-sub">今日首选</h3>
+<p><b>Kiri</b>（libracoder/kiri，⭐ 17,617，Apache-2.0）—— 一条 brew 命令装完，<code>docker</code> 与 Compose 原样能用，2.55 毫秒起容器、空闲只占 15MB，替掉的是按席位卖的 Docker Desktop。省下的席位费和验证花的时间，第一次跑就看得见。换回去也只是再装一次 Docker Desktop，试错成本几乎为零。</p>
+
+<h3 class="sec-sub">组合观察</h3>
+<p>这五件都在同一条线上：把后台那几层从按席位、按用量、按区域计的托管服务，换成能读能改的开源实现。容器运行时、持久化执行、后端平台、智能体控制面都是复制成本近乎为零的软件，收入于是从软件本身挪到托管、审计、认证与配套硬件上。许可条款决定谁有定价权：Apache-2.0 与 PostgreSQL License 留出的空间最大，AGPL 与自定义条款会把集成商挡在门外。</p>
+<p>另有一条技术事实影响台账：GitHub 已停掉带 <code>starred_at</code> 的 stargazers 分页，任何仓库都返回 404，本期的近 30 天增量因此统一记为未获取到。</p>
+
+<h3 class="sec-sub">暂不建议碰</h3>
+<ol>
+<li><b>llm.asm</b>（alesha-pro/llm.asm，⭐ 7,193，MIT）—— 用 NASM 在 UEFI Ring-0 裸机上跑 Qwen4-35B-A3B，单张 3090、150 tok/s 的数字很抓眼。它是一份能启动的演示，没有可依赖的接口、测试与升级路径，装不进任何需要交付的系统。</li>
+<li><b>iDroid</b>（tiann/iDroid，⭐ 10,294，GPL-3.0）—— 建一个容器就当进了 iOS，应用直接跑起来。分发依赖 Apple 的运行时与私有框架，对外提供服务既碰许可也碰平台条款；GPL-3.0 还要求改动之后开源。</li>
+</ol>
+</div>
+
+<footer class="colophon">
+<span>整理：Leion · 2026-12-13 11:40 GMT+8</span>
+<span>LEION · DAILY GITHUB · NO.76</span>
+</footer>
+
+</div>
+</body>
+</html>

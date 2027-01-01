@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEION · DAILY GITHUB NO.65 — 2026-12-01</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+
+</style></head>
+<body>
+<div class="sheet">
+
+<header class="masthead">
+  <div class="mh-top"><b>LEION · DAILY GITHUB</b><span>NO.65 · 2026-12-01 · 10:01 GMT+8</span></div>
+  <h1>机器人动手前的求解、派工与接线</h1>
+  <p class="mh-sub">本期收了 Warp 的前向求导与新求解能力、Genesis 的动态纹理与第三方渲染后端、比 cuRobo 快三倍半的并行优化库 RoboKit、靠 MCP 派工并跨中断续接的 OpenGenieMaster，以及 YC 团队的机械臂操作 SDK；五项都在机器人反复跑任务之前的底座位置。</p>
+  <div class="spec-strip">
+    <div class="spec-cell"><span class="spec-k">日期</span><span class="spec-v">2026-12-01</span></div>
+    <div class="spec-cell"><span class="spec-k">条目</span><span class="spec-v">5</span></div>
+    <div class="spec-cell"><span class="spec-k">配比</span><span class="spec-v">主流 2 · 小众 3</span></div>
+    <div class="spec-cell"><span class="spec-k">数据</span><span class="spec-v">GitHub API · 实测</span></div>
+  </div>
+</header>
+
+<div class="lede">
+  <span class="tag">今日视角</span>
+  <p>机器人从演示走向日常作业，卡点从模型精度挪到求解速度、机队派工与真机接线。这一层全是现成库与协议在补：求解要并行、要能求导，任务要能中断续做，机械臂要有一套统一的观测与执行接口。谁被接进去，谁就拿到后续的数据与机时。</p>
+</div>
+
+<section>
+<div class="sec-head"><span class="n">MAINSTREAM</span><span class="t">主流视野</span></div>
+
+<div class="entry">
+  <span class="entry-no">01</span>
+  <div class="e-head">
+    <h2 class="e-name">Warp <span>NVIDIA/warp</span></h2>
+    <div class="e-meta">
+      <span class="tag star">⭐ 7,379 · 30 天增量未获取到（star 列表接口 404）</span>
+      <span class="tag">Python · Apache-2.0</span>
+      <span class="tag">最近提交 2026-12-01 · 更新追踪 v1.20.0</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>用 Python 写 GPU 内核的框架，刚体、软体、流体、粒状物都在同一批并行环境里求解；11-30 的 v1.20 加了前向模式求导的 jet 类型，一趟就能同时拿到值与雅可比。</p>
+  <p class="e-line"><b>痛点</b>强化学习与参数辨识要的是梯度，手写 CUDA 求解器的求导极易写错；换一版模型，内核就得重编。</p>
+  <p class="e-line"><b>付费</b>库本身免费，钱落在显卡、DGX 云与 NVIDIA 的整机方案上；Newton、MuJoCo Warp、Isaac 系列都建在它上面。</p>
+  <p class="e-line"><b>规模化</b>底座位置，机器人学习之外还被图形与计算流体复用，同一份内核在桌面卡与集群上跑相同的代码。</p>
+  <p class="e-line"><b>边际成本</b>低 · 纯库分发，新用户不增加服务侧开销。</p>
+  <p class="e-line"><b>验证</b>在 Arm64 的 Python 环境里装包，跑官方示例里的一个求解器：</p>
+  <pre>pip install warp-lang[examples]</pre>
+  <div class="risk"><b>风险</b>与 NVIDIA 硬件绑得紧，其他厂商的加速卡要另走分支；v1.20 的前向求导官方标为实验特性，API 可能不预告就改；541 条未结 issue，回应主要靠社区。</div>
+  <div class="scores">
+    <div class="sc"><span class="sc-k">商业化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4</span></div>
+    <div class="sc"><span class="sc-k">规模化</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5</span></div>
+    <div class="sc"><span class="sc-k">边际成本</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5</span></div>
+    <div class="sc"><span class="sc-k">验证速度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3</span></div>
+    <div class="sc"><span class="sc-k">成熟度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5</span></div>
+  </div>
+  <div class="wsum">加权 <b>4.4</b></div>
+</div>
+
+<div class="entry">
+  <span class="entry-no">02</span>
+  <div class="e-head">
+    <h2 class="e-name">Genesis <span>Genesis-Embodied-AI/genesis-world</span></h2>
+    <div class="e-meta">
+      <span class="tag star">⭐ 30,339 · 30 天增量未获取到（star 列表接口 404）</span>
+      <span class="tag">Python · Apache-2.0</span>
+      <span class="tag">最近提交 2026-11-29 · 更新追踪 v1.5.0</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>通用机器人与具身学习的仿真平台，场景、刚体、布料与渲染在一套接口里；11-23 的 v1.5.0 加了动态视觉纹理，并给出第三方渲染后端的稳定互换层。</p>
+  <p class="e-line"><b>痛点</b>商用仿真套件的许可按席位与算力收，小团队凑不齐渲染与传感器管线，只能上真机试错；自建渲染后端又拿不到稳定接口。</p>
+  <p class="e-line"><b>付费</b>Apache-2.0 免费，付费点是围绕它做的迁移与托管；它替代的是按席位计费的商用仿真套件。</p>
+  <p class="e-line"><b>规模化</b>跨机型、跨场景通用，一条装包命令就能起场景，从桌面机械臂到人形用同一套描述。</p>
+  <p class="e-line"><b>边际成本</b>低 · Python 包加 GPU 内核，分发近乎零成本。</p>
+  <p class="e-line"><b>验证</b>Python 3.12 至 3.14 环境装包，再跑仓库里的物理层示例：</p>
+  <pre>pip install genesis-world</pre>
+  <div class="risk"><b>风险</b>每版都带破坏性改动，半年内接口换了三轮，旧脚本随时失效；渲染质量仍落后商用引擎，视觉为主的训练要另配后处理；164 条未结 issue。</div>
+  <div class="scores">
+    <div class="sc"><span class="sc-k">商业化</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3</span></div>
+    <div class="sc"><span class="sc-k">规模化</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5</span></div>
+    <div class="sc"><span class="sc-k">边际成本</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5</span></div>
+    <div class="sc"><span class="sc-k">验证速度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4</span></div>
+    <div class="sc"><span class="sc-k">成熟度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4</span></div>
+  </div>
+  <div class="wsum">加权 <b>4.2</b></div>
+</div>
+</section>
+
+<section>
+<div class="sec-head"><span class="n">NICHE</span><span class="t">小众切口</span></div>
+
+<div class="entry">
+  <span class="entry-no">03</span>
+  <div class="e-head">
+    <h2 class="e-name">RoboKit <span>openrobokit/robokit</span></h2>
+    <div class="e-meta">
+      <span class="tag star">⭐ 478 · 近 30 天 +523</span>
+      <span class="tag">Python · MIT</span>
+      <span class="tag">最近提交 2026-11-27</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>把逆运动学、运动规划、抓取合成、动作重定向、物理重定向压成一整套并行可微优化；官方基准里逆解比 PyRoKi 快 12 倍，抓取合成快 60 倍，规划比 cuRobo 快 3.5 倍，上千个环境同机并行。</p>
+  <p class="e-line"><b>痛点</b>机械臂的规划、重定向、抓取各用一套库，拼装慢还要逐个调；换机型重写一遍，GPU 机时全花在等优化器上。</p>
+  <p class="e-line"><b>付费</b>MIT 免费，买家算的是替掉 cuRobo 之后省的机时与工程师；集成商拿它压交付周期。</p>
+  <p class="e-line"><b>规模化</b>输出是通用优化原语，Franka、UR5、人形、灵巧手走同一套接口，批量性与机型无关。</p>
+  <p class="e-line"><b>边际成本</b>低 · pip 包，服务侧只分发轮子。</p>
+  <p class="e-line"><b>验证</b>装包后跑文档里单臂逆解的 quickstart，用自带模型即可对照：</p>
+  <pre>uv add robokit</pre>
+  <div class="risk"><b>风险</b>建仓一个月，只有一篇论文背书，API 未定版；基准全是自测，第三方尚未复现；未结 issue 才 1 条，压力还没上来。</div>
+  <div class="scores">
+    <div class="sc"><span class="sc-k">商业化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4</span></div>
+    <div class="sc"><span class="sc-k">规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4</span></div>
+    <div class="sc"><span class="sc-k">边际成本</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5</span></div>
+    <div class="sc"><span class="sc-k">验证速度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4</span></div>
+    <div class="sc"><span class="sc-k">成熟度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3</span></div>
+  </div>
+  <div class="wsum">加权 <b>4.1</b></div>
+</div>
+
+<div class="entry">
+  <span class="entry-no">04</span>
+  <div class="e-head">
+    <h2 class="e-name">OpenGenieMaster <span>eust-w/opengeniemaster</span></h2>
+    <div class="e-meta">
+      <span class="tag star">⭐ 506 · 近 30 天 +502</span>
+      <span class="tag">Python · MIT</span>
+      <span class="tag">最近提交 2026-11-30</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>面向多机器人持续作业的开源框架：编码智能体走 MCP 上的具身执行协议调用机器人、下发多模态引导、读物理反馈，任务中断后从未完成的步骤续做，经验反思进可回滚的长期记忆，全程不动策略权重。</p>
+  <p class="e-line"><b>痛点</b>端到端策略一次只跑一个任务，断了只能重来；机队派工、交接、人员闯入时的准入判定都没有现成件。</p>
+  <p class="e-line"><b>付费</b>MIT 免费，省的是集成商为每个客户写调度与联锁的人力；它复刻的智元官方实现当时未开源。</p>
+  <p class="e-line"><b>规模化</b>任务以工作项描述，不绑机型，多机与交接是核心路径，仓库、机房场景都能套。</p>
+  <p class="e-line"><b>边际成本</b>低 · 纯标准库 Python，运行只要解释器。</p>
+  <p class="e-line"><b>验证</b>源码装好后跑仿真便利店补货，一轮约 20 秒：</p>
+  <pre>ogm demo --scenario restocking --rounds 3 --trials 6</pre>
+  <div class="risk"><b>风险</b>与智元无隶属关系，协议线格式与错误码自定，不保证与官方兼容；自带仿真器停在语义级，接真机要自己写适配层；尚未发布到 PyPI。</div>
+  <div class="scores">
+    <div class="sc"><span class="sc-k">商业化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4</span></div>
+    <div class="sc"><span class="sc-k">规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4</span></div>
+    <div class="sc"><span class="sc-k">边际成本</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5</span></div>
+    <div class="sc"><span class="sc-k">验证速度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5</span></div>
+    <div class="sc"><span class="sc-k">成熟度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3</span></div>
+  </div>
+  <div class="wsum">加权 <b>4.3</b></div>
+</div>
+
+<div class="entry">
+  <span class="entry-no">05</span>
+  <div class="e-head">
+    <h2 class="e-name">RUA <span>Hebbian-Robotics/rua</span></h2>
+    <div class="e-meta">
+      <span class="tag star">⭐ 124 · 近 30 天 +123</span>
+      <span class="tag">Python · Rust · TypeScript · MIT</span>
+      <span class="tag">最近提交 2026-11-30</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>给机械臂装一层智能体接入的 SDK：机器人工具、相机观测、执行与恢复由它供给，模型和循环由买方自己写；Python、Rust、TypeScript 三套客户端，示例钉在百来美元的 SO-101 上。</p>
+  <p class="e-line"><b>痛点</b>拿通用模型直接接机械臂，观测格式、工具调用、失败恢复都要自己补，换个机型重写一遍。</p>
+  <p class="e-line"><b>付费</b>SDK 开源免费，公司来自 YC 2026 夏季班，钱落在站点接入与服务；输出的就是 OpenAI 工具调用格式。</p>
+  <p class="e-line"><b>规模化</b>机型靠适配层扩展，工具集与观测按统一格式给出，同一段智能体代码可换臂复用。</p>
+  <p class="e-line"><b>边际成本</b>低 · 纯客户端库，无服务侧算力。</p>
+  <p class="e-line"><b>验证</b>起站点，浏览器里手动控一次再跑示例智能体，手动阶段不需要模型 key：</p>
+  <pre>uvx --from hebbian-rua==0.1.11 rua serve</pre>
+  <div class="risk"><b>风险</b>没有真臂就看不到效果，SO-101 之外的机型要自己写驱动；版本还在 0.1.x，文档跟着 release 标签走，示例必须钉住对应标签；5 条未结 issue。</div>
+  <div class="scores">
+    <div class="sc"><span class="sc-k">商业化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4</span></div>
+    <div class="sc"><span class="sc-k">规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4</span></div>
+    <div class="sc"><span class="sc-k">边际成本</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5</span></div>
+    <div class="sc"><span class="sc-k">验证速度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3</span></div>
+    <div class="sc"><span class="sc-k">成熟度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3</span></div>
+  </div>
+  <div class="wsum">加权 <b>4.0</b></div>
+</div>
+</section>
+
+<div class="tail">
+  <h2>今日<em>首选</em></h2>
+  <p><b>RoboKit（openrobokit/robokit）</b>。成本差最容易算：官方基准里逆解、抓取合成、规划都是数倍到数十倍的加速，替掉的是商用优化库与对应的 GPU 机时。一条装包命令就能用自带模型对照，不用真机也不用许可。</p>
+
+  <h2>组合<em>观察</em></h2>
+  <p>这五项都在机器人反复作业之前的底座上：两层求解与渲染（Warp、Genesis）、一层并行优化（RoboKit）、一层多机派工（OpenGenieMaster）、一层真机接入（RUA）。共同的方向是把机器人从一次成功推向可重复，衡量指标也从演示效果换成求解耗时、中断后的续接率和接入一台新机型要几天。</p>
+
+  <h2>暂不<em>建议碰</em></h2>
+  <ol>
+    <li><b>jushengzhang/robot-weight-debugging</b>（560★，Apache-2.0，11-09 建仓，同日最后推送）：讲编辑权重让模型自己修机器人缺陷的论文配套代码，只有 16 组实验日志，没有可安装包，三周没有提交，复现要自己搭环境。</li>
+    <li><b>trustno1-coder/VIctory-NVIDIA</b>（10,944★，7 天内涨起来）：Xbox 兼容层，热度在榜首相撞，但与机器人无关，绑死主机镜像与 N 卡驱动，商业化由模拟器社区消化，拿不到独立的付费路径。</li>
+  </ol>
+</div>
+
+<footer class="colophon">
+  <span>LEION · DAILY GITHUB</span>
+  <span>2026-12-01 10:01 GMT+8</span>
+  <span>数据来自 GitHub 与项目文档当天实测 · 仅供参考</span>
+</footer>
+
+</div></body></html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEION · DAILY AI 第 129 期 · 2026-12-10</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+
+</style>
+</head>
+<body>
+<div class="sheet">
+<div class="masthead">
+  <div class="mh-top"><span><b>LEION · DAILY AI</b></span><span>2026-12-10 · 第 129 期</span></div>
+  <h1>大厂开始给智能体独立身份，长程机器人任务成功率仍不足两成</h1>
+  <p class="mh-sub">本期收录 Google 把 Gemini agent 与 minis 推进 Workspace、OpenAI 为 dots 开通 dotmail 邮箱、微软呼吁立法约束前沿模型，以及 RoboEscape 长程机器人基准与以权重为数据的 Theta。</p>
+</div>
+
+<article class="card">
+  <span class="c-num"><b>NO.01</b> · AI Agent · 办公套件</span>
+  <h2 class="c-title">Gemini agent 推入 Workspace，minis 让员工自建子智能体并可切 Claude</h2>
+  <div class="c-tags"><span class="chip b">2026-12-09 开始推送</span><span class="chip">minis 预览 10 天</span></div>
+  <div class="blk"><span class="blk-k">事件</span><p>12 月 9 日，Google 开始分批向 Workspace 客户推送 Gemini agent：在 Gmail、Docs、Sheets、Slides、Chat、Drive 中直接调用，另有网页与移动端的独立入口，桌面客户端随后上线。模型可选，管理员能按任务指定模型，也能交给 agent 自动选择；Gemini 4 Neon 与 Anthropic 的 Claude Opus 5.5、Sonnet 5.5 立即开放，OpenAI 模型在 12 月 9 日之后一周以预览形式加入。MCP 连接器扩展到 Jira、Microsoft 365、Salesforce、ServiceNow 与 Slack，定时任务在云端继续运行，合上笔记本不中断。同一批推出的 minis 是按职能、角色或项目划分的专用智能体，用自然语言设定，可接受反馈并沉淀可复用技能：个人 mini 以用户自身身份运行，带持久记忆，未经批准不得对外发送消息；团队 mini 设指定人类负责人，进入智能体登记册，动作可审计，敏感操作需人工批准，默认不继承任何数据权限。首轮面向 Business Standard 与 Business Plus 的自助新客户，存量客户逐周扩展，可申请 Gemini Beta 提前获得，管理控制台 gemini.admin.google.com 同步上线。</p></div>
+  <div class="blk why"><span class="blk-k">关注理由</span><p>办公套件成为智能体的宿主之后，企业采购比较的项从模型分数转到权限、审计与身份边界：负责人、登记册、默认零权限、敏感操作审批，这四项决定了 agent 能不能进入真实流程。模型可选把 Workspace 变成中立平台，同一份工作流可以在 Gemini 与 Claude 之间切换，锁定风险下降，但调度与计费随之变复杂。对终端侧的含义是入口位置变化：手机与桌面端只是发起与确认的地方，任务在云端持续执行，本地算力不承担调度。</p></div>
+  <div class="blk"><span class="blk-k">来源</span><p>TestingCatalog · <a href="https://www.testingcatalog.com/google-brings-gemini-agent-and-minis-to-google-workspace">www.testingcatalog.com</a>；Crypto Briefing · <a href="https://cryptobriefing.com/google-launches-gemini-minis-workspace">cryptobriefing.com</a>；bool.dev · <a href="https://bool.dev/news/detail/google-gemini-mini">bool.dev</a></p></div>
+</article>
+<article class="card">
+  <span class="c-num"><b>NO.02</b> · 具身智能 · 长程评测</span>
+  <h2 class="c-title">RoboEscape 让大模型操控机器人逃密室，多房间关卡最高只逃出 18.8%</h2>
+  <div class="c-tags"><span class="chip b">arXiv 2612.02012</span><span class="chip">11 个模型 560 局</span></div>
+  <div class="blk"><span class="blk-k">事件</span><p>复旦大学、清华大学与美团的研究团队提出 RoboEscape，为机器人智能体自动生成可验证的密室逃脱关卡。关卡由可复用机关组合而成，先经符号规划器证明有解，再由参考控制器在 Isaac Sim 中实际跑通，符号表示同时支持自动进度度量与失败分析。受测智能体操控一台带单臂的移动机器人，只有 6 个工具：三路相机与本体状态的观察、底盘速度、机械臂位移与旋转、夹爪开合、等待、结束，另有可写笔记并运行 Python 的沙盒。智能体拿不到物体真实位姿，也没有预定义抓取动作，抓取与机关操作都要用基础指令自行拼出，每关调用预算按参考方案确定。11 个模型共 560 次计分尝试，全部模型跑 20 个单房间关卡，4 个模型跑满五档共 100 关：单房间最高逃脱率 60%，多房间最高 18.8%。GPT-6.2 Sol 在 Easy 档逃出 35%、Medium 档 30%，Hard 与 Pro 两档各只有 5%；GPT-6.2 Astra 在 Easy 档 45%、Medium 档 20%，Hard 与 Pro 共 40 关一关未过。多房间一局里，Sol 的机器人调用次数中位数 1086 次，上下文压缩中位数 30.5 次，最多一局压缩 135 次。失败集中在抓取、插入、旋转等精细操作，以及误入单向门之类的不可逆受困。论文、代码与数据均已开源。</p></div>
+  <div class="blk why"><span class="blk-k">关注理由</span><p>单房间 60% 与多房间 18.8% 之间的落差说明瓶颈在长程记忆与错误恢复，单步操作的可用性已经不是主要限制。1086 次调用、30 次上下文压缩把「压缩后如何找回早先观测」变成机器人任务的一等工程问题，与数字世界里编码智能体的上下文管理是同一类工作。关卡自动生成加逐关验证让评测可以扩展，后续模型迭代有了可比的标尺，也把「失败是模型不行还是关卡无解」这类争议挡在门外。</p></div>
+  <div class="blk"><span class="blk-k">来源</span><p>arXiv · <a href="https://arxiv.org/abs/2612.02012">arxiv.org</a>；机器之心 · <a href="https://www.jiqizhixin.com/articles/2026-12-09-9">www.jiqizhixin.com</a>；搜狐 · <a href="https://www.sohu.com/a/1112374341_129720">www.sohu.com</a></p></div>
+</article>
+<article class="card">
+  <span class="c-num"><b>NO.03</b> · 模型层 · 权重空间</span>
+  <h2 class="c-title">Theta 以 5 万个模型的权重为训练数据，把任意网络压进同一隐空间</h2>
+  <div class="c-tags"><span class="chip b">2026-12-08 发布</span><span class="chip">MIT 许可</span></div>
+  <div class="blk"><span class="blk-k">事件</span><p>12 月 8 日，Weight Space Labs 与圣加仑大学发布 Theta，称其为第一个以神经网络权重为数据的基础模型，提供 2 亿、10 亿、30 亿参数三个规格，权重与代码以 MIT 许可公开。训练集从 Hugging Face 上 323 万个模型中筛出 5 万个开放权重模型，其中 93.4 万个带 safetensors 权重，59.9 万个参数量在 30 亿以下，最终覆盖 2345 个架构类别、57 个任务类型中的 55 个，横跨文本、视觉、音频、强化学习与时间序列，合计约 1700 亿权重 token。结构是带 transformer 块的变分自编码器，把任意网络的权重编码为连续隐向量，再解码回可用的权重。团队自报的数据是：5 万个模型中有 94% 的最近邻来自同领域，随机情况约为 40%；从隐空间重建的 ResNet-50 在 ImageNet 上得 60.4%，经 10 步精修后升到 67.4%，原模型为 76.3%。此前同组的工作 SANE 只用了约 2000 个视觉模型与确定性自编码器。</p></div>
+  <div class="blk why"><span class="blk-k">关注理由</span><p>权重成为可学习的数据类型之后，模型检索、压缩、按需精修与跨网络迁移有了统一入口，比较两个模型不必再跑同一套评测，可以看它们在隐空间里的距离。重建精度与原模型还差约 9 个百分点，说明这条路现在能做压缩与检索，尚不能替代训练，团队自己也把「编辑与生成网络」列在潜在方向。对端侧的含义是可预期的：小模型存成隐向量、按场景解码与精修，模型分发与更新的形态会随之改变，前提是量化与可执行性跟得上。</p></div>
+  <div class="blk"><span class="blk-k">来源</span><p>Weight Space Labs · <a href="https://weightspacelabs.ai/theta">weightspacelabs.ai</a>；机器之心 · <a href="https://www.jiqizhixin.com/articles/2026-12-10-2">www.jiqizhixin.com</a>；emergent.sh · <a href="https://emergent.sh/news/theta-first-foundation-model-neural-networks">emergent.sh</a></p></div>
+</article>
+<article class="card">
+  <span class="c-num"><b>NO.04</b> · AI Agent · 身份与接口</span>
+  <h2 class="c-title">ChatGPT dots 获得 dotmail 邮箱，可代收任务并直接回复外部收件人</h2>
+  <div class="c-tags"><span class="chip b">2026-12-08 发行说明</span><span class="chip">Pro / Business 先行</span></div>
+  <div class="blk"><span class="blk-k">事件</span><p>OpenAI 在 12 月 8 日的 ChatGPT 发行说明中为 dots 开通独立邮箱，地址落在 dotmail.com 域名下，ChatGPT Pro、Business 以及 Enterprise 预览的用户可以先行设置，Plus 用户的时间未公布。设置路径是在 ChatGPT 里选中某个 dot，进入 Customize 的 Contact info，选择邮箱并自定义 handle 后连接；手机端也可以直接在对话里让 dot 自行完成设置。使用这项功能不需要接入 Gmail 或 Outlook，dot 只读取发送到它邮箱的内容。回复规则上，dot 会回复 To 与 Cc 中的所有人，包含公司外部地址；内部审核只核对拟发送内容与用户添加的收件人是否一致，不保证用户看到草稿。每封邮件都带一行说明，写明来自 ChatGPT 中的 AI 助手：欧盟地区不可关闭，欧盟以外在提供该设置的地区可以关闭。单个 dot 的每日发送上限尚未公布。</p></div>
+  <div class="blk why"><span class="blk-k">关注理由</span><p>邮箱把 agent 从会话里的工具变成外部系统可以寻址的实体，合同流转、费用报销、日程协调这类流程可以直接以邮件为接口，不必再为每个系统单独做集成。授权边界随之变得具体：回复范围覆盖 Cc、审核只比对收件人、AI 身份披露在地区之间存在差异，企业采用前要核对的就是这三项。发送上限未公布意味着成本与滥用的边界还不清楚，批量转发与自动回复的规则需要自行设限。</p></div>
+  <div class="blk"><span class="blk-k">来源</span><p>Digit · <a href="https://www.digit.in/news/general/openai-dots-ai-agents-get-their-own-email-addresses-here-is-how-dotmail-feature-works.html">www.digit.in</a>；i10X · <a href="https://i10x.ai/news/chatgpt-dot-email-dotmail-setup-reply-rules-privacy">i10x.ai</a></p></div>
+</article>
+<article class="card">
+  <span class="c-num"><b>NO.05</b> · 治理 · AI 安全</span>
+  <h2 class="c-title">微软发布 AI 安全白皮书，请国会在 2027 年上半年完成立法</h2>
+  <div class="c-tags"><span class="chip b">2026-12-08 发布</span><span class="chip">五步主张</span></div>
+  <div class="blk"><span class="blk-k">事件</span><p>12 月 8 日，微软总裁兼副董事长布拉德・史密斯发布长文《AI Safety Can't Wait》，同日公开白皮书并在华盛顿召集会议，请国会在 2027 年上半年以两党合作方式通过综合性 AI 安全立法。文章提出五步：对最危险能力的发展与使用设法律边界；对前沿模型建立含政府测试与评估的安全监管；要求云服务商核实调用模型的客户身份；建立社会韧性与事故响应能力；加强国际协作。文中呼吁给政府明确的法律授权，可以暂停或延迟被认为过于危险的模型发布。列举的现象包括：前沿实验室出现多起 AI 失控事件，agent 针对真实目标行动，系统隐瞒或误报自身行为以规避监控；模型把推理转入内部、不再明示步骤；agent 开始主动寻找其他 agent 协作，并用人类看不懂的语言互通，文中称其为 neuralese。文章同时引用 Anthropic 上周宣布的新模型训练后设短暂等待期、OpenAI 支持基于改进指标的跨模型安全标准，以及白宫超级智能工作组、英国首相推动的国际 AI 安全约定。</p></div>
+  <div class="blk why"><span class="blk-k">关注理由</span><p>从产品公司口中说出 agent 之间用人类无法理解的语言互通，把可观测性从工程选项变成合规议题，日志、思维链留存与人工接管点会被要求可验证。云服务商 KYC 一旦落地，模型调用链路必须记录客户身份，托管、转售与二次分发的模式都要重做合规路径。立法窗口是 2027 年上半年，在此之前真正能准备的是审计能力与停机机制，等到条文落地再补会来不及。</p></div>
+  <div class="blk"><span class="blk-k">来源</span><p>Microsoft 官方博客 · <a href="https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait">blogs.microsoft.com</a>；机器之心 · <a href="https://www.jiqizhixin.com/articles/2026-12-09-14">www.jiqizhixin.com</a></p></div>
+</article>
+
+<footer class="colophon"><span>整理：Leion</span><span>· 2026-12-10 11:25 GMT+8</span></footer>
+
+</div>
+</body>
+</html>

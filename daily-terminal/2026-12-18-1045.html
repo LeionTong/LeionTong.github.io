@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEION · DAILY TERMINAL · NO.84 · 2026-12-18</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header class="masthead">
+  <div class="mh-top">
+    <b>LEION · DAILY TERMINAL</b>
+    <span>NO.84 · 2026-12-18 · 10:45 GMT+8</span>
+  </div>
+  <h1>本周具身侧新增边缘导航模型与二比特量化，桌面端出现九百行操作回路</h1>
+  <p class="mh-sub">本期六项：英伟达 2.6B 边缘导航视觉动作模型、π₀ 架构的简化复现、从视频学多尺度动作与二比特漂移感知量化四套具身模型，外加一台 3D 打印开源人形和一个能驱动桌面、浏览器与机械臂的九百行操作回路。</p>
+  <div class="spec-strip">
+    <div class="spec-cell"><span class="spec-k">入选</span><span class="spec-v">6 项</span></div>
+    <div class="spec-cell"><span class="spec-k">扇区</span><span class="spec-v">桌面机器人 · 具身</span></div>
+    <div class="spec-cell"><span class="spec-k">许可</span><span class="spec-v">MIT 2 · Apache-2.0 1 · 未标注 3</span></div>
+    <div class="spec-cell"><span class="spec-k">采集</span><span class="spec-v">GitHub 全站实测</span></div>
+  </div>
+</header>
+
+<div class="lede">
+  <span class="tag">本期主线</span>
+  <p>具身这一侧本周的增量集中在模型压缩与训练数据上。英伟达把导航视觉动作模型压到可以在边缘跑的规模，两套新工作分别解决会动的视频怎么当动作标签、以及二比特权重的策略在闭环里怎么不掉点；π₀ 的第三方复现则把那套架构拆成可读的 PyTorch。它们共同的取向是让视觉动作模型更容易在有限算力和有限数据下端到真机。</p>
+  <p>桌面机器人扇区这次只捞到一个新条目 NanoSkydive，用约九百行代码把看屏幕、点鼠标和驱动机械臂收进同一个回路；智能屏显示扇区两次检索均无符合去重与时间门槛的新条目，本期不填充。两台硬件项目都还停在科研与教育定位，商业化的门槛在整机一致性与规模交付。</p>
+</div>
+
+<div class="entry">
+  <span class="entry-no">01</span>
+  <div class="e-head">
+    <h2 class="e-name">NanoSkydive <span>TianyuCodings/NanoSkydive</span></h2>
+    <div class="e-meta">
+      <span class="tag star">★ 143</span>
+      <span class="tag">桌面机器人</span>
+      <span class="tag">部署：源码</span>
+      <span class="tag up">商业化：弱</span>
+      <span class="tag">MIT</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>约九百行核心 Python，把看屏幕、点鼠标的操作回路同时驱动 macOS 桌面、浏览器页面和 MuJoCo 里的机械臂。</p>
+  <p class="e-line"><b>亮点</b>一个观测加动作的小类就是一套环境，换桌面、无头浏览器、MuJoCo 或自建世界都不用改主循环；两个现成视觉模型挂在同一条 OpenAI 兼容流式接口后面，首个动作约 1 至 1.5 秒，每次真实应用请求约 0.01 至 0.02 美元；同一份代码在 macOS 与 Linux 都能跑，Linux 侧用私有 Xvfb 显示隔离，不碰日常桌面。</p>
+  <p class="e-line"><b>商业化</b>代码短、MIT、无训练成本，适合当作桌面操作与机器人遥操作的集成起点；本身是软件回路，没有硬件绑定，授权空间有限。</p>
+  <div class="risk"><b>风险与坑</b>默认模型走云端按次计费，离线场景要自备模型；macOS 端需要屏幕录制与辅助功能权限；四枚未关议题之外，项目从创建到首个 release 只隔几天，长期维护尚未验证。</div>
+  <p class="e-line"><b>版本</b>v0.1.0（2026-12-15）· 最近推送 2026-12-15 · 创建 2026-12-15</p>
+</div>
+
+<div class="entry">
+  <span class="entry-no">02</span>
+  <div class="e-head">
+    <h2 class="e-name">Alpamayo 2 Edge Robotics <span>NVlabs/alpamayo2-edge-robotics</span></h2>
+    <div class="e-meta">
+      <span class="tag star">★ 34</span>
+      <span class="tag">具身</span>
+      <span class="tag">部署：源码</span>
+      <span class="tag up">商业化：中</span>
+      <span class="tag">Apache-2.0</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>英伟达面向室内外具身导航的 26 亿参数视觉动作模型， backbone 24 亿加动作专家 0.2 亿，走边缘部署。</p>
+  <p class="e-line"><b>亮点</b>在 Cosmos 3 Edge 的 Alpamayo 2 Edge 上继续训练，混用真实与合成导航数据，把原本面向乘用车的模型扩到更多本体；相机配置、动力学与导航任务做成可复用底座，权重放 Hugging Face，模型卡与推理脚本同仓；依赖 torchvision 0.23 与 Transformers 5.17。</p>
+  <p class="e-line"><b>商业化</b>Apache-2.0 允许闭源集成，做导航模组的厂家可以直接拿预训练权重接自己的本体，授权口径清晰，是本期商用条件最干净的一项。</p>
+  <div class="risk"><b>风险与坑</b>创建半个月、仅一枚未关议题，社区验证还早；边缘运行对 PyTorch 与显存版本有硬要求，真机迁移要自备标定数据；无正式 release，依赖 Hugging Face 权重可访问。</div>
+  <p class="e-line"><b>版本</b>无 release · 最近推送 2026-12-18 · 创建 2026-12-03</p>
+</div>
+
+<div class="entry">
+  <span class="entry-no">03</span>
+  <div class="e-head">
+    <h2 class="e-name">pi-zero-pytorch <span>lucidrains/pi-zero-pytorch</span></h2>
+    <div class="e-meta">
+      <span class="tag star">★ 589</span>
+      <span class="tag">具身</span>
+      <span class="tag">部署：源码</span>
+      <span class="tag up">商业化：弱</span>
+      <span class="tag">MIT</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>Physical Intelligence 那套 π₀ 机器人基础模型架构的第三方 PyTorch 简化复现。</p>
+  <p class="e-line"><b>亮点</b>把 π₀ 拆成 Transfusion 的简化版加 Flow Matching，参数分离借鉴 mmDIT 的联合注意力，底座用 PaliGemma 2B；支持 Flex Attention 混合自回归与双向注意力，pip 装上几行就能建模型；官方 openpi 已经放出，这个仓更偏向读懂架构而非生产部署。</p>
+  <p class="e-line"><b>商业化</b>MIT 许可，价值在研究复现与教学，架构可自由借鉴，但无预训练权重与真机管线，直接商用要补的工作量大。</p>
+  <div class="risk"><b>风险与坑</b>这是个人复现而非官方实现，行为与原版可能有出入；最近推送 2026-12-17，但最新 release 还停在 2026-01-22，版本节奏与代码进度脱节；四枚未关议题。</div>
+  <p class="e-line"><b>版本</b>0.5.9（2026-01-22）· 最近推送 2026-12-17 · 创建 2024-03-04</p>
+</div>
+
+<div class="entry">
+  <span class="entry-no">04</span>
+  <div class="e-head">
+    <h2 class="e-name">MiDiVLA <span>Weiyu0726/MiDiVLA</span></h2>
+    <div class="e-meta">
+      <span class="tag star">★ 29</span>
+      <span class="tag">具身</span>
+      <span class="tag">部署：源码</span>
+      <span class="tag up">商业化：弱</span>
+      <span class="tag warn">许可未标注</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>从互联网视频学多尺度解耦潜动作，用来预训练视觉动作策略，把两帧视频转成九个粗粒度动作 token。</p>
+  <p class="e-line"><b>亮点</b>两组扰动实验指出动作跨越多个尺度，选第一尺度当动作瓶颈；配套动作分词器既能吃视频帧也能导出动作标签，预训练脚本按尺度分档跑，SimplerEnv 评测脚本同仓，走的是不靠机器人数据也能冷启动的路子。</p>
+  <p class="e-line"><b>商业化</b>方向对数据成本高的团队有吸引力，但仓库没有根目录 LICENSE，API 与文件都没有识别到许可，商用前必须先向作者确认授权。</p>
+  <div class="risk"><b>风险与坑</b>许可缺位是第一道坎，第三方通知单独放在 THIRD_PARTY_NOTICES.md，上游许可要单独核对；两枚未关议题、无 release，从视频学到的动作标签能否迁移到具体本体尚无真机证据。</div>
+  <p class="e-line"><b>版本</b>无 release · 最近推送 2026-12-11 · 创建 2026-12-08</p>
+</div>
+
+<div class="entry">
+  <span class="entry-no">05</span>
+  <div class="e-head">
+    <h2 class="e-name">LoopQ <span>deep-efficiency-ntu/LoopQ</span></h2>
+    <div class="e-meta">
+      <span class="tag star">★ 26</span>
+      <span class="tag">具身</span>
+      <span class="tag">部署：源码</span>
+      <span class="tag up">商业化：弱</span>
+      <span class="tag warn">许可未标注</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>面向视觉动作模型的漂移感知二比特量化，校准跟着量化后的闭环策略走，微调跟着动作头实际读到的东西走。</p>
+  <p class="e-line"><b>亮点</b>用格形编码二比特格式加闭环校准与读出对齐微调，π₀.₅ 在 LIBERO-Plus 上二比特跑到 74.9%，全精度是 76.5%；GR00T N1.7 二比特 60.4% 对全精度 61.8%；二比特权重加八比特激活的模型 1.58 GB、单步 74.6 毫秒，量化检查点直接放 Hugging Face。</p>
+  <p class="e-line"><b>商业化</b>把策略压到一点几个 GB 对端侧部署有实际意义，但仓库无 LICENSE，API 未识别到许可，商用要先解决授权问题。</p>
+  <div class="risk"><b>风险与坑</b>许可缺位；指标全部来自仿真基准与单条机械臂展示，跨本体与真机闭环的稳定性没有公开数据；零未关议题、无 release，创建一个多月，社区复现还很少。</div>
+  <p class="e-line"><b>版本</b>无 release · 最近推送 2026-11-26 · 创建 2026-11-23</p>
+</div>
+
+<div class="entry">
+  <span class="entry-no">06</span>
+  <div class="e-head">
+    <h2 class="e-name">Poppy Humanoid <span>poppy-project/poppy-humanoid</span></h2>
+    <div class="e-meta">
+      <span class="tag star">★ 1118</span>
+      <span class="tag">具身</span>
+      <span class="tag">部署：源码</span>
+      <span class="tag up">商业化：弱</span>
+      <span class="tag warn">许可未标注</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>面向科研与教学的开源 3D 打印人形机器人，模块化结构便于拆装和改造实验。</p>
+  <p class="e-line"><b>亮点</b>项目从 2015 年延续至今，是教育与研究里少见的长期在线人形平台，机体按模块拆分，实验者可以换关节、传感器和控制算法；本期检索时最近一次推送在 2026-12-03，多年后仍在维护。</p>
+  <p class="e-line"><b>商业化</b>定位明确在科研教育，整机可打印降低了门槛，但仓库 API 未识别到标准 LICENSE，商用与套件转售前要逐个核对其图纸与代码的实际许可。</p>
+  <div class="risk"><b>风险与坑</b>最新 release 停在 2020 年，版本标记与代码进度脱节；许可信息在 API 侧缺失，图纸与软件的授权口径要查仓库正文；3D 打印件的一致性依赖打印与装配工艺，适合实验室自建，规模化交付难。</div>
+  <p class="e-line"><b>版本</b>3.0.0（2020-11-03）· 最近推送 2026-12-03 · 创建 2015-01-09</p>
+</div>
+
+<div class="tail">
+  <h2>本期取舍</h2>
+  <p>四项具身模型指向同一个方向：让视觉动作策略在有限算力和有限数据下可用。<b>Alpamayo 2 Edge</b> 是本期唯一许可清晰的预训练导航模型，闭源集成的门槛最低；<b>LoopQ</b> 把权重压到二比特、模型缩到 1.58 GB，解决了端侧放不下的问题；<b>MiDiVLA</b> 试图用视频补数据；<b>pi-zero-pytorch</b> 则把架构拆给人读。后两项与 <b>Poppy Humanoid</b> 都缺标准许可标注，商用前需要先核对授权。</p>
+  <p>把这六项放在一起看，硬件整机与软件模型这次是分开的两个极端：Poppy Humanoid 有可打印实体但停在科研定位，另外几项算法新、上线快，却没有真机一致性与规模交付的支撑。真正能落地的组合，仍要看模型能力能否接上可稳定交付的硬件。</p>
+</div>
+
+<footer>
+  <span>整理：Leion</span>
+  <span>2026-12-18 10:45 GMT+8</span>
+</footer>
+
+</div>
+</body>
+</html>

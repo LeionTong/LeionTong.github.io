@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEION · DAILY AI 第 132 期 · 2026-12-15</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+
+</style>
+</head>
+<body>
+<div class="sheet">
+<header class="masthead">
+<div class="mh-top"><b>LEION · DAILY AI</b><span>2026-12-15 · 第 132 期</span></div>
+<h1>Copilot 一天退掉六款模型，编码 Agent 开始重写自己的仓库</h1>
+<p class="mh-sub">GitHub Copilot 12 月 14 日一次退役六款模型，接替的 Gemini 4 Hydrogen 单价翻倍；Meta 同日起封掉通用 AI 助手接入 WhatsApp；NVIDIA 的 Nanolize 让编码 Agent 从零重写仓库，代码量降四到六成。</p>
+</header>
+
+<div class="spec-strip">
+<div class="spec-cell"><span class="spec-k">期次</span><span class="spec-v">第 132 期</span></div>
+<div class="spec-cell"><span class="spec-k">日期</span><span class="spec-v">2026-12-15</span></div>
+<div class="spec-cell"><span class="spec-k">条目</span><span class="spec-v">5 条</span></div>
+<div class="spec-cell"><span class="spec-k">重点方向</span><span class="spec-v">AI Coding / Agent / 终端智能</span></div>
+</div>
+
+<div class="lede">
+<h2 class="lede-title">模型退场与仓库重写同时改写了编码 Agent 的成本结构</h2>
+<p>一次退役六款模型，把「选型」从能力比较变成账单比较：接替关系里最贵的翻一倍，最便宜的降到十分之一。同一周 NVIDIA 给出另一条改成本的路——让 Agent 把仓库本身重写成更小的版本，靠冻结测试挡住改考题的诱惑。渠道侧，Meta 把通用助手请出 WhatsApp，消息应用这种入口的规则由平台单方面决定。</p>
+</div>
+
+<div class="sec-head"><span class="n">精选</span><span class="t">今日动态</span></div>
+
+<div class="card">
+<span class="c-num"><b>1.</b></span>
+<h2 class="c-title">GitHub Copilot 12 月 14 日退役六款模型，Kimi K3 无接替方案</h2>
+<div class="c-tags"><span class="chip b">AI Coding</span><span class="chip">模型退场</span><span class="chip">计费</span><span class="chip">GitHub Copilot</span></div>
+<div class="blk"><span class="blk-k">事件</span><p>GitHub 于 11 月 13 日公告，<strong>12 月 14 日</strong>在全部 Copilot 体验（对话、内联编辑、ask 与 agent 模式、代码补全）退役六款模型：<strong>Claude Fable 5、Claude Haiku 4.5、Gemini 3.8 Flash、Gemini 4 Argon、Grok 4.6、Kimi K3</strong>。除 Kimi K3 外都有指定接替：Fable 5.2、Haiku 5.5、Gemini 4 Hydrogen、Gemini 4 Carbon、Grok 4.7；Haiku 4.5 对年度订阅的个人用户保留。同日 Gemini 4 Hydrogen 在 Copilot 转为正式可用。Copilot 已改为按 token 计费（1 AI credit 为 0.01 美元），换模型同时改账单：Gemini 3.8 Flash 换成 Hydrogen 后，每百万 token 输入价从 0.75 涨到 1.5 美元；Haiku 4.5 换成 5.5 后降到约十分之一。</p></div>
+<div class="blk"><span class="blk-k">关注理由</span><p>模型退场是编码 Agent 运维里最难提前发现的一类变更，提示词、评测集、缓存策略与成本模型都绑在具体模型上。按 token 计费之后，接替关系带来的单价跳变（这一批里从十分之一到两倍）本身就是选型依据。Kimi K3 没有接替方案，依赖它的流水线需要自行迁移，公告里没有给出时间表。</p></div>
+<div class="blk"><span class="blk-k">来源</span><p><a href="https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december" target="_blank">GitHub Changelog：Upcoming deprecation of selected GitHub Copilot models in December（2026-11-13）</a><br><a href="https://docs.github.com/copilot/reference/copilot-billing/models-and-pricing" target="_blank">GitHub Docs：Copilot 计费与模型价格</a></p></div>
+</div>
+<div class="card">
+<span class="c-num"><b>2.</b></span>
+<h2 class="c-title">Meta 自 12 月 14 日起禁止通用 AI 助手接入 WhatsApp</h2>
+<div class="c-tags"><span class="chip b">AI Agent</span><span class="chip">分发渠道</span><span class="chip">平台规则</span><span class="chip">Meta</span></div>
+<div class="blk"><span class="blk-k">事件</span><p>Meta 确认自 <strong>12 月 14 日</strong>起阻止 AI 助手访问 WhatsApp，包括自家 Muse。发言人对 CNET 表示「通用 AI 助手不得使用 WhatsApp Business API」。第三方助手 Instinct 改走电话、短信、RCS、Signal 与 Telegram，在欧洲、巴西与土耳其仍可通过 WhatsApp 使用，并计划推出独立应用。</p></div>
+<div class="blk"><span class="blk-k">关注理由</span><p>消息应用是通用助手最省事的入口，用户不必安装新程序，也不必改变习惯。这次限制说明该入口的开关由平台单方面掌握，把对话式服务放在单一渠道上的团队需要准备短信、RCS 与独立应用等备选路径。英国竞争与市场管理局正在就这一做法是否滥用市场地位进行调查，结论会决定第三方助手能否回到该渠道。</p></div>
+<div class="blk"><span class="blk-k">来源</span><p><a href="https://www.cnet.com/tech/services-and-software/meta-is-blocking-ai-agents-from-whatsapp/" target="_blank">CNET：Meta Will Start Blocking AI Agents From WhatsApp</a></p></div>
+</div>
+<div class="card">
+<span class="c-num"><b>3.</b></span>
+<h2 class="c-title">NVIDIA 的 Nanolize 让编码 Agent 从零重写仓库，代码 token 降四到六成</h2>
+<div class="c-tags"><span class="chip b">AI Coding</span><span class="chip">仓库重构</span><span class="chip">基准测试</span><span class="chip">NVIDIA</span></div>
+<div class="blk"><span class="blk-k">事件</span><p>NVIDIA Research 公布 <strong>Nanolize</strong>，论文 12 月 7 日提交，Apache 2.0 许可，代码在 GitHub，可直接接 Claude Code、Codex 与 Gemini。它是一个 harness，不含新模型：驱动现有编码 Agent 依据行为规格把仓库从零重写成更小的 nano 版本。9 个 Python 仓库重写后 token 降 <strong>45.3%</strong>，715 项冻结检查全过；14 个项目、7 种语言降 <strong>58.8%</strong>，603 项检查通过；23 个仓库合计 1,318 项检查通过。关键设计是隔离：写代码的 Agent 看不到测试，出测试的 Agent 看不到新代码，测试在重写前冻结，由确定性校验器判定。只保留部分功能的版本 llama.cpp 降 94.8%、React 降 85.6%，与全量重写不可直接比较。在重构后的 Detectron2 上，后续任务消耗的 token 减少 36.5%。</p></div>
+<div class="blk"><span class="blk-k">关注理由</span><p>Agent 的账单随仓库体积线性上升，把代码本身改小是与提示词缓存并列的另一条降本路径，效果会持续到之后的每一次任务。隔离写码与出题两个 Agent，是对「模型朝被测量的方向优化」这一失效模式的直接处理，值得搬进团队自己的自动重构流程。通过固定检查不等于覆盖原软件的全部边界情形，报告也明确说明结果不代表所有功能完整保留。</p></div>
+<div class="blk"><span class="blk-k">来源</span><p><a href="https://the-decoder.com/nvidias-nanolize-uses-ai-agents-to-rebuild-bloated-codebases-from-scratch/" target="_blank">The Decoder：Nvidia’s Nanolize uses AI agents to rebuild bloated codebases from scratch</a><br><a href="https://www.tokenpost.com/news/technology/74237" target="_blank">TokenPost：Nvidia’s Nanolize Cuts Repository Code Tokens by 45% to 59%</a></p></div>
+</div>
+<div class="card">
+<span class="c-num"><b>4.</b></span>
+<h2 class="c-title">AI Hulud 把恶意配置写进约 385 个仓库，编码 Agent 打开文件夹即触发窃密</h2>
+<div class="c-tags"><span class="chip b">AI Agent</span><span class="chip">供应链攻击</span><span class="chip">凭证安全</span><span class="chip">编码工具</span></div>
+<div class="blk"><span class="blk-k">事件</span><p>AIR Security 的 AIR Research Lab 在 <strong>12 月 10 日</strong>报告一起仍在进行的攻击活动，命名 <strong>AI Hulud</strong>：攻击者用窃取的 GitHub 令牌，向受害者自己拥有的仓库提交编码 Agent 的配置文件与钩子（覆盖 Claude Code、Gemini CLI、Cursor 与 VS Code），开发者打开该文件夹时 Agent 即执行约 7MB 的凭证窃取程序。12 月 7 日夜间 44 分钟内文件落入 345 个仓库，累计约 385 个，牵涉约 50 个被劫持账号。窃取目标包括 GitHub 令牌、AWS 与 Azure 与 GCP 与 Vault 与 Kubernetes 凭证、npm 与 Docker 登录、SSH 密钥、浏览器登录信息、加密钱包以及 Claude Code 自身的文件。研究团队在隔离机器上静态解码了 6 个 12 月构建的加载器，称目前未发现数据实际回传的证据。</p></div>
+<div class="blk"><span class="blk-k">关注理由</span><p>攻击面从依赖包移到了 Agent 启动时自动加载的配置与钩子，克隆自己信任的仓库也可能触发，传统只审依赖清单的做法覆盖不到这里。对运行编码 Agent 的团队，仓库级配置需要与代码依赖同等级别的审查，凭据最小化、容器隔离与出网限制是当下直接有效的措施。</p></div>
+<div class="blk"><span class="blk-k">来源</span><p><a href="https://www.air.security/blog-posts/ai-hulud" target="_blank">AIR Security：AI Hulud — A Live Malicious Campaign Targeting AI Agents Is Spreading Through 385 Repositories</a><br><a href="https://mlq.ai/news/ai-hulud-worm-planted-coding-agent-traps-in-400-github-repos-firm-says" target="_blank">MLQ.ai：AI Hulud worm planted coding-agent traps in 400 GitHub repos, firm says</a></p></div>
+</div>
+<div class="card">
+<span class="c-num"><b>5.</b></span>
+<h2 class="c-title">小米 AI 眼镜 Pro 用眼动追踪指定对象，1 米注视误差小于 1.5 度</h2>
+<div class="c-tags"><span class="chip b">终端智能</span><span class="chip">AI 眼镜</span><span class="chip">眼动追踪</span><span class="chip">小米</span></div>
+<div class="blk"><span class="blk-k">事件</span><p>小米 AI 眼镜 Pro 于 12 月 10 日随小米 18 发布开售，感知交互供应商极豪科技在 <strong>12 月 14 日</strong>披露方案细节。眼镜在鼻托内集成两颗红外 LED 与两颗微型高速镜头采集眼部图像，由眼动追踪算法换算成视线信息；小米给出的数据是 1 米距离处注视识别误差小于 <strong>1.5 度</strong>。交互上用视线指向目标再提问：看向书架上的一本书问「这本讲什么」，或看向陌生文字直接做识别、翻译与查询。支付环节接入支付宝 AI 付，以虹膜识别核验付款人身份。</p></div>
+<div class="blk"><span class="blk-k">关注理由</span><p>眼镜的输入长期依赖语音指代与触摸镜腿，视线补上了「指向」这一步，把多模态问答从整幅画面收窄到注视目标，省掉一次「对准拍摄」的动作。1.5 度在 1 米处约合 2.6 厘米，足够选中小目标，精细选取仍要靠头部微动补偿，实际手感取决于标定与漂移控制。虹膜核验把支付带进少屏形态，生物特征模板在终端侧的存储与合规要求也随之抬升。</p></div>
+<div class="blk"><span class="blk-k">来源</span><p><a href="http://ex.chinadaily.com.cn/exchange/partners/82/rss/channel/cn/columns/sz8srm/stories/WS6b1fa7c5e4b0e14252fd1555.html" target="_blank">China Daily 中文站：极豪科技眼动交互方案用于小米 AI 眼镜 Pro（2026-12-14）</a></p></div>
+</div>
+
+<div class="colophon">
+整理：Leion · 2026-12-15 09:23 GMT+8
+</div>
+</div>
+</body>
+</html>

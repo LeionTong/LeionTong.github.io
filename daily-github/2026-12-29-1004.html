@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEION · DAILY GITHUB NO.89 — 2026-12-29</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="masthead">
+    <div class="mh-top"><b>LEION · DAILY GITHUB</b><span>NO.89 · 2026-12-29 · 1004 GMT+8</span></div>
+    <h1>语音终端竞争转向旧设备刷机与实时语音运行时</h1>
+    <p class="mh-sub">小智 ESP32 用一套固件覆盖七种芯片平台，Qwen 音频智能体在工具调用期间保持对话，TECHO5 把二手 Echo 刷成 Home Assistant 语音卫星，Bolna 按分钟卖电话语音智能体，Izwi 把整套语音能力装进客户机房。</p>
+    <div class="spec-strip">
+      <div class="spec-cell"><span class="spec-k">ISSUE</span><span class="spec-v">NO.89</span></div>
+      <div class="spec-cell"><span class="spec-k">DATE</span><span class="spec-v">2026-12-29</span></div>
+      <div class="spec-cell"><span class="spec-k">WEEKDAY</span><span class="spec-v">周二 Tuesday</span></div>
+      <div class="spec-cell"><span class="spec-k">PICKS</span><span class="spec-v">5 项 · 主流 2 / 小众 3</span></div>
+      <div class="spec-cell"><span class="spec-k">SOURCES</span><span class="spec-v">GitHub Trending+Search · HN · 官网定价页实测</span></div>
+    </div>
+  </header>
+
+  <section class="entry">
+    <div class="e-head">
+      <div class="entry-no">01</div>
+      <div class="e-title">
+        <div class="e-name">小智 XiaoZhi （78/xiaozhi-esp32）</div>
+        <div class="e-meta">⭐ 35,282（近 30 天 未获取到） · C++ · MIT · 最近提交 2026-12-28</div>
+        <div class="e-tags"><span class="tag hl">主流</span><span class="tag">语音终端</span><span class="tag">固件与协议</span><span class="tag">v2.6.1</span></div>
+      </div>
+    </div>
+    <div class="e-line"><b>一句话定位</b>ESP32 家族的语音终端参考实现与设备云端通信协议，离线唤醒、回声消除、Opus 编码留在设备侧，语音理解与大模型在云侧。</div>
+    <div class="e-line"><b>解决什么痛点</b>做桌面陪伴、AI 玩具、家电语音模组的团队，从零写唤醒词、AEC、断线重连、蓝牙配网与 OTA，通常要三四个月。</div>
+    <div class="e-line"><b>谁会付钱·怎么收费</b>硬件厂买的是整机上市时间；官方云 xiaozhi.me 提供控制台、声纹、声音复刻、知识库与 MCP 接入点，官方没有公布价目，测试服务器目前免费；不想用官方云可接自建服务端。</div>
+    <div class="e-line"><b>规模化判断</b>ESP32、C3、C5、C6、S3、S31、P4 七种芯片平台加 41 种界面语言，同一套固件换板子即出货，方案商按机型复制。</div>
+    <div class="e-line"><b>边际成本</b><span class="chip low">低</span>固件与云侧协议是复制件，新增客户的成本落在推理与音色训练。</div>
+    <div class="e-line"><b>快速验证</b><pre>idf.py set-target esp32s3 &amp;&amp; idf.py build flash monitor</pre>需 ESP-IDF 6.0.1 以上与一块 S3 板；只想先看效果，去 docs.xiaozhi.me 按板子下预编译固件刷入。</div>
+    <div class="e-line risk"><b>风险与坑</b>730 个未关 issue；官方控制台的「开源版」接入协议限个人学习、不得用于售卖整机，商用要谈正式版或自建服务端；固件默认连官方云，数据出境与合规要自己交代。</div>
+    <div class="scores">
+      <div class="sc"><span class="sc-k">商业化清晰度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">场景可规模化</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">边际成本优势</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">验证迭代速度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">项目成熟度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+    </div>
+    <div class="wsum">加权总分 <b>4.85</b> / 5</div>
+  </section>
+
+  <section class="entry">
+    <div class="e-head">
+      <div class="entry-no">02</div>
+      <div class="e-title">
+        <div class="e-name">Qwen 音频智能体 （QwenAudio/qwen-audio-agent）</div>
+        <div class="e-meta">⭐ 3,455（近 30 天 未获取到） · JavaScript · Apache-2.0 · 最近提交 2026-12-28</div>
+        <div class="e-tags"><span class="tag hl">主流</span><span class="tag">实时语音运行时</span><span class="tag">v2.3.0</span><span class="tag">工具调用</span></div>
+      </div>
+    </div>
+    <div class="e-line"><b>一句话定位</b>实时语音运行时，语音前端与后端智能体拆成两条连接，工具调用与长任务期间对话不断。</div>
+    <div class="e-line"><b>解决什么痛点</b>一问一答的语音助手在查资料、跑工具的那几十秒里变哑巴，要维持在场感得自己写插话、打断与任务播报。</div>
+    <div class="e-line"><b>谁会付钱·怎么收费</b>默认路径接阿里云百炼实时语音，按音频与 token 计费，README 要求先配 DashScope Key；前端还支持豆包 Seed、GPT Live、Gemini Live，可按模型议价。</div>
+    <div class="e-line"><b>规模化判断</b>examples 覆盖客服、智能座舱四音区、数字人、音乐助手，同一运行时换场景只换配置与提示词。</div>
+    <div class="e-line"><b>边际成本</b><span class="chip low">低</span>运行时是进程，成本跟着模型调用量走，不随客户数线性增加人力。</div>
+    <div class="e-line"><b>快速验证</b><pre>npm install -g qwen-audio-agent &amp;&amp; qwenaudio config &amp;&amp; qwenaudio</pre>填上 DashScope Key 后直接在终端里说话，不必先写代码。</div>
+    <div class="e-line risk"><b>风险与坑</b>默认强绑百炼；编排层抽象多（ACP、A2A、Gateway 三套），接自有后端要改代码；7 月才开源，issue 只有 37 个但文档随版本变动快。</div>
+    <div class="scores">
+      <div class="sc"><span class="sc-k">商业化清晰度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">场景可规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">边际成本优势</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">验证迭代速度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">项目成熟度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+    </div>
+    <div class="wsum">加权总分 <b>4.50</b> / 5</div>
+  </section>
+
+  <section class="entry">
+    <div class="e-head">
+      <div class="entry-no">03</div>
+      <div class="e-title">
+        <div class="e-name">TECHO5 （HuskerMinion/techo5）</div>
+        <div class="e-meta">⭐ 2,433（近 30 天 +558，截至 12 月 20 日第三方统计） · Go · MIT · 最近提交 2026-12-29</div>
+        <div class="e-tags"><span class="tag">小众</span><span class="tag">旧设备复用</span><span class="tag">语音卫星</span><span class="tag">v1.6.90</span></div>
+      </div>
+    </div>
+    <div class="e-line"><b>一句话定位</b>把 Echo Show 5/8、Echo Spot、Echo Dot 等 15 款亚马逊设备刷成 Alpine Linux 加一个 Go 守护进程，变成带屏的 Home Assistant 语音卫星。</div>
+    <div class="e-line"><b>解决什么痛点</b>二手 Echo 屏的麦克风阵列与喇叭现成，却锁在 Alexa 云里；新买一台带屏语音中控要 80 至 150 美元。</div>
+    <div class="e-line"><b>谁会付钱·怎么收费</b>二手设备翻新商与酒店、养老客控方案商按整机预装出货；项目自身只有捐赠入口，没有付费产品。</div>
+    <div class="e-line"><b>规模化判断</b>15 款机型共用一套镜像，签名 OTA 从 Home Assistant 的更新卡推送，A/B 双槽失败自动回退。</div>
+    <div class="e-line"><b>边际成本</b><span class="chip low">低</span>刷机是镜像复制，成本落在机型适配与售后。</div>
+    <div class="e-line"><b>快速验证</b><pre>git clone https://github.com/HuskerMinion/techo5 &amp;&amp; cd techo5 &amp;&amp; less docs/show-quick-start.md</pre>照文档用 adb 连设备刷入镜像，重启后屏幕直接出配网页。</div>
+    <div class="e-line risk"><b>风险与坑</b>刷机要解锁，砖了不好恢复；Echo Pop 部分批次装不上；屏幕语言与唤醒词本地化还在补；回声消除依赖原厂固件能力，不是所有机型效果一致。</div>
+    <div class="scores">
+      <div class="sc"><span class="sc-k">商业化清晰度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">场景可规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">边际成本优势</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">验证迭代速度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3 / 5</span></div>
+      <div class="sc"><span class="sc-k">项目成熟度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+    </div>
+    <div class="wsum">加权总分 <b>3.85</b> / 5</div>
+  </section>
+
+  <section class="entry">
+    <div class="e-head">
+      <div class="entry-no">04</div>
+      <div class="e-title">
+        <div class="e-name">Bolna （bolna-ai/bolna）</div>
+        <div class="e-meta">⭐ 873（近 30 天 未获取到） · Python · MIT · 最近提交 2026-12-28</div>
+        <div class="e-tags"><span class="tag">小众</span><span class="tag">电话语音智能体</span><span class="tag">自托管</span><span class="tag">按分钟计费</span></div>
+      </div>
+    </div>
+    <div class="e-line"><b>一句话定位</b>自托管的电话语音智能体平台，接 Twilio 或 Plivo 线路，一通电话里跑识别、大模型、合成与函数调用。</div>
+    <div class="e-line"><b>解决什么痛点</b>Vapi、Retell 按分钟抽成，每分钟五到十美分，外呼量一大，模型成本被平台费吃掉。</div>
+    <div class="e-line"><b>谁会付钱·怎么收费</b>官方云按分钟卖，起步 3.68 卢比（4 美分）每分钟，注册送 5 美元额度，Pilot 包 300 与 500 美元，企业按承诺量谈到 1.5 卢比；自托管免费，可自带模型 key。</div>
+    <div class="e-line"><b>规模化判断</b>印度多语言外呼、催收、预约、回访共用一套代码，Docker Compose 起服务，话术改配置不改代码。</div>
+    <div class="e-line"><b>边际成本</b><span class="chip mid">中</span>通话按分钟消耗模型与线路费，人力只在话术调优与线路排障。</div>
+    <div class="e-line"><b>快速验证</b><pre>docker compose up -d bolna-app twilio-app</pre>服务起来后进本地面板建 agent，填 Twilio 号码即可拨号。</div>
+    <div class="e-line risk"><b>风险与坑</b>289 个未关 issue，版本仍是 0.x；默认面向印度号码与印地语场景，换到国内要重配线路与录音合规；Twilio 账号与模型 key 全自备。</div>
+    <div class="scores">
+      <div class="sc"><span class="sc-k">商业化清晰度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">场景可规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">边际成本优势</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">验证迭代速度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3 / 5</span></div>
+      <div class="sc"><span class="sc-k">项目成熟度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3 / 5</span></div>
+    </div>
+    <div class="wsum">加权总分 <b>4.05</b> / 5</div>
+  </section>
+
+  <section class="entry">
+    <div class="e-head">
+      <div class="entry-no">05</div>
+      <div class="e-title">
+        <div class="e-name">Izwi （izwi-ai/izwi）</div>
+        <div class="e-meta">⭐ 519（近 30 天 未获取到） · Rust · Apache-2.0 · 最近提交 2026-12-26</div>
+        <div class="e-tags"><span class="tag">小众</span><span class="tag">私有化语音</span><span class="tag">OpenAI 兼容</span><span class="tag">v0.2.3</span></div>
+      </div>
+    </div>
+    <div class="e-line"><b>一句话定位</b>单机语音运行时，识别、合成、声纹分离、语音克隆与本地对话都在一台机器上，服务端说 OpenAI 接口。</div>
+    <div class="e-line"><b>解决什么痛点</b>把语音能力放进客户内网或边缘盒子时，云 API 过不了数据边界，自建又要拼三四个组件加一层网关。</div>
+    <div class="e-line"><b>谁会付钱·怎么收费</b>官网按私有化部署卖，付费试点、托管运维与大模型部署打包报价；社区版 Apache-2.0 免费下载，接口层另有多租户配额网关。</div>
+    <div class="e-line"><b>规模化判断</b>桌面应用、Docker Compose（CPU 与 CUDA 两套）、生产 overlay 三形态，一套装进客户机房或边缘盒子。</div>
+    <div class="e-line"><b>边际成本</b><span class="chip mid">中</span>部署与显卡资源随客户走，运维动作可标准化。</div>
+    <div class="e-line"><b>快速验证</b><pre>curl -LO https://github.com/izwi-ai/izwi/releases/latest/download/Izwi_amd64.AppImage &amp;&amp; chmod +x Izwi_*.AppImage &amp;&amp; ./Izwi_*.AppImage</pre>起来后本地 8080 端口就是 /v1，把 OpenAI SDK 的 base_url 改过去即可。</div>
+    <div class="e-line risk"><b>风险与坑</b>v0.2.x、519 颗星，生态薄；安装包未签名，会被系统拦一次；中文识别与合成的效果没有官方实测数据，要自己压测；企业单靠邮件谈，没有自助购买。</div>
+    <div class="scores">
+      <div class="sc"><span class="sc-k">商业化清晰度</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">场景可规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">边际成本优势</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">验证迭代速度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">项目成熟度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3 / 5</span></div>
+    </div>
+    <div class="wsum">加权总分 <b>4.20</b> / 5</div>
+  </section>
+
+  <div class="tail">
+    <h2><em>今日首选</em></h2>
+    <p><b>QwenAudio/qwen-audio-agent</b>。Apache-2.0 的运行时把语音从问答推到代办，工具跑着的时候对话不中断，这一层正是终端产品最难自己写的部分。接的是百炼按量计费，换模型只改配置，验证成本是一行 npm。</p>
+
+    <h2><em>组合观察</em></h2>
+    <p>语音终端的钱分成三处：固件与整机（小智、TECHO5）、实时语音运行时（Qwen 音频智能体、Izwi）、线路与通话（Bolna）。硬件侧开源已经标准化到刷镜像即出货，差异化退到云侧编排与旧设备复用；谁能把工具调用期间的对话续住，谁才有资格按分钟或按部署收费。</p>
+
+    <h2><em>暂不建议碰</em></h2>
+    <ol>
+      <li><b>jamiepine/voicebox</b>。63,978★，本机语音工作室，做克隆、听写与给智能体配音。产出流向内容制作而非终端交付，535 个未关 issue，仓库没说清权重与商用授权，本地跑要独显。</li>
+      <li><b>debpalash/VoiceStudio</b>。137,224★、AGPL-3.0，自称本地 ElevenLabs 替代。13 万星却只有 8 个未关 issue，讨论量与体量对不上；AGPL 对二次分发有传染性，克隆音色的合规边界也没交代。</li>
+    </ol>
+  </div>
+
+  <footer class="colophon">
+    <span>LEION · DAILY GITHUB · NO.89</span>
+    <span>2026-12-29 · 1004 GMT+8 · 数据来自 GitHub API 与 Trending 实测</span>
+  </footer>
+
+</div>
+</body>
+</html>

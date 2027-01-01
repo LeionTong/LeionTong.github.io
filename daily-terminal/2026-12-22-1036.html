@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEION · DAILY TERMINAL NO.86 · 2026-12-22</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header class="masthead">
+  <div class="mh-top">
+    <b>LEION · DAILY TERMINAL</b>
+    <span>NO.86 · 2026-12-22 · 10:36 GMT+8</span>
+  </div>
+  <h1>电子纸驱动板与墨屏浏览器同周推进，具身侧补上真机到仿真的回填与数据验收</h1>
+  <p class="mh-sub">本期六项：一块把旧阅读器裸屏接回 ESP32-S3 的驱动板、一个去掉全部转场动画的墨屏浏览器、一条工位重建到仿真再回真机的操作流程、一份十五项的机器人采集数据验收脚本，外加一个强化学习训练底座和一台十五美元的四轴桌臂。</p>
+  <div class="spec-strip">
+    <div class="spec-cell"><span class="spec-k">入选</span><span class="spec-v">6 项</span></div>
+    <div class="spec-cell"><span class="spec-k">扇区</span><span class="spec-v">桌面机器人 · 智能屏显示 · 具身</span></div>
+    <div class="spec-cell"><span class="spec-k">许可</span><span class="spec-v">Apache-2.0 3 · LGPL-3.0 1 · GPL-3.0 1 · MIT 1</span></div>
+    <div class="spec-cell"><span class="spec-k">采集</span><span class="spec-v">GitHub 全站实测</span></div>
+  </div>
+</header>
+
+<div class="lede">
+  <span class="tag">本期主线</span>
+  <p>显示这一头又回到拆机件上。EPDiy 的驱动板针对的是电子书阅读器拆下来的裸屏，二十到三十美元一片，配 ESP32-S3 和锂电充电、深睡电流做到微安级，硬件页把 gerber、BOM、贴片坐标和三维模型全放出。屏幕便宜、驱动板开源，剩下的软件还得自己写，于是配套的项目也一并公开：串口终端、MPD 看板、Immich 相框。另一头 EinkBro 走的是软件路线，把 Android 上的转场动画全部砍掉，用黑白图标和正文重排去适配墨水屏，F-Droid 有正式分发，许可为 GPL-3.0。</p>
+  <p>具身这一侧的三条都围着数据环节。RLinf 把仿真环境到真机部署收进一套命令行，Docker Hub 有预构建镜像，具身与智能体两种训练共用同一套 rollout；InSpatio-R2S2R 反过来做，先在仿真里重建工位、生成示范，再回真机验证任务，三条策略全部没用目标任务的示教数据；plumb 只管验收，十五项检查专抓看着完整、其实不能用的采集包。十五美元的四轴臂在这条链上做入门教具，ACT 策略在免费 GPU 上训练，笔记本 CPU 上 25 毫秒推理。</p>
+</div>
+
+<div class="entry">
+  <span class="entry-no">01</span>
+  <div class="e-head">
+    <h2 class="e-name">RLinf <span>RLinf/RLinf</span></h2>
+    <div class="e-meta">
+      <span class="tag star">★ 5834</span>
+      <span class="tag">具身</span>
+      <span class="tag">部署：容器</span>
+      <span class="tag up">商业化：中</span>
+      <span class="tag">Apache-2.0</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>面向具身与智能体的强化学习训练底座，仿真环境创建、策略训练到真机部署收在同一套命令行里，预构建镜像放在 Docker Hub。</p>
+  <p class="e-line"><b>亮点</b>装一个轻量启动器之后，<code>rlinf install embodied --env maniskill_libero</code> 建环境、<code>rlinf train maniskill_ppo_mlp</code> 起训练，多套运行时可以用 <code>--venv</code> 并排放在一起；具身与智能体两条线共用同一个 rollout 层，配套论文、中英文文档与在线手册齐全；v0.4 在 2026-10-20 发布。</p>
+  <p class="e-line"><b>商业化</b>落在训练设施这一层，企业内部训练机群与云上训练服务都可以直接架在上面；Apache-2.0 允许闭源改造后再分发，只要有声明就行。</p>
+  <div class="risk"><b>风险与坑</b>512 枚未关议题是本栏近期最多的一项，支持面靠社区自己接；release 与提交脱节，v0.4 之后两个月只有推送没有新版本，稳定性只能看主线；镜像与 GPU 驱动耦合，本地起训之前得先解决容器与 CUDA 匹配。</div>
+  <p class="e-line"><b>版本</b>v0.4（2026-10-20）· 最近推送 2026-12-21 · 创建 2025-08-14</p>
+</div>
+
+<div class="entry">
+  <span class="entry-no">02</span>
+  <div class="e-head">
+    <h2 class="e-name">EPDiy <span>vroland/epdiy</span></h2>
+    <div class="e-meta">
+      <span class="tag star">★ 2007</span>
+      <span class="tag">智能屏显示</span>
+      <span class="tag">部署：固件</span>
+      <span class="tag up">商业化：中</span>
+      <span class="tag warn">LGPL-3.0</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>ESP32-S3 的电子纸驱动板，直接点亮从旧阅读器上拆下来的裸屏，支持十六级灰阶，板载锂电充电与微安级深睡。</p>
+  <p class="e-line"><b>亮点</b>成品灰阶模块又贵又慢，这里走反方向：二十到三十美元的拆机屏配自制板子，V7 版给了三种屏连接器，硬件页把 gerber、BOM、贴片文件与三维模型按板型全列出；ESP-IDF 与 Arduino 两套驱动都在仓库里，示例含气象站与屏诊断；配套项目已经延伸到串口终端、MPD 看板与 Immich 相框；2.1.3 在 2026-08-01 发布，最近推送 2026-12-21。</p>
+  <p class="e-line"><b>商业化</b>板子本身可以小批量做成商品，也可以当作低功耗显示终端的底座；LGPL-3.0 只约束库本身的改动，自研的上层应用不必开源。</p>
+  <div class="risk"><b>风险与坑</b>屏连接器与适配板要自己焊，板厂打样之前得先确认屏的排线定义；用 Arduino IDE 时刷新速度明显掉档，缓存配置改不了；8 枚未关议题不多，但拆机屏的批次差异会直接变成调试成本；库改动要按 LGPL 回馈。</div>
+  <p class="e-line"><b>版本</b>2.1.3（2026-08-01）· 最近推送 2026-12-21 · 创建 2019-11-01</p>
+</div>
+
+<div class="entry">
+  <span class="entry-no">03</span>
+  <div class="e-head">
+    <h2 class="e-name">EinkBro <span>plateaukao/einkbro</span></h2>
+    <div class="e-meta">
+      <span class="tag star">★ 2104</span>
+      <span class="tag">智能屏显示</span>
+      <span class="tag">部署：源码</span>
+      <span class="tag up">商业化：弱</span>
+      <span class="tag warn">GPL-3.0</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>给墨水屏设备写的 Android 浏览器，去掉转场动画、改高对比黑白图标，正文重排与翻页控件都按单手阅读设计。</p>
+  <p class="e-line"><b>亮点</b>源自完全自由的 FOSS Browser，功能取舍全部围绕残影与刷新速度：分屏不必来回切应用，滚动区可按整屏推进，阅读时能临时提对比度；F-Droid 有正式分发，v16.7.1 在 2026-10-11 发布，最近推送 2026-12-20，说明主线仍在维护。</p>
+  <p class="e-line"><b>商业化</b>免费应用本身不挣钱，价值在预装与设备厂定制，一款墨水屏平板默认带一个能用的浏览器就是卖点；GPL-3.0 下派生产品要一并开源。</p>
+  <div class="risk"><b>风险与坑</b>渲染全靠系统 WebView，平板上的 WebView 一老就加载不动现代页面，升级又常被厂商锁死；GitHub 元数据是 NOASSERTION，正文 LICENSE.md 写明 GPL-3.0 或更新版本，商用前按 GPL 处理；22 枚未关议题，遇到渲染问题多半得自己改。</div>
+  <p class="e-line"><b>版本</b>v16.7.1（2026-10-11）· 最近推送 2026-12-20 · 创建 2020-04-05</p>
+</div>
+
+<div class="entry">
+  <span class="entry-no">04</span>
+  <div class="e-head">
+    <h2 class="e-name">InSpatio-R2S2R <span>inspatio/InSpatio-R2S2R</span></h2>
+    <div class="e-meta">
+      <span class="tag star">★ 352</span>
+      <span class="tag">具身</span>
+      <span class="tag">部署：源码</span>
+      <span class="tag up">商业化：中</span>
+      <span class="tag">Apache-2.0</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>真机工位重建到仿真、在仿真里造示范、再回真机部署的操作流程，三条策略在双臂 PiPER 上跑同一个取放任务。</p>
+  <p class="e-line"><b>亮点</b>三段都给出可执行代码：工位扫描重建、仿真示范生成、真机策略部署；验证用的三条策略分别是 π0.5、世界动作模型 INTACT 与一段写死的 Python 控制器，全都没用目标任务的示教数据；数据集在 HuggingFace 与 ModelScope 双挂，附技术报告与 arXiv 编号；创建 2026-12-14，次日仍在推送。</p>
+  <p class="e-line"><b>商业化</b>真机示教贵是操作类项目的成本大头，用仿真顶替是降本主线；集成商接新工位时可以拿它做冷启动，卖的是重建与调参服务。</p>
+  <div class="risk"><b>风险与坑</b>无 release，创建才八天，代码只在一个双臂工位上验证过；换工位、换物料就得整段重建，重建质量直接决定后面成效；作者挂的是公司项目页，长期维护看公司投入；示范全在仿真里生成，仿真与真机的物理差距仍要人工补。</div>
+  <p class="e-line"><b>版本</b>无 release · 最近推送 2026-12-15 · 创建 2026-12-14</p>
+</div>
+
+<div class="entry">
+  <span class="entry-no">05</span>
+  <div class="e-head">
+    <h2 class="e-name">PLUMB <span>leejy2006/plumb</span></h2>
+    <div class="e-meta">
+      <span class="tag star">★ 377</span>
+      <span class="tag">具身</span>
+      <span class="tag">部署：源码</span>
+      <span class="tag up">商业化：中</span>
+      <span class="tag">MIT</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>头戴采集、手持 UMI 与遥操作三类机器人采集包的交付验收脚本，十五项检查，只依赖 Python 标准库。</p>
+  <p class="e-line"><b>亮点</b>抓的都是可以自动判定的硬缺陷：四路视频里另外三路只是 cam0 的副本、时间戳按帧号除帧率算出来导致帧间隔呈多峰、手部文件为零字节、缺标定目录、起始时间与会话编号的日期对不上；仓库自带一个埋了九个 FAIL 的示例包，先看它能不能抓出来再决定用不用；输出可接 CI。</p>
+  <p class="e-line"><b>商业化</b>采集外包越来越多，第三方验收是可以单独收费的环节；MIT 无附加条件，嵌进内部流水线也方便。</p>
+  <div class="risk"><b>风险与坑</b>只判结构缺陷，画面内容与动作语义对不对它管不了；目录约定按作者自己的 egopack 布局，采购合同里得先对齐这套结构，否则脚本跑不动；创建 2026-12-06，无 release，作者单人维护。</div>
+  <p class="e-line"><b>版本</b>无 release · 最近推送 2026-12-06 · 创建 2026-12-06</p>
+</div>
+
+<div class="entry">
+  <span class="entry-no">06</span>
+  <div class="e-head">
+    <h2 class="e-name">cheap_arm_act <span>lamlilac123/cheap_arm_act</span></h2>
+    <div class="e-meta">
+      <span class="tag star">★ 23</span>
+      <span class="tag">桌面机器人</span>
+      <span class="tag">部署：固件</span>
+      <span class="tag up">商业化：中</span>
+      <span class="tag">Apache-2.0</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>十五美元以内的四自由度桌面臂，ACT 策略在免费 Kaggle GPU 上训练，ONNX 在普通笔记本 CPU 上约 25 毫秒推理，ROS 2 控制回路跑 25 Hz。</p>
+  <p class="e-line"><b>亮点</b>BOM 压在十五美元以内，接线图、装配步骤与 Makefile 全给，ESP32 侧走 ESP-IDF 加 FreeRTOS 收指令；训练到部署的路径完整，离线 CI 跑一组验收门，把「能复现」写成了仓库的一部分；创建 2026-12-16，五天后仍在推送。</p>
+  <p class="e-line"><b>商业化</b>整套图纸就是入门教具，VLA 教学、培训与展会演示可以整体打包；Apache-2.0 允许直接做套件销售。</p>
+  <div class="risk"><b>风险与坑</b>文档主体是越南语，读懂装配细节要翻译；四自由度限制了任务面，抓取姿态与工作空间都很窄；二十几枚星、单作者，长期维护未定；无 release，ACT 的示范采集仍需人手动做。</div>
+  <p class="e-line"><b>版本</b>无 release · 最近推送 2026-12-21 · 创建 2026-12-16</p>
+</div>
+
+<div class="tail">
+  <h2>本期取舍</h2>
+  <p>墨水屏这两条是同一件事的两端。<b>EPDiy</b> 把成本压到拆机屏加自制板，硬件与固件全开，代价是焊接与批次调试；<b>EinkBro</b> 不碰硬件，只把浏览器改到能看，受制于设备自带的 WebView。想自己做显示终端，前者是能拿的底座；想给存量墨水屏平板补一个能用的浏览器，后者是现成的。</p>
+  <p>具身的三条串成数据链。<b>RLinf</b> 是训练设施，规模和活跃度都最高，问题积压也最多；<b>InSpatio-R2S2R</b> 走仿真顶替示教，省的是采集钱，换的是重建工作量；<b>PLUMB</b> 只管验收，把「看起来能用」和「真的能用」之间的十五项差异变成可执行的检查。三者单独看都只是一段，接起来才是一条能压成本的流程。</p>
+</div>
+
+<footer>
+  <span>整理：Leion</span>
+  <span>2026-12-22 10:36 GMT+8</span>
+</footer>
+
+</div>
+</body>
+</html>

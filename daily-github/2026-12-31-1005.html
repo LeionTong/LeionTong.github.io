@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEION · DAILY GITHUB NO.91 — 2026-12-31</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="masthead">
+    <div class="mh-top"><b>LEION · DAILY GITHUB</b><span>NO.91 · 2026-12-31 · 10:05 GMT+8</span></div>
+    <h1>给智能体配齐沙箱、红队扫描与内核观测的开源工具</h1>
+    <p class="mh-sub">Anthropic 的 srt 用系统原生原语限制进程的文件与网络，NVIDIA garak 用 190 多个探针扫模型漏洞，Dormice 把 E2B 接口搬回自己机器且空闲不计费，Kernel 开源自家浏览器镜像，AgentSight 从内核看智能体的每个动作。</p>
+    <div class="spec-strip">
+      <div class="spec-cell"><span class="spec-k">ISSUE</span><span class="spec-v">NO.91</span></div>
+      <div class="spec-cell"><span class="spec-k">DATE</span><span class="spec-v">2026-12-31</span></div>
+      <div class="spec-cell"><span class="spec-k">WEEKDAY</span><span class="spec-v">周四 Thursday</span></div>
+      <div class="spec-cell"><span class="spec-k">PICKS</span><span class="spec-v">5 项 · 主流 2 / 小众 3</span></div>
+      <div class="spec-cell"><span class="spec-k">SOURCES</span><span class="spec-v">GitHub Trending+Search · HN · HelloGitHub</span></div>
+    </div>
+  </header>
+
+  <section class="entry">
+    <div class="e-head">
+      <div class="entry-no">01</div>
+      <div class="e-title">
+        <div class="e-name">srt 进程沙箱 （anthropics/sandbox-runtime）</div>
+        <div class="e-meta">⭐ 8,814（近 30 天 未获取到 · 本周 +1,075） · TypeScript · Apache-2.0 · 最近提交 2026-12-23</div>
+        <div class="e-tags"><span class="tag hl">主流</span><span class="tag">进程隔离</span><span class="tag">MCP 沙箱</span><span class="tag">v0.0.84</span></div>
+      </div>
+    </div>
+    <div class="e-line"><b>一句话定位</b>Anthropic 给 Claude Code 做的进程沙箱：macOS 走 sandbox-exec、Linux 走 bubblewrap，用操作系统自带的原语限制任意进程能读写的文件与能连的域名，不启容器。</div>
+    <div class="e-line"><b>解决什么痛点</b>agent 跑一条 bash 命令就可能读到 ~/.ssh 或把数据发出去；为每条命令起一个容器，镜像、启动速度与运维都要另建一层。</div>
+    <div class="e-line"><b>谁会付钱·怎么收费</b>买单的是自建 agent 平台的团队与企业 IT：要的是同样的隔离，不启容器就不必买按秒计费的云端沙箱，省下账单与运维人力。工具免费，Anthropic 的收钱位置在 Claude Code 企业部署。</div>
+    <div class="e-line"><b>规模化判断</b>一份 ~/.srt-settings.json 能套本地 MCP server、bash 命令和任意进程，macOS 与 Linux 两套原语由工具自己适配。</div>
+    <div class="e-line"><b>边际成本</b><span class="chip low">低</span>纯本地 CLI 与库，没有服务端要养。</div>
+    <div class="e-line"><b>快速验证</b><pre>npm install -g @anthropic-ai/sandbox-runtime &amp;&amp; srt "curl example.com"</pre>macOS 或 Linux 一条命令装好；Windows 上没有对应原语，这一项跑不动。</div>
+    <div class="e-line risk"><b>风险与坑</b>仓库自标 Beta research preview，v0.0.84，API 与配置格式会变；445 个未关 issue；Windows 不支持；网络限制走代理实现，绕过代理的连接拦不拦得住要自己压测。</div>
+    <div class="scores">
+      <div class="sc"><span class="sc-k">商业化清晰度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">场景可规模化</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">边际成本优势</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">验证迭代速度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">项目成熟度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3 / 5</span></div>
+    </div>
+    <div class="wsum">加权总分 <b>4.35</b> / 5</div>
+  </section>
+
+  <section class="entry">
+    <div class="e-head">
+      <div class="entry-no">02</div>
+      <div class="e-title">
+        <div class="e-name">garak 模型漏洞扫描 （NVIDIA/garak）</div>
+        <div class="e-meta">⭐ 13,794（近 30 天 未获取到 · 本周 +2,314） · Python · Apache-2.0 · 最近提交 2026-12-30</div>
+        <div class="e-tags"><span class="tag hl">主流</span><span class="tag">LLM 红队</span><span class="tag">190+ 探针</span><span class="tag">v0.18.0</span></div>
+      </div>
+    </div>
+    <div class="e-line"><b>一句话定位</b>把 nmap 那套做法搬到模型上：190 多个探针打幻觉、数据泄露、提示注入、越狱与毒性生成，既能打裸模型，也能打带工具和护栏的应用。</div>
+    <div class="e-line"><b>解决什么痛点</b>上线前做红队靠人工写提示词，一次几十条、测完就散；换模型或换护栏要重来，没有可比的基线。</div>
+    <div class="e-line"><b>谁会付钱·怎么收费</b>付钱的是要过合规审查的企业安全团队，省掉商用红队平台的年费与外部渗透报告。garak 免费、NVIDIA 维护，商业部分落在 NIM 与 AI Enterprise 的支持上。</div>
+    <div class="e-line"><b>规模化判断</b>190 多探针配几十种 generator：本地 Hugging Face、Ollama、llama.cpp，加上 OpenAI 兼容接口与主流框架，换被测对象只改一行配置。</div>
+    <div class="e-line"><b>边际成本</b><span class="chip low">低</span>扫描花的是买家自己的 GPU 或 API token。</div>
+    <div class="e-line"><b>快速验证</b><pre>python -m pip install -U garak &amp;&amp; garak --list_probes</pre>先挑几组探针接上自己的模型 key 跑，报告落成 jsonl 与 htm；全量 190 多个探针要跑很久。</div>
+    <div class="e-line risk"><b>风险与坑</b>766 个未关 issue；探针库对新模型与 agent 场景的覆盖要自己补，命中结果需人工复核；全量跑一次耗时长、烧 token。</div>
+    <div class="scores">
+      <div class="sc"><span class="sc-k">商业化清晰度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">场景可规模化</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">边际成本优势</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">验证迭代速度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">项目成熟度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+    </div>
+    <div class="wsum">加权总分 <b>4.45</b> / 5</div>
+  </section>
+
+  <section class="entry">
+    <div class="e-head">
+      <div class="entry-no">03</div>
+      <div class="e-title">
+        <div class="e-name">Dormice 常驻沙箱 （BitMiracle-AI/Dormice）</div>
+        <div class="e-meta">⭐ 1,946（近 30 天 未获取到） · TypeScript · Apache-2.0 · 最近提交 2026-12-30</div>
+        <div class="e-tags"><span class="tag hl">小众</span><span class="tag">自托管沙箱</span><span class="tag">E2B 兼容</span><span class="tag">空闲不计费</span></div>
+      </div>
+    </div>
+    <div class="e-line"><b>一句话定位</b>在自己已经付过钱的机器上跑一套沙箱平台：同名沙箱永久存在，空闲时从 active 到 frozen、stopped、archived 逐级降温，拿回来约 50 毫秒。</div>
+    <div class="e-line"><b>解决什么痛点</b>云端沙箱按存在秒数计费，沙箱只能用完就删，agent 的登录态、装好的依赖与中间文件每次重建。</div>
+    <div class="e-line"><b>谁会付钱·怎么收费</b>要跑长期 agent 的团队买的是省下的按秒计费账单；项目本身免费，能收钱的是集群托管与代运维。</div>
+    <div class="e-line"><b>规模化判断</b>官方 e2b SDK 只改两个 URL 就接得上；单二进制加一个 SQLite 账本，第二台机器一条命令入列，不需要 Kubernetes。</div>
+    <div class="e-line"><b>边际成本</b><span class="chip low">低</span>跑在自己已付费的机器上，空闲冻结后约 5 MiB 常驻内存。</div>
+    <div class="e-line"><b>快速验证</b><pre>curl -fsSL https://raw.githubusercontent.com/BitMiracle-AI/Dormice/main/deploy/install.sh | bash</pre>要在 Ubuntu/Debian x86_64 的 root 下跑，装完自动执行 dor doctor 自检；国内网络加 --mirror cn。</div>
+    <div class="e-line risk"><b>风险与坑</b>README 明说早期开发、未到生产可用；原生 TS SDK 还没上 npm；3 个未关 issue，用户基数小；只支持 Ubuntu/Debian x86_64，要 root 与 gVisor。</div>
+    <div class="scores">
+      <div class="sc"><span class="sc-k">商业化清晰度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3 / 5</span></div>
+      <div class="sc"><span class="sc-k">场景可规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">边际成本优势</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">验证迭代速度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">项目成熟度</span><div class="bar"><i style="width:40%"></i></div><span class="sc-v">2 / 5</span></div>
+    </div>
+    <div class="wsum">加权总分 <b>3.70</b> / 5</div>
+  </section>
+
+  <section class="entry">
+    <div class="e-head">
+      <div class="entry-no">04</div>
+      <div class="e-title">
+        <div class="e-name">Kernel 浏览器镜像 （kernel/kernel-images）</div>
+        <div class="e-meta">⭐ 1,208（近 30 天 未获取到） · Go · Apache-2.0 · 最近提交 2026-12-30</div>
+        <div class="e-tags"><span class="tag hl">小众</span><span class="tag">浏览器底座</span><span class="tag">CDP 直连</span><span class="tag">Unikraft</span></div>
+      </div>
+    </div>
+    <div class="e-line"><b>一句话定位</b>跑浏览器 agent 的镜像：带界面的 Chromium 装进 Docker 或 Unikraft unikernel，Playwright、Puppeteer 用 CDP 接上去，另有实时画面与整段录像。</div>
+    <div class="e-line"><b>解决什么痛点</b>浏览器 agent 要的是干净、可复现、能远程看的 Chrome；自己拼镜像要解决无头环境的字体、图形、WebRTC 与录像。</div>
+    <div class="e-line"><b>谁会付钱·怎么收费</b>买单的是按小时买浏览器用量的团队：镜像免费，省下的是托管浏览器服务的账单；Kernel 自己靠托管服务收钱。</div>
+    <div class="e-line"><b>规模化判断</b>同一份镜像可跑 Docker 与 unikernel，无网络活动自动休眠、20 毫秒内冷启，会话状态整份快照恢复。</div>
+    <div class="e-line"><b>边际成本</b><span class="chip mid">中</span>镜像复制不要钱，每个浏览器实例的 CPU 与内存要买家出。</div>
+    <div class="e-line"><b>快速验证</b><pre>cd images/chromium-headful &amp;&amp; IMAGE=kernel-docker ./build-docker.sh &amp;&amp; IMAGE=kernel-docker ENABLE_WEBRTC=true ./run-docker.sh</pre>本机要有 Docker；跑起来后用 Playwright 连 CDP 看画面。</div>
+    <div class="e-line risk"><b>风险与坑</b>仓库是 Kernel 托管服务的底座镜像，没有 release，74 个未关 issue；unikernel 路线要另开 UKC 账号与 token；会话池调度、并发与清理得自己做。</div>
+    <div class="scores">
+      <div class="sc"><span class="sc-k">商业化清晰度</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">场景可规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">边际成本优势</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">验证迭代速度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3 / 5</span></div>
+      <div class="sc"><span class="sc-k">项目成熟度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3 / 5</span></div>
+    </div>
+    <div class="wsum">加权总分 <b>3.75</b> / 5</div>
+  </section>
+
+  <section class="entry">
+    <div class="e-head">
+      <div class="entry-no">05</div>
+      <div class="e-title">
+        <div class="e-name">AgentSight 内核观测 （eunomia-bpf/agentsight）</div>
+        <div class="e-meta">⭐ 849（近 30 天 未获取到） · C · MIT · 最近提交 2026-12-28</div>
+        <div class="e-tags"><span class="tag hl">小众</span><span class="tag">eBPF</span><span class="tag">系统调用</span><span class="tag">v1.0.36</span></div>
+      </div>
+    </div>
+    <div class="e-line"><b>一句话定位</b>用 eBPF 与 TLS 抓包从内核看 agent：把提示词、模型调用、工具决定和真实发生的进程、文件、网络事件对起来，不用 SDK 也不用代理。</div>
+    <div class="e-line"><b>解决什么痛点</b>日志由 agent 自己写，可以不全、可以关掉；闭源 CLI 更看不到它执行了什么命令、动了哪些文件、把数据发给了谁。</div>
+    <div class="e-line"><b>谁会付钱·怎么收费</b>要出审计结论的安全与合规团队，替代按量计费的观测云服务，省下的还有排查跑偏时的人力。项目 MIT 免费，没有收费版本。</div>
+    <div class="e-line"><b>规模化判断</b>任何 CLI 都能被记录；Linux 4.1 以上内核实录，Windows 与 macOS 用已有会话文件看 top 与回放。</div>
+    <div class="e-line"><b>边际成本</b><span class="chip low">低</span>本地二进制，事件落本地 SQLite。</div>
+    <div class="e-line"><b>快速验证</b><pre>cargo install agentsight &amp;&amp; agentsight top</pre>先看实时会话；Linux 上有 sudo 才开 eBPF 与 TLS 明文，没有就只读会话文件。</div>
+    <div class="e-line risk"><b>风险与坑</b>849 星、74 个未关 issue，仓库约 880 MB；eBPF 与 TLS 明文要 root 与内核支持，容器里还要开特权；多机集中与告警这类企业能力要自己做。</div>
+    <div class="scores">
+      <div class="sc"><span class="sc-k">商业化清晰度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3 / 5</span></div>
+      <div class="sc"><span class="sc-k">场景可规模化</span><div class="bar"><i style="width:80%"></i></div><span class="sc-v">4 / 5</span></div>
+      <div class="sc"><span class="sc-k">边际成本优势</span><div class="bar"><i style="width:100%"></i></div><span class="sc-v">5 / 5</span></div>
+      <div class="sc"><span class="sc-k">验证迭代速度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3 / 5</span></div>
+      <div class="sc"><span class="sc-k">项目成熟度</span><div class="bar"><i style="width:60%"></i></div><span class="sc-v">3 / 5</span></div>
+    </div>
+    <div class="wsum">加权总分 <b>3.65</b> / 5</div>
+  </section>
+
+  <div class="tail">
+    <h2><em>今日首选</em></h2>
+    <p><b>NVIDIA/garak</b>。190 多个探针直接对着幻觉、提示注入与越狱下手，上线前做红队的团队不必再买商用平台，合规要求越硬这门开销越省不掉。项目三年、本周仍涨 2,314 星，NVIDIA 在维护，接口覆盖裸模型、框架与带工具的完整应用。</p>
+
+    <h2><em>组合观察</em></h2>
+    <p>12 月 23 日 Hacker News 上《Firecracker vs. GVisor for AI Agent Sandboxes》拿到 221 分，同期 Agent37、OneCLI、Tilde.run、Pi pod 一批 YC 与 Show HN 项目都在做 agent 沙箱，按秒计费的云端形态是默认选项。今天这五项摆出另一条路：Dormice 把沙箱放回自己机器、空闲冻结，Kernel 把自家托管服务的底座镜像开源，srt 直接用操作系统自带的原语。沙箱划完边界还得看边界内发生了什么，garak 扫模型侧的脆弱点，AgentSight 从内核记下进程、文件与流量。</p>
+
+    <h2><em>暂不建议碰</em></h2>
+    <ol>
+      <li><b>Ebony-Vinyl/dsh-our-free-model</b>。⭐ 103,478，JavaScript，复用各家客户端登录态把 170 多家模型的额度接进本地网关，还带多账号路由与自动签到。用户不为它付钱，README 的赞助位是 API 中转站返佣；登录态复用与签到随时触发厂商风控，账号与条款风险落在使用者身上。</li>
+      <li><b>cheaper-inference/OmniRoute</b>。⭐ 98,106，TypeScript，MIT，把 78 家厂商的免费额度收到一个 /v1 端点，自称每月约 118 亿免费 token、311 个免费模型。免费额度由厂商随时收回或缩减，498 个未关 issue；靠压缩提示词省 token 会改写输入，输出一致性要自己复核。</li>
+    </ol>
+  </div>
+
+  <footer class="colophon">
+    <span>LEION · DAILY GITHUB · NO.91</span>
+    <span>2026-12-31 · 10:05 GMT+8 · 数据来自 GitHub API 与 Trending 实测</span>
+  </footer>
+
+</div>
+</body>
+</html>

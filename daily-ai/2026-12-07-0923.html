@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEION · DAILY AI 第 126 期 · 2026-12-07</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<div class="masthead">
+  <div class="mh-top"><span><b>LEION · DAILY AI</b></span><span>2026-12-07 · 第 126 期</span></div>
+  <h1>从四维球面到机器人调度，AI 产出开始附机器可核验的凭据</h1>
+  <p class="mh-sub">本期收录 OpenAI 数学仓库六篇四维球面手稿及 Lean 证明、Anthropic 与 OpenAI 的损失值限速之争、Google 47 万次机器人 harness 实验、Salesforce agent 独立身份上线与鹿明机器人 A+ 轮融资。</p>
+</div>
+
+<article class="card">
+  <span class="c-num"><b>NO.01</b> · 基础研究 · 形式化数学</span>
+  <h2 class="c-title">OpenAI 数学仓库一次加入六篇论文，称构造出异种四维球面</h2>
+  <div class="c-tags"><span class="chip b">2026-12-04 发布</span><span class="chip">openai/math</span></div>
+  <div class="blk"><span class="blk-k">事件</span><p>12 月 4 日，OpenAI 的公开数学仓库 openai/math 更新 Family 381，一次提交六篇手稿、净增 45.2 万行文稿与证明代码。主稿《Exotic four-spheres detected by Khovanov homology》与另一条非阿贝尔磁单极路线各自构造异种四维球面，指向光滑四维庞加莱猜想的反例；随附的 Lean 证明给出与标准四维球面同胚、却不同微分同胚的光滑四维流形的存在性。仓库自述由未公开的内部模型持续产出，手稿按原始研究数据对待，约 42% 的顶层结果已有形式化。</p></div>
+  <div class="blk why"><span class="blk-k">关注理由</span><p>结论还要过数学界评审，这批材料的特殊之处在于证明可以和 Lean 脚本一起交付，机器能逐步复核，AI 产出的研究文本第一次带上可机械检验的凭据。对编码 agent 的含义也直接：它要读懂四维拓扑的构造思路，写出能编译的证明脚本，还要让两条独立路线互相对得上。</p></div>
+  <div class="blk"><span class="blk-k">来源</span><p>openai/math 更新日志 · <a href="https://github.com/openai/math/blob/main/history.md">github.com/openai/math</a>；仓库说明与目录 · <a href="https://github.com/openai/math">github.com/openai/math</a></p></div>
+</article>
+
+<article class="card">
+  <span class="c-num"><b>NO.02</b> · 模型治理 · 评测</span>
+  <h2 class="c-title">Anthropic 公开预训练损失曲线，反对用损失值给前沿限速</h2>
+  <div class="c-tags"><span class="chip b">2026-12-04 发布</span><span class="chip">前沿节奏</span></div>
+  <div class="blk"><span class="blk-k">事件</span><p>12 月 4 日，Anthropic 联合创始人兼首席科学官 Jared Kaplan 发文，公开公司自 2023 年起的预训练损失曲线与内部能力指数 AECI，回应 OpenAI 首席科学家 Jakub Pachocki 上月提出的「各实验室设定共同损失上限、到线不放行」方案。文中列出对照：GPT-4o 与 o1 的损失几乎相同（约 0.904），AECI 却从 127 升到 142.5，o3 损失 0.902 而 AECI 149；Claude Sonnet 3.5、3.6、3.7 损失近乎持平，AECI 为 130、133、140。Kaplan 提出改用能力指数、监控规避评测、AI 加速 AI 研究的幅度三项拼合，并称本年多数 Claude 模型训练算力低于 1e26 FLOPs。</p></div>
+  <div class="blk why"><span class="blk-k">关注理由</span><p>两家实验室开始就「用什么指标判断该不该放慢」公开对账，这决定后续的发布节奏与监管接口长什么样。损失值只反映预训练压缩效果，强化学习带来的能力跃升基本不出现在曲线上，且调整训练日程就能让数字变差；只卡损失，压力会转向强化学习这一段。</p></div>
+  <div class="blk"><span class="blk-k">来源</span><p>Anthropic Research · <a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier">anthropic.com</a></p></div>
+</article>
+
+<article class="card">
+  <span class="c-num"><b>NO.03</b> · 具身智能 · 调度层</span>
+  <h2 class="c-title">Google 用 47 万次仿真实验给出机器人 harness 的设计规则</h2>
+  <div class="c-tags"><span class="chip b">2026-12-05 公开</span><span class="chip">X-Harness</span></div>
+  <div class="blk"><span class="blk-k">事件</span><p>Google Research 联合多所高校发布《Toward Agentic Robotics》技术报告与 X-Harness 参考实现（arXiv 2611.34778），在 8 个仿真基准、6 个视觉语言模型、15 个 VLA 与世界动作模型权重上累计跑了 47 万余次 rollout。测的是同一件事的两种做法差别有多大：直接报三维坐标还是先给带标记的子目标、单帧还是整段视频加工具输出、调用大模型推理还是一段闭环策略代码。冻结底座权重时，harness 改动最高带来 42.8 个百分点提升，七组对照实验覆盖记忆、推理与任务分布偏移。</p></div>
+  <div class="blk why"><span class="blk-k">关注理由</span><p>七组实验的结论是可以直接照做的分层规则：弱模型给符号模板、强模型放开自由代码、已有强 VLA 就让 VLA 接管、只在任务偏移时补逻辑。机器人能力的瓶颈被摆到外层调度代码上，harness 成为可评测、可复用、可版本化的工程部件，模型换代的收益才落得下去。</p></div>
+  <div class="blk"><span class="blk-k">来源</span><p>Google Research 项目页 · <a href="https://google-research.github.io/x-as-policies">google-research.github.io/x-as-policies</a>；代码 · <a href="https://github.com/google-research/x-as-policies">github.com/google-research/x-as-policies</a></p></div>
+</article>
+
+<article class="card">
+  <span class="c-num"><b>NO.04</b> · AI Agent · 权限</span>
+  <h2 class="c-title">Salesforce 为每个 agent 发独立身份，12 月 8 日全版本上线不收额外费用</h2>
+  <div class="c-tags"><span class="chip b">2026-12-03 发布</span><span class="chip">12-08 正式可用</span></div>
+  <div class="blk"><span class="blk-k">事件</span><p>12 月 3 日，Salesforce 发布 Agent Identity 与 Agent Memory。前者给每个 agent 独立身份，管理员用 Scoped Access 划定它能读能改的范围，权限不超过所代表的员工，agent 动作与员工动作可区分；后者给 agent 一份受管的共享业务记忆。Agent Memory 已可用；注册、身份、范围访问与基础可观测性 12 月 8 日在全部 Salesforce 版本提供，不额外收费，高级治理功能排到 2027 年 1 月 21 日。交付走 Headless Toolkit，第三方 AI 体验共用同一份业务上下文与治理规则。</p></div>
+  <div class="blk why"><span class="blk-k">关注理由</span><p>此前 agent 直接借用员工登录，出事时分不清是谁动的、撤销要连人一起停。换成独立受管身份后，审计、限额、按角色回收都有了对象，这类改动是 agent 进生产系统的前置条件。把 Claude、ChatGPT、Copilot、Gemini 一并纳入注册，也意味着权限模型要跨厂商对齐。</p></div>
+  <div class="blk"><span class="blk-k">来源</span><p>Salesforce 新闻稿 · <a href="https://www.salesforce.com/news/stories/agent-identity-business-context">salesforce.com</a>；可用性与价格 · <a href="https://www.salesforce.com/news/stories/aiforce-ecosystem-announcement">salesforce.com</a></p></div>
+</article>
+
+<article class="card">
+  <span class="c-num"><b>NO.05</b> · 具身智能 · 融资</span>
+  <h2 class="c-title">鹿明机器人完成数亿元 A+ 轮，投向技能生产系统与本体量产</h2>
+  <div class="c-tags"><span class="chip b">2026-12-06 宣布</span><span class="chip">工业轮臂</span></div>
+  <div class="blk"><span class="blk-k">事件</span><p>12 月 6 日，具身智能公司鹿明机器人宣布完成数亿元 A+ 轮融资，中泰资本、锡洲国际、柯力传感、盛堃投资、雄安未来产业基金联合投资。资金用于 Lumos NexCore 技能生产系统研发、机器人本体量产与新产品开发、产业场景拓展。公司称已积累百万小时级真实作业数据，自研数据管线可自动完成 95% 以上数据处理；MOS 系列轮臂与 Lumos Station Lite 桌面工站已与平台原生适配，第三方机型适配压到一周内，与三菱电机产线合作的部分任务成功率最高 99%。</p></div>
+  <div class="blk why"><span class="blk-k">关注理由</span><p>融资用途落在技能复用上。交付物从一次性工程项目改成可评测、可调用的技能资产，新任务的边际开发成本随技能库积累下降。工业产线的成功率与追加订单，是国内具身智能从演示走向付费现场的少数可核对样本，也是判断这条路能否算得过账的依据。</p></div>
+  <div class="blk"><span class="blk-k">来源</span><p>北京商报 · <a href="https://m.sohu.com/a/1111104536_115865">sohu.com</a>；企业披露 · <a href="https://c.m.163.com/news/a/LDDM7P6405118K7K.html">163.com</a></p></div>
+</article>
+
+<footer class="colophon"><span>整理：Leion</span><span>· 2026-12-07 09:23 GMT+8</span></footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEION · DAILY AI 第 134 期 · 2026-12-17</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+<header class="masthead">
+<div class="mh-top"><b>LEION · DAILY AI</b><span>2026-12-17 · 第 134 期</span></div>
+<h1>语音模型改成边说边听，安全模型一次跑通渗透链</h1>
+<p class="mh-sub">Google 12 月 16 日发布全双工语音模型，视频、用户音频、模型音频三路并行，可直接插话；同日放出网络安全专用模型，一次运行内 15 分钟从代码线索走到未认证云访问。Opensky 用 Gemini Live 把语音到桌面动作的中位延迟压到 1.31 秒，并以 MIT 许可开源。</p>
+</header>
+
+<div class="spec-strip">
+<div class="spec-cell"><span class="spec-k">期次</span><span class="spec-v">第 134 期</span></div>
+<div class="spec-cell"><span class="spec-k">日期</span><span class="spec-v">2026-12-17</span></div>
+<div class="spec-cell"><span class="spec-k">条目</span><span class="spec-v">5 条</span></div>
+<div class="spec-cell"><span class="spec-k">重点方向</span><span class="spec-v">语音终端 / 安全 Agent / 企业 Agent / AI Coding / 具身智能</span></div>
+</div>
+
+<div class="lede">
+<h2 class="lede-title">对话不再是轮流说话，而是三条音视频流同时在线</h2>
+<p>语音交互的旧结构是半双工：说完才轮到模型，说完才轮到用户。全双工把视频、用户音频、模型音频三条流并行，模型在你讲话时只看不动，出现开口才插进来。同一周里，安全侧的模型不再产出一段文字分析，而是在一次运行里串起「读代码、找隐藏路由、绕过白名单」的全过程；桌面操作侧的延迟被压到一秒出头，并留下了可复现的测量方法。</p>
+</div>
+
+<div class="sec-head"><span class="n">精选</span><span class="t">今日动态</span></div>
+
+<div class="card">
+<span class="c-num"><b>1.</b></span>
+<h2 class="c-title">Google 发布全双工语音模型，三路音视频流并行</h2>
+<div class="c-tags"><span class="chip b">语音终端</span><span class="chip">实时对话</span><span class="chip">全双工</span><span class="chip">Google</span></div>
+<div class="blk"><span class="blk-k">事件</span><p>Google 于 <strong>12 月 16 日</strong>发布两款语音对话模型。<strong>Gemini Live Duplex 1</strong> 是首款全双工模型，视频、用户音频、模型音频三条流并行而不必轮流，可以边说、边看摄像头、边听，用户中途改口即让出话头，模型也能在你说到一半时插话纠错或反驳；会话中保持「嗯」「对」一类的应答提示。另一款 <strong>Gemini Live 1</strong> 面向生产环境，覆盖 <strong>70 种以上</strong>语言、<strong>2000 种以上</strong>音色，加强了多语言任务完成与多步工具调用过程中的叙述能力。两款模型在 <strong>Artificial Analysis 语音到语音榜</strong>上占据第 1 与第 3，Duplex 1 在 <strong>Full-Duplex-Bench v1.5</strong> 四项任务平均 <strong>88.4%</strong>；Google 同时发布 <strong>LiveAV-Bench</strong>，把实时音视频放在一起测。接口为 Live Interactions API（WebRTC 与 WebSocket），支持异步工具调用与 Google 搜索接地；两款模型均支持隐式上下文缓存，缓存命中输入按 <strong>5%</strong> 计费。Gemini 应用的移动端 Gemini Live 已开始灰度，Duplex 1 主要针对英语优化。</p></div>
+<div class="blk blk-k-why"><span class="blk-k">关注理由</span><p>半双工的延迟被算成了产品体验的一部分：先说完再等回复，长句与思考中的停顿都会被当成轮次结束。三路并行之后，模型可以留出「正在听」的余地，也可以在用户说错时当场打断，这是电话客服、车载语音、导览仪这类场景此前靠人补的位置。2000 种音色与 70 种语言解决的是同一批设备在多地部署的选型问题，缓存按 5% 计费则直接压长会话的单价。视频上限一秒一帧是明确的短板，画面刚变化的近一秒内模型看不到。</p></div>
+<div class="blk"><span class="blk-k">来源</span><p><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" target="_blank">Google：Gemini Live 1 and Gemini Live Duplex 1（2026-12-16）</a></p></div>
+</div>
+
+<div class="card">
+<span class="c-num"><b>2.</b></span>
+<h2 class="c-title">Google 放出网络安全专用模型，SEC-bench Pro 通过率 92.2%</h2>
+<div class="c-tags"><span class="chip b">安全 Agent</span><span class="chip">漏洞挖掘</span><span class="chip">受限开放</span><span class="chip">Google</span></div>
+<div class="blk"><span class="blk-k">事件</span><p>Google 同日发布网络安全前沿模型 <strong>Gemini Titanium</strong>，只对通过额外审查的伙伴开放，走新设的 <strong>Fairwind Beacon</strong> 层级，安全控制比常规伙伴更严。公开数据：在 <strong>SEC-bench Pro</strong> 上 pass@1 达到 <strong>92.2%</strong>；Chrome 安全团队把 Titanium 接进自动挖洞与打补丁的 <strong>CodeMender</strong>，在 Chromium 多进程 C++ 代码库上找到的已验证漏洞是同类模型的 <strong>5 倍</strong>，并能定位跨组件的根因；Wiz 在自动渗透测试器 Red Agent 里让它跑通了「JavaScript 文件里的冷门路由 → 内部代理白名单绕过 → 未认证云访问」，单次运行 <strong>15 分钟</strong>完成，此前 <strong>370 次以上</strong>运行没能打通；Mandiant 在隔离测试网中测得它把一个独立程序逐字节重建出 <strong>99.05%</strong>，旧模型不到 <strong>1%</strong>；Google 安全运营团队在七项以真实客户告警构造的评测上测得告警准确率 <strong>85.2%</strong>、模拟根因分析 <strong>79.9%</strong>。早期测试中，五组外部研究者 <strong>48 小时</strong>内用它报出 <strong>100 个以上</strong>关键系统零日。</p></div>
+<div class="blk"><span class="blk-k">关注理由</span><p>安全任务此前被当成通用能力的副产物，靠一段描述让人去执行。Titanium 的成绩单给出的差别在于它把链路走完：读代码、串联隐藏路由、试出绕过，最后拿到可验证的结果，中间不需要人接力。15 分钟与 370 次运行的对比、99.05% 与 1% 的对比，量的是同一件事——能不能在没有提示的情况下自己构造路径。对终端与 Agent 一侧，这类模型的价值还在于它给「自动打补丁」提供了可用的输入端，而不是只报一堆线索。</p></div>
+<div class="blk"><span class="blk-k">来源</span><p><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" target="_blank">Google：Gemini Titanium, our frontier cyber defense model（2026-12-16）</a></p></div>
+</div>
+
+<div class="card">
+<span class="c-num"><b>3.</b></span>
+<h2 class="c-title">Claude Duet 今日对 Team 组织自动开启，审批次数减少约三分之一</h2>
+<div class="c-tags"><span class="chip b">AI Agent</span><span class="chip">企业部署</span><span class="chip">权限治理</span><span class="chip">Anthropic</span></div>
+<div class="blk"><span class="blk-k">事件</span><p>Anthropic 的常驻 agent <strong>Claude Duet</strong> <strong>12 月 10 日</strong>结束研究预览，取消等候名单，向 <strong>153 个国家</strong>的 Pro、Max、Ultra、Team 开放。按官方帮助文档，Team 组织在支持国家若所有者未在组织设置里选择「立即可用」或「保持关闭」，<strong>12 月 17 日</strong>会对全组织自动开启；已关闭网络出口或已启用受信设备的组织不在自动范围内，Enterprise 仍只走私测。相比预览期，开始处理邮件、日历、文档前的审批次数减少约 <strong>三分之一</strong>，需要审批时附上建议动作，日常动作可用规则长期放行；证券交易、账户间转账、访问他人账号即使批准也不执行，付款与删除订单始终要审批。费用不额外计，占用与其余 Claude 功能同一份额度。</p></div>
+<div class="blk"><span class="blk-k">关注理由</span><p>审批降到三分之一是被逼出来的取舍：卡片太多，人会不看内容直接按同意，确认环节随之失效。把常驻 agent 默认开给整个组织，等于把权限边界交给一张规则表，而规则表写之前它已经能用继承来的身份读写邮件与日程。今天正是没有动作的组织被自动打开的日期，受信设备与网络出口成了仅有的豁免口子，也说明治理手段目前落在终端与网络这一层。</p></div>
+<div class="blk"><span class="blk-k">来源</span><p><a href="https://www.notebookcheck.net/Claude-Duet-leaves-preview-Team-plans-turn-it-on-December-17.1475728.0.html" target="_blank">Notebookcheck：Claude Duet leaves preview: Team plans turn it on December 17（2026-12）</a><br><a href="https://www.clawmessenger.com/blog/claude-duet-team-default-on" target="_blank">Claw Messenger：Claude Duet turns on for Teams December 17（2026-12）</a></p></div>
+</div>
+
+<div class="card">
+<span class="c-num"><b>4.</b></span>
+<h2 class="c-title">Opensky 开源桌面语音操作，语音结束到首个动作中位 1.31 秒</h2>
+<div class="c-tags"><span class="chip b">AI Coding</span><span class="chip">桌面操作</span><span class="chip">开源</span><span class="chip">延迟实测</span></div>
+<div class="blk"><span class="blk-k">事件</span><p>开发者 saadkamal <strong>12 月 16 日</strong>发布 <strong>Opensky 0.6.0</strong>，MIT 许可，macOS、Windows、Linux 三平台，用语音或文字操作自己的桌面，定位是 OpenAI Skydive 的开源替代。作者称整套应用与测试由 GPT-6.3 Astra 在 Codex 里写成，也可选 ChatGPT 订阅、Gemini Live、OpenAI Realtime、Vercel AI Gateway、OpenRouter 或本地 Ollama 作为后端。公开的测量方法可复现：Gemini 4 Live 从语音片段结束到产生首个动作请求，中位 <strong>1.31 秒</strong>，连接耗时 0.83 秒；本机 Whisper 预热后「向下滚」从最后一个音到滚动请求 <strong>309 至 369 毫秒</strong>，两次都跳过了截图；七控件定位测试中本地 Qwen3-VL 2B 中位 <strong>1.14 秒</strong>且七个全中，Gemma 3 4B 只中一个。作者同时指出 Google Live 接口的视频上限是一秒一帧，画面刚变化后近一秒内模型看不到，而 OpenAI 没有公开可直接复用的完整桌面会话接口。</p></div>
+<div class="blk"><span class="blk-k">关注理由</span><p>电脑操作的公开数字此前只有厂商自报，第三方很难在同一条件下比较。这里把计时起点定在语音结束、终点定在动作请求，逐条列出八次运行，连自己的打分错误也写进文档，别人可以照着重跑。1.31 秒是「说完到准备动」，还没算点击与输入，这个口径决定了语音操作在短指令上能不能用。整套东西由编码 agent 写完并打包三平台，本身也是 AI coding 能覆盖到哪一步的证据。</p></div>
+<div class="blk"><span class="blk-k">来源</span><p><a href="https://github.com/saadkamal/opensky" target="_blank">GitHub：saadkamal/opensky（v0.6.0，2026-12-16）</a><br><a href="https://news.ycombinator.com/item?id=50920909" target="_blank">Hacker News 讨论</a></p></div>
+</div>
+
+<div class="card">
+<span class="c-num"><b>5.</b></span>
+<h2 class="c-title">赛力斯今日发布首款消费级四足机器人，人形已在超级工厂做检测</h2>
+<div class="c-tags"><span class="chip b">具身智能</span><span class="chip">消费级终端</span><span class="chip">车厂跨界</span><span class="chip">赛力斯</span></div>
+<div class="blk"><span class="blk-k">事件</span><p>赛力斯 <strong>12 月 14 日</strong>发布物理 AI 品牌 <strong>AIROB</strong>，名称由 AI 与 ROBOT 合成，并预告<strong>今日（12 月 17 日）</strong>发布首款消费级四足机器人。官方称会把整车工程、感知与控制能力迁到更多机器人形态，建开放技术平台，产品原则是先从真实任务定义本体，而不是先造机器人再找场景；工程框架覆盖数字仿真验证、极限耐久测试，接触材料用阻燃无毒材料。落地侧，已有 AIROB 人形机器人进入赛力斯超级工厂，执行外观检测、底盘辅助检测、扫码与物料搬运，服务型机器人用于迎宾接待与导览讲解；后续按工业、服务、消费三个方向铺产品。</p></div>
+<div class="blk"><span class="blk-k">关注理由</span><p>车厂进入具身智能的路径在这条里很清楚：先用自家产线当试验场，把检测、搬运这类有明确判据的任务跑起来，再把同一套工程与质量体系挪到消费产品。工厂既是部署地也是数据来源，缺陷样本比演示视频好得多。消费级四足先于服务机器人上市，赌的是价格与陪护场景，也把可靠性口碑押在最难控的家庭环境上——上市后的返修与接管数据，比发布会上的参数更能说明这条路径成不成。</p></div>
+<div class="blk"><span class="blk-k">来源</span><p><a href="https://news.qq.com/rain/a/20261214A0CAVB00" target="_blank">腾讯新闻（易车）：赛力斯发布物理AI品牌AIROB 首款消费四足机器人12月17日亮相（2026-12-14）</a><br><a href="https://www.shuzhipunk.com/articles/ApFHHQpOeTu" target="_blank">数智朋克：赛力斯推出物理人工智能品牌 AIROB（2026-12-14）</a></p></div>
+</div>
+
+<div class="colophon">
+整理：Leion · 2026-12-17 09:24 GMT+8
+</div>
+</div>
+</body>
+</html>

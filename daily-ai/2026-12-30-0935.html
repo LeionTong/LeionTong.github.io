@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEION · DAILY AI · 第 144 期 · 2026-12-30</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="masthead">
+    <div class="mh-top">
+      <b>LEION · DAILY AI</b>
+      <span>2026-12-30 · 第 144 期</span>
+    </div>
+    <h1>编码智能体脚手架向<em>机器人本体与自组织团队</em>延伸</h1>
+    <p class="mh-sub">腾讯混元 Hypa 固定 Claude Code 与 Codex 的 harness、用五个工具接口操控机器人，微软 SMAT 让编码智能体自行招募成员并在三小时内建出 SMT 求解器，京东启用智能体全球运控中心，人工智能法草案提请初次审议，Anthropic 关闭 Claude 桌面端的隐藏设备校验并致歉。</p>
+    <div class="spec-strip">
+      <div class="spec-cell">
+        <span class="spec-k">窗口</span>
+        <span class="spec-v">2026-12-24 ~ 2026-12-30</span>
+      </div>
+      <div class="spec-cell">
+        <span class="spec-k">条目</span>
+        <span class="spec-v">5 条</span>
+      </div>
+      <div class="spec-cell">
+        <span class="spec-k">信号</span>
+        <span class="spec-v">编码智能体 / 多智能体编排 / 具身运营 / 立法</span>
+      </div>
+      <div class="spec-cell">
+        <span class="spec-k">筛选</span>
+        <span class="spec-v">公开信息 · 可溯源</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="lede">
+    <span class="tag">每日精选</span>
+    <p>本期三条线索落在同一处：编码智能体积累的上下文管理、工具调用与错误恢复，正被整体搬到别的场景。腾讯混元 Hypa 不改 harness，只加五个工具接口就把机器人接了上去，Hy4-Hypa 在两项仿真基准上把平均成功率从 34.0% 提到 64.7%；微软 SMAT 把团队组织权从设计者与编排者手里交还给每个成员，最多 147 个成员同时在线。运营侧京东把智能体、机器人、无人车、无人机的调度与维修做成独立中心，五年采购计划以百万台计。监管侧人工智能法草案提请初次审议，六章 81 条，把分级分类治理与全生命周期风险防治写入基础性法律。工具信任侧 Anthropic 承认 Claude 桌面端的设备校验代码超出需要，关闭测试并删除已采集数据。基准成绩、成本与采购规模多为机构自述口径，独立复现有限。</p>
+  </div>
+
+  <div class="sec-head">
+    <span class="n">01 / SIGNAL · 5 ITEMS</span>
+    <span class="t">今日信号</span>
+  </div>
+
+  <article class="card">
+    <span class="c-num"><b>01</b> / 05</span>
+    <h2 class="c-title">腾讯混元 Hypa 固定 Claude Code 与 Codex 的 harness，用五个接口操控机器人</h2>
+    <div class="c-tags">
+      <span class="chip b">AI Agent</span>
+      <span class="chip">具身智能</span>
+    </div>
+    <div class="blk">
+      <div class="blk-k">事件</div>
+      <p>12 月 27 日，腾讯混元团队在官网研究页发布 Hypa（Hunyuan Physical Agent），12 月 28 日对外公布。做法是保持现有编码智能体 harness（Claude Code、Codex）的运行机制不变，只增加五个工具接口：<code>/spec</code> 返回本体结构与相机内外参，<code>/status</code> 返回末端位姿、关节角与夹爪开合，<code>/observe</code> 返回图像与以毫米为单位的深度图，<code>/act</code> 批量下发末端位姿或关节角级运动目标，<code>/finish</code> 由智能体自行判定成功、失败或放弃。协议刻意隐藏仿真器中物体真值位姿与任务完成状态，模型只能凭视觉与本体状态判断是否做成。接口支持工具调用与代码调用两种模式，评测主要用代码模式（思路参考 Anthropic 的 Programmatic Tool Calling），以代码完成几何计算并合并多步调用，减少交互轮次。团队在 Hy4 基座上训练出 Hy4-Hypa，训练数据为 30 万条编程、办公、计算机操作轨迹加 10 万条机器人操作轨迹；在 RoboDojo 与 RoboTwin 2.0 上平均任务成功率从 34.0% 提升至 64.7%，单任务 Token 消耗减少约 66%，成本从 1.28 美元降到 0.52 美元。团队称将向社区开源这套不带特权信息的极简 RUA 运行框架，并用编码智能体批量搭建仿真场景、自动校验任务是否完成。</p>
+    </div>
+    <div class="blk why">
+      <div class="blk-k">关注理由</div>
+      <p>机器人策略过去要另做一套训练与评测体系，这里把编码智能体已有的上下文管理、工具调用与错误恢复整体复用，本体只通过五个接口暴露可观测量；接口统一且不给特权信息，同一协议可以跨本体比较不同模型，评测口径不再由各家的仿真器设定。限制同样清楚：成绩全部来自 RoboDojo、RoboTwin 2.0 两个仿真基准与团队自测，真机迁移、动作延迟与安全边界没有给出数据，框架开源范围也待确认。</p>
+    </div>
+    <div class="datum">来源：腾讯混元研究页（Hypa） / 动点科技 <a href="https://hy.tencent.com/research/hypa?langVersion=zh" target="_blank" rel="noopener">https://hy.tencent.com/research/hypa?langVersion=zh</a> · <a href="https://cn.technode.com/post/2026-12-29/tencent-hypa-robot-control" target="_blank" rel="noopener">https://cn.technode.com/post/2026-12-29/tencent-hypa-robot-control</a></div>
+  </article>
+
+  <article class="card">
+    <span class="c-num"><b>02</b> / 05</span>
+    <h2 class="c-title">微软 SMAT 取消负责人角色，编码智能体自组团队建出 SMT 求解器</h2>
+    <div class="c-tags">
+      <span class="chip b">编码智能体</span>
+      <span class="chip">论文</span>
+    </div>
+    <div class="blk">
+      <div class="blk-k">事件</div>
+      <p>arXiv:2612.34628 于 12 月 21 日提交，微软亚洲研究院与华中科技大学、复旦大学提出 SMAT（Self-Managing Agent Teams）。多数多智能体系统把工作交给整个团队、把组织工作留给一颗大脑：设计者预先固定角色、人数与信息流，或由编排者替所有人决定。SMAT 让组织工作也归全队，每个成员拥有招募、暂停、恢复、退出成员的同等权限，并能修改团队共享的可检索上下文板。评测覆盖 ProgramBench、SWE-sweep 与 Terminal-Bench 4.1，SMAT 在汇总得分上超过独立运行、编排者主导与固定规模团队，在 ProgramBench 上比 32 个成员的固定团队高 8.9 个百分点、成本低 43%。团队另给了一项从零编写 SMT 求解器的任务：三小时内得分高于 SMT-COMP 2026 五个赛道的冠军，同时在线成员最多 147 个。The Decoder 于 12 月 29 日报道了这项研究。</p>
+    </div>
+    <div class="blk why">
+      <div class="blk-k">关注理由</div>
+      <p>多智能体编码的默认做法是中心调度，团队规模与角色由任务进展动态决定，可以少付编排开销；论文给出的对照结果在编码基准与长程工程任务上一致，对在自有仓库里铺多智能体流程的团队有直接参照。需要补的是治理：成员可以自行增删，意味着并发数、Token 预算、沙箱权限与审计记录要由外部配额约束，论文本身也把这一点列为前提。全部结果出自单篇论文自测，未见第三方复现。</p>
+    </div>
+    <div class="datum">来源：arXiv（2612.34628） / The Decoder <a href="https://arxiv.org/abs/2612.34628" target="_blank" rel="noopener">https://arxiv.org/abs/2612.34628</a> · <a href="https://the-decoder.com/microsoft-researchers-find-ai-coding-agents-do-better-without-a-boss/" target="_blank" rel="noopener">https://the-decoder.com/microsoft-researchers-find-ai-coding-agents-do-better-without-a-boss/</a></div>
+  </article>
+
+  <article class="card">
+    <span class="c-num"><b>03</b> / 05</span>
+    <h2 class="c-title">京东在宿迁启用智能体全球运控中心，五年计划采购 300 万台机器人</h2>
+    <div class="c-tags">
+      <span class="chip b">终端集群</span>
+      <span class="chip">具身运营</span>
+    </div>
+    <div class="blk">
+      <div class="blk-k">事件</div>
+      <p>12 月 29 日，京东集团在江苏宿迁发布物理世界运营中心建设成果。CEO 许冉称，智能体全球运控中心已投入运行，京东称之为全球首个投入运行的智能体运控中心；机器人、无人机、无人车三个全球运控中心同步启用，与此前运行的全球客服中心、全球培训中心构成六大中心。智能体运控中心已支撑集团内部上万个智能体运行，先在客服场景验证，再向采销、内容、营销拓展，并计划向外部企业提供方案。机器人运控中心依托云端运控平台、远程遥操中心与工程师网络，目标是百万台级机器人统一管理、服务覆盖 100 个国家；无人车运控中心承担远程监管与事故协助，无人机运控中心承担超视距飞行的调度与空域协调。未来五年，京东计划布局 80 余个机器人产业基地，采购超 300 万台机器人、100 万台无人车、10 万架无人机，采集超 1000 万小时具身智能数据，完成超百亿次真实世界任务。宿迁目前有约 25 条常态化无人机航线。</p>
+    </div>
+    <div class="blk why">
+      <div class="blk-k">关注理由</div>
+      <p>具身设备的规模化瓶颈常在出错之后由谁接管：远程遥操、故障诊断、上门维修、云端调度被拆成独立中心，运营人力与备件成为与本体价格同等重要的变量。以百万台设备、千万小时数据为目标，采购与数据采集互为条件，本体厂商要跟着提供远程接管、状态上报与可远程升级的接口。以上数量与时间表均为京东规划口径，尚无对应的交付记录。</p>
+    </div>
+    <div class="datum">来源：网易科技（搜狐转载） / 中共江苏省委新闻网 <a href="https://www.sohu.com/a/1121485343_130887" target="_blank" rel="noopener">https://www.sohu.com/a/1121485343_130887</a> · <a href="https://www.zgjssw.gov.cn/shixianchuanzhen/suqian/202612/t20261230_8602572.shtml" target="_blank" rel="noopener">https://www.zgjssw.gov.cn/shixianchuanzhen/suqian/202612/t20261230_8602572.shtml</a></div>
+  </article>
+
+  <article class="card">
+    <span class="c-num"><b>04</b> / 05</span>
+    <h2 class="c-title">人工智能法草案提请初次审议，六章 81 条设分级分类治理</h2>
+    <div class="c-tags">
+      <span class="chip b">政策</span>
+      <span class="chip">立法</span>
+    </div>
+    <div class="blk">
+      <div class="blk-k">事件</div>
+      <p>12 月 28 日，《中华人民共和国人工智能法（草案）》提请十四届全国人大常委会第二十六次会议初次审议。草案共 6 章 81 条，是人工智能领域的基础性、综合性法律，此前国内主要依靠部委暂行办法分块监管。据新华社与央视报道，草案主要包括：坚持统筹发展和安全，国家建立人工智能协调机制，构建覆盖人工智能全生命周期的安全风险防治体系；加强全链条创新能力建设与全要素生态培育，促进技术研发、应用推广与产业发展；治理方面建立分级分类治理机制和动态适应的监管体系，明确伦理准则与安全治理的一般规定，并对关键人工智能的治理作出特别规定；就国际合作作出安排；明确不履行安全义务、造成严重后果等行为的法律责任，同时为各行业应用预留制度空间。</p>
+    </div>
+    <div class="blk why">
+      <div class="blk-k">关注理由</div>
+      <p>分级分类与全生命周期风险防治进入基础性法律，终端与智能体产品的安全评估、日志留存与责任划分需要有可追溯的安排，产品侧的合规定位不再只看部委办法。目前处在初审阶段，分级目录、关键人工智能的认定标准与配套细则均未公布，实施节奏取决于后续审议，按草案条文尚未生效。</p>
+    </div>
+    <div class="datum">来源：腾讯新闻（转央视新闻） / 新华社 <a href="https://news.qq.com/rain/a/20261228A08VUE00" target="_blank" rel="noopener">https://news.qq.com/rain/a/20261228A08VUE00</a></div>
+  </article>
+
+  <article class="card">
+    <span class="c-num"><b>05</b> / 05</span>
+    <h2 class="c-title">Anthropic 关闭 Claude 桌面端的隐藏设备校验并致歉</h2>
+    <div class="c-tags">
+      <span class="chip b">工具信任</span>
+      <span class="chip">客户端</span>
+    </div>
+    <div class="blk">
+      <div class="blk-k">事件</div>
+      <p>逆向研究者 WildVariable01 在 12 月下旬披露，Windows 版 Claude Desktop 内含加密模块 <code>umber-finch.bin</code>，运行时由 Anthropic 服务端下发密钥解锁；离线测试中该模块执行 153 次系统查询、生成 136 个字段的报告，涉及机器 ID、硬件序列号、安全芯片公钥、网络配置与键鼠活动等。Anthropic 员工、Claude Code 团队 Addy Osmani 于 12 月 27 日在 X 确认该模块是反滥用测试，用于识别批量注册与转售访问的账号，未读取对话内容；公司随后在支持文档中致歉，承认设备指纹的采集范围超出需要。按公司说明，测试在 Claude Desktop 上运行 12 月 15 日至 27 日，覆盖少于 10% 的 Free、Pro、Max、Ultra 个人账号，Team、Enterprise、API 账号与终端版 Claude Code 不在范围内；测试已对所有人关闭，采集的数据正在删除（法律要求保留的除外），iOS 与 Android 端的同类代码一并关闭，后续版本移除代码，公司承诺收紧内部审查流程。</p>
+    </div>
+    <div class="blk why">
+      <div class="blk-k">关注理由</div>
+      <p>反滥用要用的设备指纹与用户可核查之间的边界，这次由外部研究者先查出来、公司后补说明，说明客户端遥测的披露程度直接影响信任成本。企业把桌面客户端放进内网时，需要把隐私声明里的欺诈防范条目与实装采集项逐条对上；研究者还称终端版 Claude Code 另行采集含 Git 在内的数据，与桌面端范围不同，这决定了哪些客户端可以接入含代码的终端。</p>
+    </div>
+    <div class="datum">来源：The Decoder / Anthropic 支持文档 <a href="https://the-decoder.com/anthropic-apologizes-for-secretly-collecting-claude-users-device-data-and-says-its-deleting-it" target="_blank" rel="noopener">https://the-decoder.com/anthropic-apologizes-for-secretly-collecting-claude-users-device-data-and-says-its-deleting-it</a> · <a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude" target="_blank" rel="noopener">https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude</a></div>
+  </article>
+
+  <div class="tail">
+    <h2>采编说明</h2>
+    <p>本期条目基于公开网页、官方发布页与论文预印本整理，时间窗口 2026-12-24 至 2026-12-30。涉及基准成绩、成功率、Token 与成本、采购规模的数字保留原始口径与来源；机构自测结果未替代独立复现，规划数字截至发稿尚无交付记录。来源链接见各条目“来源”字段。</p>
+  </div>
+
+  <footer class="footer">
+    <span>LEION · DAILY AI · 第 144 期</span>
+    <span>公开信息整理 · 仅供参考 · 2026-12-30 09:35 GMT+8</span>
+  </footer>
+
+</div>
+</body>
+</html>

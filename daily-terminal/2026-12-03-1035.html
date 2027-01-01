@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEION · DAILY TERMINAL NO.71 · 2026-12-03</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header class="masthead">
+  <div class="mh-top"><b>LEION · DAILY TERMINAL</b><span>NO.71 · 2026-12-03 · 10:35 GMT+8</span></div>
+  <h1>手机一碰写进无电池墨水屏徽章，人形仿真与机器人中间件同周更新</h1>
+  <p class="mh-sub">Magic ePaper 让手机经 NFC 给无电池墨水屏徽章写图，HueLeaf 让 ESP32-C5 六色屏默认断网常驻；ProtoMotions 放出人形全身策略，Weld 用 Go 重写 ROS 2 数据面，AmberSight 与 XiaomiHub 补上录像与中枢容灾。</p>
+  <div class="spec-strip">
+    <div class="spec-cell"><span class="spec-k">本期扇区</span><span class="spec-v">智能屏显示 · 具身 · 服务端配套</span></div>
+    <div class="spec-cell"><span class="spec-k">入选</span><span class="spec-v">7 个仓库</span></div>
+    <div class="spec-cell"><span class="spec-k">检出口径</span><span class="spec-v">30 天内有推送 · 非 fork 非归档</span></div>
+  </div>
+</header>
+
+<div class="lede">
+  <p>墨水屏这一格的写入口在往手机挪。Magic ePaper 不做服务端也不做网关，它把排版放在 Flutter 应用里，靠 NFC 让手机给徽章供电并写图，徽章侧因此可以没有电池；HueLeaf 走另一条路，固件默认关掉 Wi-Fi、只保留上一帧，需要改内容时才开临时热点，省电的逻辑写在状态机里而不是硬件上。</p>
+  <p>具身这一格，一条是训练侧，一条是验收侧。ProtoMotions 把四个物理后端收进同一套配置，外加一个能跟踪、能转向、能自己爬起来的全身策略；sensor-onboarding 不打磨策略，它管的是传感器接进来之后数据算不算数，时间戳、时钟域、单位、缺口、时延逐项过一遍。</p>
+  <p>服务端配套这一格有三件事。Weld 换掉的是 ROS 2 的数据面，用 Go 写、兼容 rmw、把 DDS 与 MQTT 放进同一个平面；AmberSight 把家用录像机的活接过来，Rust 单二进制、接 RTSP 与 ONVIF；XiaomiHub 把小米中枢的备网关做成 27 MB 的侧车，主中枢掉线才升主。</p>
+</div>
+
+<div class="sec-head"><span class="n">01 — 智能屏显示</span><span class="t">墨水屏的写入口挪到手机，刷新策略改成按需开网</span></div>
+
+<article class="entry">
+  <span class="entry-no">1</span>
+  <div class="e-head">
+    <h2 class="e-name">Magic ePaper <span>fossasia/magic-epaper-app</span></h2>
+    <div class="e-meta"><span class="tag star">⭐ 1092</span><span class="tag">智能屏显示</span><span class="tag">部署: 应用（Flutter 手机与桌面）</span><span class="tag warn">商业化: 中</span><span class="tag up">无 release</span><span class="tag">推送 2026-12-01</span></div>
+  </div>
+  <p class="e-line"><b>定位</b>手机端排版，一碰 NFC 把画面写进无电池墨水屏徽章的开源应用。</p>
+  <p class="e-line"><b>亮点</b>照片导入自带抖动处理，可以直接画图、加文字、生成二维码与条码，也能从现成卡片模板起手；徽章侧没有电池也没有接口，靠手机 NFC 取电写图，硬件成本和维护都压在一次性的徽章上；FOSSASIA 维护，多语言走 Weblate，桌面版同仓。Apache-2.0 授权。</p>
+  <p class="e-line"><b>商业化</b>中：无电池 NFC 墨水屏徽章已经是现成品类，软件开源等于谁都能做配套；能卖的是徽章本体，以及会议、展会这类批量定制的差价，单卡毛利取决于屏与取电方案。</p>
+  <div class="risk"><b>风险与坑</b>写入成功率受手机 NFC 天线位置影响，机型差异不小；不同面板的抖动参数要按屏单独调；没有正式发版，应用商店的分发口径要自己确认。</div>
+</article>
+
+<article class="entry">
+  <span class="entry-no">2</span>
+  <div class="e-head">
+    <h2 class="e-name">HueLeaf Base 社区固件 <span>tankey33/ESP32-C5-display-epd-3.7inch-480x720</span></h2>
+    <div class="e-meta"><span class="tag star">⭐ 22</span><span class="tag">智能屏显示</span><span class="tag">部署: 固件（ESP32-C5）</span><span class="tag warn">商业化: 弱</span><span class="tag up">v2026.12.02.3 · 2026-12-02</span><span class="tag">推送 2026-12-02</span></div>
+  </div>
+  <p class="e-line"><b>定位</b>把鱼鹰光电 3.7 寸 480×720 六色墨水屏开发板改成离线桌面信息屏的社区固件。</p>
+  <p class="e-line"><b>亮点</b>平时 Wi-Fi 关闭、屏幕保留上一帧，要传图或改待办时长按 BOOT 开临时热点，手机或电脑进设备自带网页后台改；功能覆盖离线日历、天气缓存、SD 相册、待办、行程与历史上的今天；提供预编译固件与 Windows 一键刷机脚本，ESP-IDF 5.5.4 构建，常用字库内置不必插卡。Apache-2.0 授权。</p>
+  <p class="e-line"><b>商业化</b>弱：固件是免费二次开发，出货在开发板厂商手里；真正值钱的是「默认断网、按需开热点」这套省电状态机，做电子价签与桌面屏的团队可以直接借。</p>
+  <div class="risk"><b>风险与坑</b>22 星，单人维护，README 自己写明部分功能尚未上板验收；罕见字暂以方框显示，SD 字库动态装载还没实现；默认色板只是近似值，实物色差要自己校。</div>
+</article>
+
+<div class="sec-head"><span class="n">02 — 具身</span><span class="t">人形训练框架收拢四个物理后端，传感器接入开始有了验收关口</span></div>
+
+<article class="entry">
+  <span class="entry-no">3</span>
+  <div class="e-head">
+    <h2 class="e-name">ProtoMotions <span>NVlabs/ProtoMotions</span></h2>
+    <div class="e-meta"><span class="tag star">⭐ 2528</span><span class="tag">具身</span><span class="tag">部署: 源码（Python，GPU 仿真）</span><span class="tag warn">商业化: 中</span><span class="tag up">v3.3 · 2026-11-10</span><span class="tag">推送 2026-12-01</span></div>
+  </div>
+  <p class="e-line"><b>定位</b>英伟达研究院的 GPU 仿真与学习框架，训练物理仿真人形与数字人。</p>
+  <p class="e-line"><b>亮点</b>一套代码接四个物理后端，Newton 1.0、IsaacLab 3.0、IsaacGym Preview 4 与 MuJoCo 3+ 都在支持列表里，动作模仿、全身跟踪、场景交互共用同一份配置；十月底放出 Metatron，一个策略网络同时处理动作跟踪、转向、路径跟随、稀疏身体目标、场景交互与摔倒后起身，Unitree G1 上直接跑，浏览器里有交互演示与六机竞速。Apache-2.0 授权，文档与 API 在线。</p>
+  <p class="e-line"><b>商业化</b>中：框架本身开源，能卖的是背后的算力、整机与训练服务；对人形团队来说它把仿真到真机的配置成本压下来，配套的 G1 策略可以直接当验收基线。</p>
+  <div class="risk"><b>风险与坑</b>IsaacGym 分支要注册开发者账号单独下载，不是装上就能跑；四个人形之外的场景要自己搭；11 个未关议题，版本迭代快，Metatron 权重与框架版本必须对上。</div>
+</article>
+
+<article class="entry">
+  <span class="entry-no">4</span>
+  <div class="e-head">
+    <h2 class="e-name">sensor-onboarding <span>ianhequn/agent-home-robot-hub</span></h2>
+    <div class="e-meta"><span class="tag star">⭐ 189</span><span class="tag">具身</span><span class="tag">部署: 源码（Agent Skill ＋ Python 校验器）</span><span class="tag warn">商业化: 弱</span><span class="tag up">无 release</span><span class="tag">推送 2026-11-29</span></div>
+  </div>
+  <p class="e-line"><b>定位</b>给具身系统接入传感器反馈的 Agent Skill，配一个可执行的校验器，把每条观测变成可复核的上线记录。</p>
+  <p class="e-line"><b>亮点</b>校验器查时间戳顺序、时钟域一致、期望帧与单位、采样缺口、时延阈值与设备状态，输出能跟设备记录放一起的 JSON 报告；安装走 Skills CLI，Codex、Claude Code、Cursor、Copilot、Antigravity、Windsurf 都能装，也能直接拷 SKILL.md 当任务上下文；README 明确写了样例是合成数据，跑通只证明校验器本身可用。MIT 授权。</p>
+  <p class="e-line"><b>商业化</b>弱：更像规范与流程工具，本身卖不动；价值在于把「传感器接进来算不算数」这一步变成可审计的关口，做整机交付的团队可以直接借这套检查表。</p>
+  <div class="risk"><b>风险与坑</b>只验证了合成 JSONL 与安装路径，真机上的结果没有公开；189 星的仓靠单人维护；当质量门用要自己补标定与回归。</div>
+</article>
+
+<div class="sec-head"><span class="n">03 — 服务端配套</span><span class="t">机器人中间件换语言重写，家居侧补录像与容灾网关</span></div>
+
+<article class="entry">
+  <span class="entry-no">5</span>
+  <div class="e-head">
+    <h2 class="e-name">Weld <span>podomy/weld</span></h2>
+    <div class="e-meta"><span class="tag star">⭐ 100</span><span class="tag">服务端配套</span><span class="tag">部署: 源码（Go）</span><span class="tag warn">商业化: 中</span><span class="tag up">v1.1.1 · 2026-11-20</span><span class="tag">推送 2026-11-28</span></div>
+  </div>
+  <p class="e-line"><b>定位</b>用 Go 重写的机器人中间件，在线上与 ROS 2 兼容，同时原生支持 DDS 与 MQTT。</p>
+  <p class="e-line"><b>亮点</b>一个无主节点的数据面同时承载话题、服务、动作与参数，首个后端是 CycloneDDS；通过 rmw_weld 把现有 ROS 2 节点直接跑在新后端上，QoS、guard condition、waitset、loans、内容过滤、活跃度与动态类型都对上；同机对比 ROS 2 延迟低约 68%，到 100 kHz 不丢包，ROS 2 在 10 kHz 就开始丢；DDS 与 MQTT 之间可按需桥接。仓库自带 110 行基准矩阵。</p>
+  <p class="e-line"><b>商业化</b>中：BUSL-1.1 留了商业授权的口子，车与工业机队的中间件本来就有付费习惯；能卖的是支持、长期版本与跨传输桥接。</p>
+  <div class="risk"><b>风险与坑</b>建仓才两周，生产环境等于零验证；BUSL 对生产使用另有条款，商用前要读原文并谈授权；目前只实现 CycloneDDS 一个后端，其他 DDS 实现还没接。</div>
+</article>
+
+<article class="entry">
+  <span class="entry-no">6</span>
+  <div class="e-head">
+    <h2 class="e-name">AmberSight <span>HuskerMinion/AmberSight</span></h2>
+    <div class="e-meta"><span class="tag star">⭐ 68</span><span class="tag">服务端配套</span><span class="tag">部署: 源码（Rust 单二进制）</span><span class="tag warn">商业化: 弱</span><span class="tag up">v0.13.13 · 2026-12-03</span><span class="tag">推送 2026-12-03</span></div>
+  </div>
+  <p class="e-line"><b>定位</b>Rust 写的自托管录像与 AI 检测服务端，Windows、Linux、macOS 都能跑。</p>
+  <p class="e-line"><b>亮点</b>接 RTSP 与 ffmpeg 能读的流，做移动侦测、分段录制、带前后留存的片段拼接，另给网页看板与 JSON 接口；标签里列了 ONVIF、Reolink、Home Assistant 的 MQTT 与树莓派，说明接入面按成品摄像机与家居平台铺；单一二进制、不另起数据库；版本一天一更，节奏很密。</p>
+  <p class="e-line"><b>商业化</b>弱：PolyForm 非商用许可把商业嵌入堵死了；作者自己在做托管服务与打赏，说明变现走的是托管，接它做产品必须先谈授权。</p>
+  <div class="risk"><b>风险与坑</b>版本还在 0.13，配置与接口随时会动；检测模型与算力要求没写在首页，树莓派上的实际帧率要自己测；非商用许可对内部部署的边界要读原文。</div>
+</article>
+
+<article class="entry">
+  <span class="entry-no">7</span>
+  <div class="e-head">
+    <h2 class="e-name">XiaomiHub <span>elvin-li/xiaomihub</span></h2>
+    <div class="e-meta"><span class="tag star">⭐ 50</span><span class="tag">服务端配套</span><span class="tag">部署: 容器（HAOS 插件 / Docker / macOS）</span><span class="tag warn">商业化: 弱</span><span class="tag up">无 release</span><span class="tag">推送 2026-12-02</span></div>
+  </div>
+  <p class="e-line"><b>定位</b>小米中枢的备网关与本地直连网关，一个 Python 守护进程跑在 HAOS、Docker 或 macOS 上。</p>
+  <p class="e-line"><b>亮点</b>用 mDNS 跟住局域网主中枢，建 mTLS 备用链路做文件与热数据同步，只有探测不到主中枢时才升主接管，恢复后自动交还；纯侧车模式约 27 MB 内存，载入去壳官方包约 95 MB；自带 UniHome Link 二进制长连接服务端，不另部署 MQTT Broker 也能推事件，BlueZ 与 CoreBluetooth 都能被动扫 MiBeacon 广播并解 0xFE95；另带 Home Assistant 的 MQTT 自动发现。</p>
+  <p class="e-line"><b>商业化</b>弱：许可写明源码公开、仅限个人非商用、禁衍生，商业用途要作者书面授权；价值在把小米生态的容灾与本地直连补齐，能借的是工程思路。</p>
+  <div class="risk"><b>风险与坑</b>行为依赖官方 central_software_pack，厂商一改接口就可能失效；Mesh 代理断开时子设备被置为只读；建仓三天没有发版，出问题只能自己读代码。</div>
+</article>
+
+<div class="tail">
+  <h2>本期判断</h2>
+  <ol>
+    <li>墨水屏的竞争从屏和驱动挪到了「怎么往里写」。手机 NFC 给徽章供电写图，等于把设备的电池、接口与配网一起删掉；另一条路是默认断网、按需开热点，把功耗压到只剩一帧静止画面。两条路都不需要新的显示技术，省的是整机的物料与运维。</li>
+    <li>具身这一层的分工越来越细。训练侧在收拢后端，一个框架同时接住 Newton、IsaacLab、IsaacGym 与 MuJoCo，策略从单一跟踪走向跟踪、转向、起身合一的全身控制；验收侧开始把传感器数据本身当作对象，时间戳、时钟域、单位、缺口逐项校验，把「能跑」和「算数」分开。</li>
+    <li>服务端配套在换底座。机器人中间件开始用 Go 重写数据面并保持 ROS 2 兼容，DDS 与 MQTT 走同一个平面；家居侧则是把成品摄像机和厂商中枢接进来，一边补录像与检测，一边补容灾与本地直连。共同点是不再自造硬件，改写的是中间那层协议与调度。</li>
+  </ol>
+</div>
+
+<div class="colophon"><span>整理 Leion</span><span>2026-12-03 10:35 GMT+8</span></div>
+
+</div>
+</body>
+</html>

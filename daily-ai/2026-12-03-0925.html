@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEION · DAILY AI 第 123 期 2026-12-03</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="masthead">
+    <div class="mh-top">
+      <span><b>LEION · DAILY AI</b></span>
+      <span>2026-12-03 · 第 123 期</span>
+    </div>
+    <h1>开源编码模型在 DeepSWE 上超过同代闭源旗舰，语音首字延迟压到 0.39 秒</h1>
+    <p class="mh-sub">Amazon 开源 1.1T 参数编码模型 Ergo，DeepSWE 74.2 高于 Opus 5.5 与 GPT-6 Astra；Google 把实时语音首字延迟压到 0.39 秒并接入 12 月 10 日的智能眼镜；Ai2 公开网页智能体的权重与强化学习配方；Bret Taylor 的 Truss 要求代码随附证明；中国邮政杭州分拣场跑起 45 台人形机器人。</p>
+    <div class="spec-strip">
+      <div class="spec-cell"><span class="spec-k">本期条目</span><span class="spec-v">5 条</span></div>
+      <div class="spec-cell"><span class="spec-k">覆盖方向</span><span class="spec-v">AI coding · Agent · 终端智能 · 具身智能</span></div>
+      <div class="spec-cell"><span class="spec-k">时间窗</span><span class="spec-v">2026-11-27 至 2026-12-02</span></div>
+    </div>
+  </header>
+
+  <article class="card">
+    <span class="c-num"><b>NO.01</b> · AI coding · 开放权重</span>
+    <h2 class="c-title">Amazon 开源 1.1T 参数编码模型 Ergo，DeepSWE 74.2 超过 Opus 5.5</h2>
+    <div class="c-tags"><span class="chip b">12 月 1 日在 re:Invent 发布，Amazon Frontier Model Research 出品，总参 1.1 万亿、每个 Token 激活 550 亿，100 万 Token 上下文、12.8 万 Token 输出</span><span class="chip">DeepSWE 得 74.2%，仅次于 Kimi K3.1 Pro 的 77.9%，高于 Claude Opus 5.5 的 71.3% 与 GPT-6 Astra 的 71.2%</span><span class="chip">权重在 Hugging Face 开放，首日支持 SGLang 与 vLLM，可在 Claude Code、Codex、OpenCode、Kiro 中调用</span><span class="chip">Bedrock 上跑在 Trainium3，输出超过每秒 400 Token，每百万输入 Token 1 美元、输出 3 美元</span><span class="chip o">长程任务是短板：内部 Ultra Long Horizon 20.5 分，Opus 5.5 为 60.1、Fable 5.2 为 72.6</span></div>
+    <div class="blk">
+      <span class="blk-k">事件简述</span>
+      <p>12 月 1 日，Amazon Frontier Model Research（FMR）在 re:Invent 发布 Ergo，面向软件工程与智能体工作流。模型是稀疏 MoE，总参 1.1 万亿，每个 Token 只走其中约 550 亿，上下文 100 万 Token，单次输出上限 12.8 万 Token。官方称其基础模型训练算力效率是 Kimi K3.1 Pro 的 19.6 倍。权重在 Hugging Face 开放，可用 SGLang 或 vLLM 在自有硬件上运行，官方列出 Claude Code、Codex、OpenCode 与 Kiro 作为可接入的编程工具。</p>
+      <p>编码基准上，DeepSWE 得 74.2%，在参评模型中排第二，仅次于 Kimi K3.1 Pro 的 77.9%，高于 Claude Opus 5.5 的 71.3% 与 GPT-6 Astra 的 71.2%；FrontierSWE v2 得 31.5%，Terminal-Bench 4.0 得 46.2%，两者都是美国开放权重模型中的最高分。内部 FMR-Bench 的 AI SWE 项目得 65.4%，高于所有开放权重对手，仍低于 Opus 5.5 的 85.3% 与 GPT-6 Astra 的 80.8%。差距集中在长程与终端科学任务：Ultra Long Horizon 只有 20.5 分，Opus 5.5 为 60.1、Fable 5.2 为 72.6；Terminal-Bench Science 0.1 得 21.3%，GPT-6 Astra 为 67.9%。</p>
+      <p>服务侧跑在 AWS Trainium3 上，Bedrock 输出超过每秒 400 Token，定价为每百万输入 Token 1 美元、输出 3 美元，官方称为同能力模型中成本的一小部分。发布示例包括从一句 13 个词的提示出发，用标准库写出限流库的完整实现与测试，48 项隐藏测试全部通过。</p>
+    </div>
+    <div class="blk why">
+      <span class="blk-k">关注理由</span>
+      <p>开放权重的编码模型第一次在同代基准上压过闭源旗舰，价格同时落到每百万 Token 一美元与三美元。对自建编码智能体的团队，权重可下载意味着可以私有化部署、按自有代码库微调，不必把源码上下文交给外部接口，这一点在受控环境里比多几个点分数更实际。</p>
+      <p>选型要按任务边界切开看。中短任务与工具调用它已经够用，长程任务与终端科学任务差得很远，Ultra Long Horizon 只有对手的三分之一到四分之一。把它放在受控的单仓改造、测试补全、脚本生成上是合适的位置，放在跨天、多阶段的迁移项目上会暴露短板。</p>
+    </div>
+    <div class="blk">
+      <span class="blk-k">来源</span>
+      <p>Amazon <a href="https://www.aboutamazon.com/amazon-ergo">aboutamazon.com</a> ｜ MarkTechPost <a href="https://www.marktechpost.com/2026/12/01/amazon-ergo-open-weight-coding-model">marktechpost.com</a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <span class="c-num"><b>NO.02</b> · 终端智能 · 实时语音</span>
+    <h2 class="c-title">Gemini 4 Live 把语音首字延迟压到 0.39 秒，并接入 12 月 10 日的智能眼镜</h2>
+    <div class="c-tags"><span class="chip b">12 月 2 日发布，首字音频延迟从 1.18 秒降到 0.39 秒，官方称比 Gemini 3.8 Live 快三倍以上</span><span class="chip">高思考档在 Tau Voice v2 得 79.6%，3.8 Live 为 65.1%；多步工具调用在后台并行，模型先回应再补结果</span><span class="chip">Live Translate 覆盖 70 多种语言，首次翻译启动从 3 秒以上降到 2 秒以下，外测为 1.83 秒</span><span class="chip">开发者可用 2,000 多种预设音色、自定义声音复刻与主动视频；活跃音频合计约每分钟 0.023 美元</span><span class="chip">已进入 Gemini 应用、搜索、翻译、Meet、AI Studio 与 Antigravity，12 月 10 日发布的智能眼镜搭载</span></div>
+    <div class="blk">
+      <span class="blk-k">事件简述</span>
+      <p>12 月 2 日，Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate。两个模型都走原生音频通路，开发者通过有状态的 WebSocket 持续推送 16kHz 音频与每秒最多一帧的图像，模型直接回流 24kHz 音频，省掉语音转文字、推理、文字转语音三段串联的等待。Gemini 4 Live 的首字音频延迟从 Gemini 3.8 Live 的 1.18 秒降到 0.39 秒，高思考档在 Tau Voice v2 上得 79.6%，上一代为 65.1%。</p>
+      <p>这一代把对话节奏与推理深度拆开：简单问答用低思考档即时回应，遇到查单、核验政策、协调预订这类多步任务时，模型先在后台并行发起工具调用，同时给用户一句回应，再补齐结果。开发者侧新增 2,000 多种预设音色、自定义声音复刻与主动视频。主动视频让智能体持续观看摄像头或屏幕画面，在画面出现异常时主动开口，不用等用户提问；官方在 OmniInteract 上给出 0.620 的分数，高于 MiniCPM-o 4.5 的 0.368。Live Translate 覆盖 70 多种语言，首次翻译启动时间从 3 秒以上压到 2 秒以下，并加入回声抑制，便于扬声器与穿戴设备播放。</p>
+      <p>价格上，Gemini 4 Live 的活跃音频合计约每分钟 0.023 美元，VentureBeat 对比后称比 ElevenLabs 低 3.5 倍以上，比 OpenAI、Phonic AI 与 xAI 的旗舰语音方案低约三倍。落地入口包括 Gemini 应用、搜索、Google 翻译、Meet、AI Studio 与 Gemini Live API、Antigravity，12 月 10 日发布的智能眼镜也会搭载。</p>
+    </div>
+    <div class="blk why">
+      <span class="blk-k">关注理由</span>
+      <p>语音交互的门槛从能否听懂变成等待多短。0.39 秒已经接近人类对话的轮换间隙，语音智能体可以承接查单、改签、导览这类多步任务，用户不必在沉默里猜它是否还在工作。按分钟计价约 0.023 美元，云侧语音能力可以直接嵌进眼镜、座舱与陪伴设备，端侧只保留唤醒与音频链路，硬件成本与功耗压力随之下降。</p>
+      <p>速度与任务完成率并不同步。VentureBeat 的对比显示它在复杂智能体任务上仍落后 Phonic AI 最多 7.5 个百分点，略低于 GPT-Live-1；翻译准确度与自然度也略低于 Qwen 3.8 LiveTranslate。做终端选型时，延迟与价格可以直接采信，多步任务的成功率要靠自己的场景复测，尤其是噪声环境与方言口音。</p>
+    </div>
+    <div class="blk">
+      <span class="blk-k">来源</span>
+      <p>Google Blog <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate">blog.google</a> ｜ VentureBeat <a href="https://venturebeat.com/technology/google-unveils-gemini-4-live-and-live-translate-undercutting-elevenlabs-and-flagship-openai-voice-models-by-3x">venturebeat.com</a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <span class="c-num"><b>NO.03</b> · AI Agent · 网页操作</span>
+    <h2 class="c-title">Ai2 放出 MolmoWeb 2，网页智能体的权重与训练配方一起公开</h2>
+    <div class="c-tags"><span class="chip b">12 月 2 日发布 4B、8B、27B 三个尺寸，权重、训练数据、技术报告、数据生成管线、训练代码与评测工具全部开放</span><span class="chip">27B 在 Odysseys 上完美完成 46.0% 的复杂浏览任务，高于 Claude Opus 4.6 报告的 44.5%</span><span class="chip">Online-Mind2Web 任务成功率从监督微调后的 64.8% 升到强化学习后的 75.3%</span><span class="chip">有害请求拒绝率从初训后的 61.9% 升到 95.5%，训练中没有为拒绝行为单独设置奖励</span><span class="chip">基于 Qwen3.5，异步强化学习让每步训练约快三倍，判分模型一次调用评估整段浏览过程</span></div>
+    <div class="blk">
+      <span class="blk-k">事件简述</span>
+      <p>12 月 2 日，Allen Institute for AI（Ai2）发布 MolmoWeb 2，一组可以直接在真实网站上执行长程任务的视觉网页智能体，提供 4B、8B、27B 三个尺寸，权重、训练数据、技术报告、数据生成管线、训练代码与评测工具一并开放。模型基于 Qwen3.5 多模态底座，先做两阶段监督微调，再在真实网站上做强化学习：智能体自己尝试任务，由一个模型判分器判断是否完成，再从反馈里学习。训练数据 MolmoWebMix 2 扩充到 3.4 万条浏览轨迹，覆盖多站点流程与安全样本。</p>
+      <p>27B 模型在 Odysseys 上完美完成 46.0% 的复杂浏览任务，高于 Claude Opus 4.6 报告的 44.5%；在覆盖真实站点的 Online-Mind2Web 上，任务成功率从监督微调后的 64.8% 升到强化学习后的 75.3%。安全侧的提升更明显：在 WebTailBench-Refusals 上，有害请求拒绝率从初训后的 61.9% 升到 95.5%，训练过程没有为拒绝行为单独设置奖励，靠的是安全样本与强化学习共同作用。</p>
+      <p>工程上有两处取舍值得看。训练在真实网站上跑，页面加载慢、任务时长不均，Ai2 改用异步强化学习，让模型从已完成的尝试里学习，其余浏览器会话继续运行，每步训练约快三倍。判分也做了合并，把整段浏览过程放进一次模型调用评估，不再逐张截图判断。</p>
+    </div>
+    <div class="blk why">
+      <span class="blk-k">关注理由</span>
+      <p>网页智能体的训练方法第一次完整公开，示范数据、在线强化学习与安全样本三部分都能复现，团队可以拿 4B 或 8B 版本在自己的站点上继续训练，不必依赖闭源接口。对做浏览器自动化与客户端操作的团队，这提供了从演示到可改造的起点。</p>
+      <p>46% 的完美完成率说明超过一半的复杂流程仍会失败，产品设计必须保留人工接管、失败重试与关键步骤确认。拒绝率从 61.9% 到 95.5% 的提升同样关键，网页智能体能上线的前提是知道哪些请求不该执行，否则一次误操作就足以让整条自动化流程被停用。</p>
+    </div>
+    <div class="blk">
+      <span class="blk-k">来源</span>
+      <p>Ai2 Blog <a href="https://allenai.org/blog/molmoweb2">allenai.org</a> ｜ Hugging Face <a href="https://huggingface.co/blog/allenai/molmoweb2">huggingface.co</a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <span class="c-num"><b>NO.04</b> · AI coding · 形式化验证</span>
+    <h2 class="c-title">Bret Taylor 发布 Truss 原型，要求智能体写的代码随附证明</h2>
+    <div class="c-tags"><span class="chip b">11 月 30 日在 GitHub 公开（finiteloop/truss），定位为面向智能体编写软件的语言，目前是原型</span><span class="chip">包的基本单位是 contract，声明数据结构、函数与形式化验证的行为，包括返回值、可访问内存与可修改状态</span><span class="chip">实现方须随源码提交 package.proof；下游依赖时编译器按 contract 生成证明，绑定实现时只做快速核验</span><span class="chip">验证覆盖代码生成与分别编译：编译期证明转换保持可观察行为，链接规则保证与合规实现组合后保证仍然成立</span><span class="chip o">没有独立的安全或性能评测，作者说明写作阶段需要更多推理与 Token</span></div>
+    <div class="blk">
+      <span class="blk-k">事件简述</span>
+      <p>11 月 30 日，Bret Taylor 在 GitHub 公开 Truss，一个面向智能体编写软件的语言原型。设计前提是代码不再由人手写：传统语言优化人的编辑效率，Truss 优化人的核验效率，把正确性放在便利性之前，允许智能体在写作阶段多花推理与 Token，换取长期可靠性。</p>
+      <p>包的基本单位是 contract。contract 声明数据结构与函数，并写明可验证的行为：返回什么、能访问哪段内存、能修改哪些状态。实现方（provider）必须证明自己满足 contract 的全部声明，证明以 package.proof 的形式与源码一起发布。下游程序依赖 contract 时，编译器依据 contract 生成正确性证明；把 contract 绑定到具体实现时，用实现方提供的证据做核验，官方称这一核验比重新构造证明快一个数量级。验证延伸到代码生成与分别编译：编译器证明自己的转换保持原函数体可观察的行为，单独的链接规则保证与合规实现组合后保证仍然成立。仓库里有排序、SHA-256、HTTP 响应分帧、ZIP 解包、JSON 字符串等带证明的标准库示例。</p>
+      <p>作者自己说明这是原型，目的是开启讨论，没有给出独立的安全或性能评测，也没有公开大规模代码库上的编译与证明耗时。</p>
+    </div>
+    <div class="blk why">
+      <span class="blk-k">关注理由</span>
+      <p>把验证从评审流程搬进语言与包格式，是智能体写代码的一条具体解法：写作时多花 Token 产出证明，评审者读 contract 与证明，不必逐行读实现。这条路径对第三方依赖同样成立，证明随包发布，下游只做核验，供应链上的信任成本随之下移，这正好对应智能体自动引入依赖时最难审的部分。</p>
+      <p>短期能借鉴的是评审流程的改造方向：把接口语义写成可检查的契约，让智能体交证据而不是交说明。语言本身离生产很远，没有评测、没有生态，编译与证明成本也未公开，跟进时按研究方向看待更合适。</p>
+    </div>
+    <div class="blk">
+      <span class="blk-k">来源</span>
+      <p>GitHub <a href="https://github.com/finiteloop/truss">github.com/finiteloop/truss</a> ｜ Digg <a href="https://digg.com/ai/g0irnohb">digg.com</a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <span class="c-num"><b>NO.05</b> · 具身智能 · 分拣部署</span>
+    <h2 class="c-title">45 台人形机器人在中国邮政杭州分拣中心跑到每小时 1,200 件</h2>
+    <div class="c-tags"><span class="chip b">ROBOTERA 11 月 27 日公布，45 台人形机器人自 2026 年 4 月起在中国邮政杭州邮区中心运行</span><span class="chip">处理量从初期每小时 500 至 600 件提升到峰值测试约 1,200 件，准确率超过 90%</span><span class="chip">作业内容为从传送带取件、翻转包裹使条码朝上、放到供件台，并识别与剔除异形件，避免卡住输送线</span><span class="chip">公司称这是中国邮政体系内规模最大的人形机器人测试部署，杭州方面计划继续扩充智能分拣与安检系统</span></div>
+    <div class="blk">
+      <span class="blk-k">事件简述</span>
+      <p>ROBOTERA 11 月 27 日公布，45 台人形机器人在中国邮政杭州邮区中心的分拣场地上岗，自 2026 年 4 月起持续运行。处理量从初期每小时 500 至 600 件，提升到峰值测试时约 1,200 件，作业准确率超过 90%。</p>
+      <p>机器人做的是分拣线上最不规整的一段：从传送带取件，翻转包裹让条码朝向读码器，再放到供件台上，由自动分拣系统接手。它们还负责识别异形件，遇到尺寸或包装不适合标准输送的包裹就分流出去，避免卡线。官方称这是中国邮政体系内规模最大的人形机器人测试部署，杭州方面计划继续扩充智能分拣与安检系统。</p>
+    </div>
+    <div class="blk why">
+      <span class="blk-k">关注理由</span>
+      <p>分拣里最难的部分是取件、翻面与异形件处理，正好是固定输送线做不了的动作，人形在这里补的是人工位，整条线仍然靠既有自动化。每小时 1,200 件与 90% 的准确率说明在结构化场地里已经能承担一部分工位，但准确率还没到无人值守的水平，班次编排与人工兜底必须保留。</p>
+      <p>这类混合工位是近期最现实的部署形态：标准件走输送线，异形件与临时工位交给人形，运行数据回流训练。对做具身产品的团队，场景选择比本体参数更决定成败，场地规整、任务重复、节拍可测的岗位先跑通，比追求通用能力更快拿到可用数据。</p>
+    </div>
+    <div class="blk">
+      <span class="blk-k">来源</span>
+      <p>ROBOTERA 公告 <a href="https://www.prnewswire.com/news-releases/robotera-puts-45-humanoid-robots-into-large-scale-fleet-operations-at-china-post-302951216.html">prnewswire.com</a> ｜ The Robotics Media <a href="https://theroboticsmedia.com/article/robotera-45-humanoid-robots-china-post-hangzhou">theroboticsmedia.com</a></p>
+    </div>
+  </article>
+
+  <div class="tail">
+    <h2>待跟踪</h2>
+    <ol>
+      <li>Ergo 权重在自有硬件上的实际吞吐与微调效果，长程任务短板能否靠后训练补上。</li>
+      <li>Gemini 4 Live 在噪声环境与多语种场景下的表现，主动视频在眼镜上的功耗与误触发率。</li>
+      <li>MolmoWeb 2 在中文站点与登录态页面上的成功率，人工接管机制的接入方式。</li>
+      <li>Truss 是否出现第三方包与真实项目采用，证明生成的成本与验证时间。</li>
+      <li>中国邮政杭州分拣场的准确率能否继续提升，其他邮区中心是否复制这套混合工位。</li>
+    </ol>
+  </div>
+
+  <footer class="colophon">
+    <span>整理：Leion</span>
+    <span>· 2026-12-03 09:25 GMT+8</span>
+  </footer>
+</div>
+</body>
+</html>

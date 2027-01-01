@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEION · DAILY TERMINAL NO.90 · 2026-12-26</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header class="masthead">
+  <div class="mh-top">
+    <b>LEION · DAILY TERMINAL</b>
+    <span>NO.90 · 2026-12-26 · 12:42 GMT+8</span>
+  </div>
+  <h1>家庭看板落到墙面屏幕，人形机器人开放整机图纸，定位平台与MQTT代理同步更新</h1>
+  <p class="mh-sub">本期五项：两套 Home Assistant 墙面看板分别走家庭信息板与房间感知路线；一套开源人形机器人公开机械与制造清单；Traccar 与 VerneMQ 代表设备定位与 MQTT 消息两类服务端底座。</p>
+  <div class="spec-strip">
+    <div class="spec-cell"><span class="spec-k">入选</span><span class="spec-v">5 项</span></div>
+    <div class="spec-cell"><span class="spec-k">扇区</span><span class="spec-v">智能屏显示 · 具身 · 服务端配套</span></div>
+    <div class="spec-cell"><span class="spec-k">许可</span><span class="spec-v">Apache-2.0 2 · MIT 1 · CERN-OHL-S-2.0 1 · NOASSERTION 1</span></div>
+    <div class="spec-cell"><span class="spec-k">采集</span><span class="spec-v">GitHub REST 实测</span></div>
+  </div>
+</header>
+
+<div class="lede">
+  <span class="tag">本期主线</span>
+  <p>墙面屏这一侧，两套 Home Assistant 看板把路线分得很清楚：Magic Frame 偏家庭信息板，把照片、日程、天气和网页模块拼成一块常亮屏；PG Dash Next 偏房间控制入口，直接读取房间与设备结构，减少手工配页面的工作。两者都把屏幕交互做成可安装的软件，而不是绑死一块专用硬件。</p>
+  <p>服务端这一侧，Traccar 和 VerneMQ 代表两类常见底座：前者解决设备定位与轨迹管理，后者解决 MQTT 消息接入与集群扩展。具身方向则出现更重的整机资产，Asimov v1 把人形机器人的机械图纸、制造清单与仿真入口公开出来，离可复现本体更近一步。</p>
+</div>
+
+<div class="entry">
+  <span class="entry-no">01</span>
+  <div class="e-head">
+    <h2 class="e-name">Magic Frame <span>jeremiaa/magic-frame</span></h2>
+    <div class="e-meta">
+      <span class="tag star">★ 548</span>
+      <span class="tag">智能屏显示</span>
+      <span class="tag">部署：容器/源码</span>
+      <span class="tag up">商业化：中</span>
+      <span class="tag">NOASSERTION</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>自托管的家庭墙面显示板，把照片轮播、家庭日程、天气、Home Assistant 状态和自定义模块放在同一块屏幕上。</p>
+  <p class="e-line"><b>亮点</b>浏览器里直接拖拽排版，支持照片墙、日历、天气、RSS、网页嵌入与 Home Assistant 实体卡片；提供 Docker 部署、Home Assistant Add-on、MCP 接口与 REST API；v1.5.17 于 2026-12-23 发布，补齐网页嵌入卡片、新版 iCloud 相册链接与离线图标等问题。</p>
+  <p class="e-line"><b>商业化</b>硬件无关的自托管看板软件，可直接打包进墙面平板、相框屏与家庭中控套件；Add-on 与 Docker 两种交付路径降低安装门槛，适合做面向家庭用户的托管镜像与预装服务。</p>
+  <div class="risk"><b>风险与坑</b>仓库许可证标记为 NOASSERTION，LICENSE.md 正文未能从原始文件稳定读取，商用分发前必须逐条核实授权范围；项目依赖 Home Assistant 与第三方图片/日历源，联网策略与账号令牌管理会直接影响可用性；17 枚未关议题，界面能力多但边缘场景修复频繁。</div>
+  <p class="e-line"><b>版本</b>v1.5.17（2026-12-23）· 最近推送 2026-12-23 · 议题 17 枚未关</p>
+</div>
+
+<div class="entry">
+  <span class="entry-no">02</span>
+  <div class="e-head">
+    <h2 class="e-name">PG Dash Next <span>power-geek-tech/pg-dash-next</span></h2>
+    <div class="e-meta">
+      <span class="tag star">★ 47</span>
+      <span class="tag">智能屏显示</span>
+      <span class="tag">部署：容器/源码</span>
+      <span class="tag up">商业化：中</span>
+      <span class="tag">MIT</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>面向墙面平板和智能屏的 Home Assistant 仪表盘，按房间与设备组织控制界面，不要求用户逐个房间手写 YAML。</p>
+  <p class="e-line"><b>亮点</b>自动读取 Home Assistant 的房间、楼层与设备信息，按浏览器生成独立屏幕身份并支持跨屏同步；v3.6.0（2026-12-25）新增设备多选批量加入房间与房间内数值实体展示，v3.5.0 引入实验性循环视频屏保与侧栏隐藏；提供 Docker 部署、Home Assistant Marketplace 安装与在线演示。</p>
+  <p class="e-line"><b>商业化</b>切中家庭中控平板的落地门槛：卖平板的人最缺现成可用的房间级界面；MIT 许可允许厂商做品牌化预装、主题定制与交付服务，不必回吐界面改动。</p>
+  <div class="risk"><b>风险与坑</b>项目创建于 2026-12-13，仍处早期快速迭代阶段，接口与页面结构可能继续变化；功能深度绑定 Home Assistant 的实体模型与权限体系，离开该生态的复用价值有限；47 颗星说明社区规模尚小，长期维护需要观察。</div>
+  <p class="e-line"><b>版本</b>v3.6.0（2026-12-25）· 最近推送 2026-12-25 · 议题 4 枚未关</p>
+</div>
+
+<div class="entry">
+  <span class="entry-no">03</span>
+  <div class="e-head">
+    <h2 class="e-name">Asimov v1 <span>asimovinc/asimov-1</span></h2>
+    <div class="e-meta">
+      <span class="tag star">★ 1641</span>
+      <span class="tag">具身</span>
+      <span class="tag">部署：源码/硬件图纸</span>
+      <span class="tag up">商业化：中</span>
+      <span class="tag">CERN-OHL-S-2.0</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>开源人形机器人整机项目，公开机械装配、制造清单、仿真模型与控制侧规划，目标是把人形本体做成可复现的研究平台。</p>
+  <p class="e-line"><b>亮点</b>仓库已给出 7 个机械子装配的 STEP/STL、制造物料清单生成脚本、MuJoCo 仿真入口与线束/原理图资料；README 明确标出运动策略与边缘控制板仍在推进，当前更像可制造的本体底座而非成品机器人；最近推送 2026-12-22，议题 6 枚未关。</p>
+  <p class="e-line"><b>商业化</b>人形机器人赛道里，能直接复用的整机机械包本身就有价值，可服务研究团队、教学实验室与二次开发商；CERN-OHL-S-2.0 允许商业制造，但要求对外提供修改后的硬件源文件，适合做开放硬件生态而非闭源整机。</p>
+  <div class="risk"><b>风险与坑</b>运动策略与边缘计算板尚未完成，拿到图纸不等于拿到可行走整机；强互惠硬件许可意味着改版量产也要公开对应设计文件，闭源路线不合适；人形整机的加工、装配与安全调试成本高，个人与小团队复现门槛不低。</div>
+  <p class="e-line"><b>版本</b>无正式 release · 最近推送 2026-12-22 · 创建 2026-04-08</p>
+</div>
+
+<div class="entry">
+  <span class="entry-no">04</span>
+  <div class="e-head">
+    <h2 class="e-name">Traccar <span>traccar/traccar</span></h2>
+    <div class="e-meta">
+      <span class="tag star">★ 8427</span>
+      <span class="tag">服务端配套</span>
+      <span class="tag">部署：容器/源码</span>
+      <span class="tag up">商业化：强</span>
+      <span class="tag">Apache-2.0</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>开源 GPS 追踪平台，覆盖设备接入、实时位置、告警、围栏与报表，服务车队、资产与个人设备定位场景。</p>
+  <p class="e-line"><b>亮点</b>支持 200 多种 GPS 通信协议与 2000 多种设备型号，提供现代 Web 界面、REST API、移动端配套与主流关系型数据库；官方给出 Docker Compose 一键启动，默认 Web 端口 8082；仓库保持日更级活跃，最近推送 2026-12-26，最新 release 为 v6.18.1。</p>
+  <p class="e-line"><b>商业化</b>设备协议兼容层是车队与资产追踪项目最耗工的部分，Traccar 把这层做成可部署底座；Apache-2.0 允许商业托管、私有化交付与行业定制，收入可落在设备接入、运维和垂直场景方案上。</p>
+  <div class="risk"><b>风险与坑</b>413 枚未关议题反映协议碎片化与现场问题长期存在；定位数据涉及车辆与人员轨迹，部署方要自己处理权限、留存与合规；协议支持广不等于某个冷门设备开箱即用，接入前仍要按型号实测。</div>
+  <p class="e-line"><b>版本</b>v6.18.1（2026-12-03）· 最近推送 2026-12-26 · 议题 413 枚未关</p>
+</div>
+
+<div class="entry">
+  <span class="entry-no">05</span>
+  <div class="e-head">
+    <h2 class="e-name">VerneMQ <span>vernemq/vernemq</span></h2>
+    <div class="e-meta">
+      <span class="tag star">★ 3669</span>
+      <span class="tag">服务端配套</span>
+      <span class="tag">部署：容器/源码</span>
+      <span class="tag up">商业化：中</span>
+      <span class="tag">Apache-2.0</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>面向物联网消息的分布式 MQTT Broker，基于 Erlang/OTP 构建，主打集群扩展、插件扩展与企业现场部署。</p>
+  <p class="e-line"><b>亮点</b>支持 MQTT 3.1/3.1.1/5.0，强调水平与垂直扩展、低延迟与容错；仓库提供 Docker、Kubernetes/Helm、二进制包与从源码构建路径，最新 release 为 2.2.1；README 明确标注商业二进制分发受 EULA 约束，源码许可为 Apache-2.0。</p>
+  <p class="e-line"><b>商业化</b>MQTT Broker 是设备接入层的基础设施，企业客户愿意为稳定集群、迁移支持和运维兜底付费；Apache-2.0 源码加商业发行包的双轨模式，给托管服务与现场支持留出空间。</p>
+  <div class="risk"><b>风险与坑</b>源码与官方二进制包的授权条款不同，商业使用前要分别看 Apache-2.0 与 VerneMQ EULA；Erlang/OTP 运维栈对团队有学习成本，排障和调优不如常见 Go/Java 方案顺手；171 枚未关议题，集群与插件场景需要按业务压测。</div>
+  <p class="e-line"><b>版本</b>2.2.1 · 最近推送 2026-12-25 · 议题 171 枚未关</p>
+</div>
+
+<div class="verdict">
+  <b>本期结论</b>墙面屏项目的竞争点已经从“能接 Home Assistant”转到“默认页面是否好用、安装是否省事”；具身项目的价值越来越体现在可制造资料是否完整；定位与 MQTT 这类服务端底座则继续靠协议覆盖、部署路径和运维可控性决定落地成本。
+</div>
+
+<footer class="footer">
+  <div>LEION · DAILY TERMINAL · NO.90</div>
+  <div>整理：Leion · 2026-12-26 12:42 GMT+8</div>
+</footer>
+
+</div>
+
+</body>
+</html>

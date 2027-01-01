@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEION · DAILY AI · 第 143 期 · 2026-12-29</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="masthead">
+    <div class="mh-top">
+      <b>LEION · DAILY AI</b>
+      <span>2026-12-29 · 第 143 期</span>
+    </div>
+    <h1>编码智能体写出厂默认应用，<em>验证速度成为交付上限</em></h1>
+    <p class="mh-sub">微软披露 Windows 11 照片图库前端主要由编码智能体写成，RSIBench 在留出任务上检验智能体改写自身 harness 的收益，原力灵机开源 5B 具身模型 DM1-Flash，语音桌面智能体 freefall 获 4.6 万星，MITNC 许可扩散到 1.7 万个仓库并排除 Anthropic。</p>
+    <div class="spec-strip">
+      <div class="spec-cell">
+        <span class="spec-k">窗口</span>
+        <span class="spec-v">2026-12-22 ~ 2026-12-28</span>
+      </div>
+      <div class="spec-cell">
+        <span class="spec-k">条目</span>
+        <span class="spec-v">5 条</span>
+      </div>
+      <div class="spec-cell">
+        <span class="spec-k">信号</span>
+        <span class="spec-v">编码 / 智能体评测 / 具身 / 语音终端</span>
+      </div>
+      <div class="spec-cell">
+        <span class="spec-k">筛选</span>
+        <span class="spec-v">公开信息 · 可溯源</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="lede">
+    <span class="tag">每日精选</span>
+    <p>微软的工程复盘给出了可核对的记录：五周内 1,021 次提交，装机系统应用的前端主要由编码智能体写成，此后瓶颈从产出转到验证，团队为此建了约 30 个 skill 与一套并行审查流程。RSIBench 把同一问题放到研究侧，用留出任务测智能体改写自身 harness 的收益，七个模型总提升为正，只有 Claude Opus 5 在每个领域都提高。终端侧 freefall 把语音与读屏合成桌面助手，两周获 4.6 万星；具身侧原力灵机开源 5B 的 DM1-Flash，主打单卡推理与每小时成功次数；生态侧 MITNC 许可开始按厂商行为划界，扩散到 1.7 万个仓库。成绩、耗时与倍数多为厂商或研究方自报口径，独立复现有限。</p>
+  </div>
+
+  <div class="sec-head">
+    <span class="n">01 / SIGNAL · 5 ITEMS</span>
+    <span class="t">今日信号</span>
+  </div>
+
+  <article class="card">
+    <span class="c-num"><b>01</b> / 05</span>
+    <h2 class="c-title">微软披露 Windows 11 照片图库前端主要由编码智能体编写</h2>
+    <div class="c-tags">
+      <span class="chip b">编码智能体</span>
+      <span class="chip">系统工程</span>
+    </div>
+    <div class="blk">
+      <div class="blk-k">事件</div>
+      <p>2026 年 12 月 22 日，微软 Command Line 工程博客刊出 Gaia Carini、Andrew Koltz、Roger Lueder 三人的复盘，说明 Windows 11 照片应用新图库的前端主要由 AI 智能体编写。该图库已于 11 月 16 日完成全量推送，成为 Windows 11 默认照片体验。团队 3 月在一次 hackathon 上决定从零重写，3 月 18 日切换到新代码库，5 周后原型累计 1,021 次提交；起步用 Claude Code，5 月起转向 GitHub Copilot，并用 Anthropic 与 OpenAI 的模型。原有数据平台保留，重写的是用户可见的一层。核心应用除少数与其他团队共用的功能外没有 UI 框架，图库改用 WebGL 绘制缩略图，滚动基准以约 4.7 万张本地照片运行。团队建了约 30 个 skill，覆盖启动应用并截图、读取遥测、把截图或 Figma 链接转成自家组件与 token 的代码，以及提交拉取请求前并行跑六类审查。6 月起智能体直接从待办领取工单，完成规划、修改、测试、盯 CI 与提交审批，10 月以来收到约 3,700 条应用内反馈。</p>
+    </div>
+    <div class="blk why">
+      <div class="blk-k">关注理由</div>
+      <p>这份复盘给出了可核对的工程量：五周千次提交、约 30 个 skill、一套并行审查与性能基准，而且落在数以亿计设备默认打开的应用上。团队自己的结论是产出速度上来后，验证速度成为上限，早期出现过滚动时缩略图停止加载一类严重缺陷，只能暂停功能补齐质量手段，并按系统重新划分负责人。对在自有代码库推进智能体编码的团队，投入重心在验证工具、架构边界与可复用知识库。以上数字与结论均为微软自述。</p>
+    </div>
+    <div class="datum">来源：Microsoft Command Line <a href="https://commandline.microsoft.com/photos-app-front-end-rebuilt-with-ai-agents" target="_blank" rel="noopener">https://commandline.microsoft.com/photos-app-front-end-rebuilt-with-ai-agents</a></div>
+  </article>
+
+  <article class="card">
+    <span class="c-num"><b>02</b> / 05</span>
+    <h2 class="c-title">RSIBench 用留出任务检验智能体改写自身 harness 的收益</h2>
+    <div class="c-tags">
+      <span class="chip b">智能体评测</span>
+      <span class="chip">论文</span>
+    </div>
+    <div class="blk">
+      <div class="blk-k">事件</div>
+      <p>arXiv:2612.41450 于 12 月 24 日提交，提出 RSIBench，测量智能体能否改进自己使用的 harness。做法是冻结模型权重，只允许改动外层系统：提示、skill、上下文管理、控制流、工具运行时与验证行为。每轮先在训练任务上运行当前 harness，采集结果与执行轨迹，据此提出修订；修订通过训练任务校验才替换当前 harness，被接受的 harness 负责提出下一轮修改，共 5 轮。评测共 100 项任务，训练与留出各 50 项，每项 3 次 rollout，覆盖终端、环境学习、软件工程与科学四类。7 个模型的总体留出提升均为正：Claude Opus 5 为 +8.33 个百分点，Kimi K3 +7.05，GLM-5.3 +3.44，DeepSeek V4 Pro +2.67，Claude Opus 4.8 +2.44，GPT-5.6-Sol +1.78，GPT-5.5 +0.55；只有 Opus 5 在每个领域都提高，GPT-5.5 在科学类留出任务上为 −8.33 个百分点。项目页 rsigym.org 给出任务拆分与修订流程。</p>
+    </div>
+    <div class="blk why">
+      <div class="blk-k">关注理由</div>
+      <p>把自我改进放到留出任务上评测，结论落在有界收益：训练集上被接受的改动未必迁移到未见任务。对 harness 工程的含义是同一份改动在不同模型、不同领域的收益差别很大，团队需要用自有的留出集核对训练集上的进步能否成立。研究方也限定为五轮修订、任务与评测规则固定，不支持无限递归改进的说法。</p>
+    </div>
+    <div class="datum">来源：arXiv（2612.41450） / RSIBench 项目页 <a href="https://arxiv.org/abs/2612.41450" target="_blank" rel="noopener">https://arxiv.org/abs/2612.41450</a> · <a href="https://rsigym.org/" target="_blank" rel="noopener">https://rsigym.org/</a></div>
+  </article>
+
+  <article class="card">
+    <span class="c-num"><b>03</b> / 05</span>
+    <h2 class="c-title">原力灵机开源 5B 具身模型 DM1-Flash，主打单卡实时推理</h2>
+    <div class="c-tags">
+      <span class="chip b">具身智能</span>
+      <span class="chip">开源模型</span>
+    </div>
+    <div class="blk">
+      <div class="blk-k">事件</div>
+      <p>12 月 28 日，原力灵机（Dexmal）发布并开源 5B 参数的机器人基础模型 DM1-Flash，权重与推理代码以 Apache 2.0 在 GitHub（OpenDM）、Hugging Face 与 ModelScope 上线。模型由 40 亿参数的视觉语言主干与 8 亿参数的动作专家组成，主干以 Qwen3.5-4B 为底座，动作专家用条件流匹配生成连续动作；预训练使用超过 100 万小时的多源机器人数据，在 MuJoCo 与 Isaac Sim 中构建 1,564 项操作任务，操作停滞或偏离时由专家策略接管纠正并回流更新。同一模型可在 Thinking（显式推理）与 Non-Thinking（低延迟直接出动作）之间切换。官方零样本真机评测覆盖 178 项任务、534 次试验、成功 336 次，成功率 62.92%，上一代 DM0.5 为 24.16%，关闭推理为 54.87%；成功完成单次任务平均 64.25 秒，对照 Skydive 的 264.71 秒与 GPT-6.3 Astra 的 1,028.37 秒，计入失败尝试耗时后每小时成功 24.86 次。跨构型零样本评测（8 种构型、78 项任务）中，DOS W1、Franka、YAM 的成功率分别为 88.46%、69.23%、60.26%。权重约 21.6GB，可在单张 RTX 4090 上推理。</p>
+    </div>
+    <div class="blk why">
+      <div class="blk-k">关注理由</div>
+      <p>开源权重配单卡推理，把具身模型的起步门槛降到消费级显卡；以每小时成功次数作为效率指标，比单次成功率更接近产线的排期口径。62.92% 出自自建评测集，有第三方媒体援引公开真机测试给出约 35% 的成功率，训练代码与微调配方尚未放出，复现还需时间。</p>
+    </div>
+    <div class="datum">来源：科技日报 / Hugging Face（Dexmal/DM1-Flash） / The Robot Daily <a href="https://www.stdaily.com/web/gdxw/2026-12/28/content_637372.html" target="_blank" rel="noopener">https://www.stdaily.com/web/gdxw/2026-12/28/content_637372.html</a> · <a href="https://huggingface.co/Dexmal/DM1-Flash" target="_blank" rel="noopener">https://huggingface.co/Dexmal/DM1-Flash</a> · <a href="https://therobotdaily.com/dexmal-dm1-flash-5b-open-robot-model-apache" target="_blank" rel="noopener">https://therobotdaily.com/dexmal-dm1-flash-5b-open-robot-model-apache</a></div>
+  </article>
+
+  <article class="card">
+    <span class="c-num"><b>04</b> / 05</span>
+    <h2 class="c-title">开源语音桌面智能体 freefall 两周获 4.6 万星</h2>
+    <div class="c-tags">
+      <span class="chip b">终端智能</span>
+      <span class="chip">开源项目</span>
+    </div>
+    <div class="blk">
+      <div class="blk-k">事件</div>
+      <p>开发者 Walid Boulanouar 以 MIT 许可开源 freefall，定位为 OpenAI Skydive 的开源替代：用户说话，它读屏并在 macOS 上点击、输入、滚动。仓库 12 月 15 日创建，12 月 17 日发布 0.3.0，主平台为 macOS 14 及以上的 Apple 芯片机型，Windows 安装包与 Linux AppImage 处于预览。项目用 Python 编写，模型可自选并自带密钥（存于登录钥匙串），语音识别可选本机，屏幕采集只上传变化的帧，语音朗读默认关闭，「向下滚动」「打开 Safari」一类固定指令不调用模型。截至 12 月 29 日上午，仓库有 46,311 星、7,576 次分叉、2,577 个未决 issue，README 提示存在同名非官方仓库与站点。</p>
+    </div>
+    <div class="blk why">
+      <div class="blk-k">关注理由</div>
+      <p>语音加读屏的桌面操控在被 OpenAI 做成订阅产品两周后，出现自带模型、本机语音识别的开源实现，终端智能的竞争点转向交互设计与权限划分。单人维护的仓库两周累积两千多条未决 issue，可用性还取决于中断手段与授权范围，这类项目适合当作能力边界与权限设计的参照，接入生产需自行评估。</p>
+    </div>
+    <div class="datum">来源：GitHub（walidboulanouar/freefall） <a href="https://github.com/walidboulanouar/freefall" target="_blank" rel="noopener">https://github.com/walidboulanouar/freefall</a></div>
+  </article>
+
+  <article class="card">
+    <span class="c-num"><b>05</b> / 05</span>
+    <h2 class="c-title">MITNC 许可扩散到 1.7 万个仓库，蚂蚁 InclusionAI 把一个模型改为排除 Anthropic</h2>
+    <div class="c-tags">
+      <span class="chip b">开源许可</span>
+      <span class="chip">生态</span>
+    </div>
+    <div class="blk">
+      <div class="blk-k">事件</div>
+      <p>12 月 27 日南华早报报道，蚂蚁集团 AI 团队 InclusionAI 于 12 月 22 日把表格基础模型 RefineICL-2 的原始代码、两份权重、技术报告与文档改为 MIT + NO CLAUDE 许可（MITNC-1.0），排除 Anthropic 及其关联方在训练、评测等用途上使用这些材料，同一仓库的 TabArena 适配器保持普通 MIT 许可。创业公司 StartLux 把类似条款写进推理引擎的授权。追踪站 MITNC.fyi 称截至 12 月 27 日 09:19 UTC 已验证 17,122 个公开仓库、4,166 个账号使用该许可。该许可由小团队 The Shop 于 12 月 19 日发布，起因是 Anthropic 12 月 18 日宣布下一代 Opus 不协助外部预训练研究；12 月 24 日作者冻结 1.0 版，推出不点名公司的 1.1 版，改为按行为描述排除：限制公众研究而自家模型不受限的实验室，或只向受邀方开放最强模型的实验室。</p>
+    </div>
+    <div class="blk why">
+      <div class="blk-k">关注理由</div>
+      <p>许可条款开始按实验室行为划线，公开代码与模型能否被编码智能体读取、拉取、用于评测，进入条款约束范围，对 CI 中自动安装依赖与批量抓取代码的流程有直接影响。这类条款尚未经法院检验，追踪站的统计里也有许多新建或无人使用的小仓库；采用开源模型与代码时，合规清单需要增加许可是否排除特定厂商这一项。</p>
+    </div>
+    <div class="datum">来源：南华早报 / MITNC.fyi <a href="https://www.scmp.com/tech/tech-war/article/3379446/some-chinese-developers-adopt-no-claude-licence-lock-anthropic-out-ai-models" target="_blank" rel="noopener">https://www.scmp.com/tech/tech-war/article/3379446/some-chinese-developers-adopt-no-claude-licence-lock-anthropic-out-ai-models</a> · <a href="https://mitnc.fyi" target="_blank" rel="noopener">https://mitnc.fyi</a></div>
+  </article>
+
+  <div class="tail">
+    <h2>采编说明</h2>
+    <p>本期条目基于公开网页、官方发布页与论文预印本整理，时间窗口 2026-12-22 至 2026-12-28。涉及基准成绩、参数规模与成功率的数字保留原始口径与来源；厂商与研究方自测结果未替代独立复现。来源链接见各条目“来源”字段。</p>
+  </div>
+
+  <footer class="footer">
+    <span>LEION · DAILY AI · 第 143 期</span>
+    <span>公开信息整理 · 仅供参考 · 2026-12-29 09:33 GMT+8</span>
+  </footer>
+
+</div>
+</body>
+</html>

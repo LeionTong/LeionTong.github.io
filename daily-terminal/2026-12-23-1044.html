@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEION · DAILY TERMINAL NO.87 · 2026-12-23</title>
+<style>
+/* ============================================================
+   E-Ink Base — 墨水瓶友好基线样式（Daily AI / Daily Github 共用）
+   设计约束：纯白底 · 无渐变 · 无阴影 · 无动画 · 无半透明叠层
+             · 无外部字体 · 层级靠边框/字重/留白表达
+   class 为两套页面（AI 卡片式 / Github 条目式）的并集，可直接使用
+   ============================================================ */
+
+:root{
+  --paper:#ffffff;
+  --paper-2:#f4f4f4;
+  --ink:#000000;
+  --ink-soft:#2b2b2b;
+  --ink-faint:#4d4d4d;
+  --accent:#000000;
+  --accent-2:#555555;
+  --accent-3:#7a7a7a;
+  --rule:#b8b8b8;
+  --rule-hard:#000000;
+  --rule-soft:#dcdcdc;
+  --fill:#f7f7f7;
+  --fill-2:#ececec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+  line-height:1.85;
+  font-size:17px;
+  padding:0 20px 90px;
+}
+.sheet{max-width:900px;margin:0 auto}
+
+/* ---------- 报头 ---------- */
+.masthead{
+  margin:0 -20px 34px;padding:40px 30px 26px;
+  background:var(--paper-2);
+  border-bottom:3px solid var(--rule-hard);
+}
+.mh-top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:22px;
+}
+.mh-top b{color:var(--ink);font-weight:700}
+.masthead h1{font-size:clamp(27px,4.8vw,40px);font-weight:700;line-height:1.24;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.masthead h1 em{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:3px solid var(--ink);padding-bottom:2px}
+.mh-sub{font-size:16px;color:var(--ink-soft);margin:0;line-height:1.85}
+
+/* ---------- 规格条 ---------- */
+.spec-strip{display:flex;flex-wrap:wrap;margin-top:24px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.spec-cell{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule-soft)}
+.spec-cell:last-child{border-right:none}
+.spec-k{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);
+  display:block;margin-bottom:4px;font-weight:700}
+.spec-v{font-size:14.5px;color:var(--ink);font-weight:700}
+
+/* ---------- 导语 ---------- */
+.lede{margin:0 0 32px;padding:20px 24px;background:var(--fill);
+  border-left:5px solid var(--rule-hard);font-size:16px;color:var(--ink-soft);line-height:1.9}
+.lede b{color:var(--ink)}
+.lede-title{font-size:23px;font-weight:700;color:var(--ink);margin:0 0 14px;line-height:1.4}
+.lede p{margin:0 0 10px;font-size:16px;line-height:1.9}
+.lede p:last-child{margin-bottom:0}
+.lede .tag{display:inline-block;font-size:13px;letter-spacing:.1em;font-weight:700;
+  border:2px solid var(--ink);color:var(--ink);background:var(--paper);
+  padding:3px 10px;margin-bottom:14px}
+
+/* ---------- 区块标题 ---------- */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  border-bottom:2px solid var(--rule-hard);padding-bottom:10px}
+.sec-head .n{font-size:13px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+.sec-head .t{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 卡片（Daily AI） ---------- */
+.card{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid var(--rule-soft)}
+.card:last-of-type{border-bottom:none}
+.c-num{font-size:13px;letter-spacing:.14em;color:var(--ink-faint);
+  display:block;margin-bottom:8px;font-weight:700}
+.c-num b{color:var(--ink)}
+.c-title{font-size:23px;font-weight:700;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+.c-tags{margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;letter-spacing:.04em;padding:3px 9px;margin:0 6px 6px 0;
+  border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.chip.b{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.o{border-style:dashed;border-color:var(--accent-2);color:var(--accent-2)}
+.chip.t{border-style:dotted;border-color:var(--accent-3);color:var(--accent-3)}
+
+.blk{margin:0 0 16px}
+.blk-k{font-size:13px;letter-spacing:.12em;color:var(--ink);font-weight:700;
+  display:block;margin-bottom:6px}
+.blk p{margin:0 0 10px;font-size:16.5px;color:var(--ink);line-height:1.85}
+.blk p:last-child{margin-bottom:0}
+.blk ul{margin:8px 0 0;padding-left:1.3em}
+.blk li{margin-bottom:8px;font-size:16.5px;color:var(--ink);line-height:1.85}
+strong{color:var(--ink);font-weight:700}
+em.hl{font-style:normal;color:var(--ink);font-weight:700;
+  border-bottom:2px solid var(--ink)}
+
+.figure{margin:0 0 40px;padding:22px 20px 14px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.fig-cap{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);font-weight:700;
+  border-bottom:1px solid var(--rule-soft);padding-bottom:9px;margin-bottom:14px}
+.fig-cap b{color:var(--ink)}
+.fig-note{font-size:14px;color:var(--ink-faint);margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--rule-soft);line-height:1.8}
+
+.why{border-left:4px solid var(--ink);padding:10px 0 10px 16px;background:var(--fill)}
+.why .blk-k{color:var(--ink)}
+.datum{margin-top:14px;padding:12px 14px;border:1px dashed var(--rule);
+  background:var(--paper);font-size:15px;line-height:1.9;color:var(--ink-soft)}
+.datum b{color:var(--ink)}
+
+.cross{margin:44px 0 0;padding:24px 26px;border:2px solid var(--rule-hard);background:var(--paper)}
+.cross h3{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.cross ol{margin:0 0 16px;padding-left:1.4em}
+.cross li{margin-bottom:10px;font-size:16.5px;line-height:1.85}
+.verdict{margin-top:18px;padding:16px 18px;border-left:5px solid var(--rule-hard);
+  background:var(--fill-2);font-size:16.5px;font-weight:700}
+
+/* ---------- 条目（Daily Github） ---------- */
+.entry{margin:0 0 38px;padding:24px 24px 20px;
+  border:1px solid var(--rule-hard);background:var(--paper)}
+.entry-no{float:right;font-size:34px;line-height:1;color:#939393;font-weight:700;margin:-4px 0 0 14px}
+.e-head{border-bottom:2px solid var(--rule-hard);padding-bottom:12px;margin-bottom:16px}
+.e-name{font-size:25px;font-weight:700;margin:0 0 6px;color:var(--ink);line-height:1.35}
+.e-name span{font-size:14.5px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em}
+.e-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.tag{font-size:13px;letter-spacing:.03em;padding:3px 9px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.tag.star{color:var(--ink);border-color:var(--ink);font-weight:700}
+.tag.up{color:var(--accent-2);border-style:dashed;border-color:var(--accent-2)}
+.tag.warn{color:var(--ink);border:2px solid var(--ink);font-weight:700}
+.e-line{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.e-line b{display:inline-block;min-width:66px;color:var(--ink);font-weight:700;font-size:14.5px}
+.e-line em{font-style:normal;color:var(--ink);font-weight:700}
+.e-line a{color:var(--ink);text-decoration:underline}
+
+pre{margin:8px 0 14px;padding:13px 15px;background:var(--fill-2);
+  border:1px solid var(--rule);border-left:4px solid var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0}
+p code{background:var(--fill-2);padding:1px 5px;border:1px solid var(--rule-soft);font-size:14.5px}
+.risk{margin-top:16px;padding:13px 15px;border:1px dashed var(--rule);
+  font-size:15.5px;color:var(--ink-soft);background:var(--paper)}
+.risk b,.e-line.risk b{font-size:13px;letter-spacing:.12em;color:var(--ink);
+  display:block;margin-bottom:6px;font-weight:700}
+.e-line.risk{color:var(--ink-soft)}
+
+/* ---------- 评分条 ---------- */
+.scores{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--rule)}
+.sc{flex:1 1 112px}
+.sc-k{font-size:13px;letter-spacing:.1em;color:var(--ink-faint);
+  display:block;margin-bottom:5px;font-weight:700}
+.bar{height:7px;background:var(--fill-2);border:1px solid var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.sc-v{font-size:13.5px;color:var(--ink);margin-top:4px;display:block;font-weight:700}
+.wsum{margin-top:16px;padding:10px 15px;border:2px solid var(--rule-hard);background:var(--paper);
+  font-size:15px;color:var(--ink);display:inline-block;font-weight:700}
+.wsum b{color:var(--ink);font-size:17px}
+
+/* ---------- 结尾 / 页脚 ---------- */
+.tail{border:2px solid var(--rule-hard);background:var(--paper);padding:22px 24px;margin:34px 0 0}
+.tail h2{font-size:23px;font-weight:700;margin:0 0 12px;color:var(--ink);
+  border-bottom:1px solid var(--rule-soft);padding-bottom:8px}
+.tail h2 em{font-style:normal;color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink)}
+.tail p{margin:0 0 10px;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail ol{margin:0;padding-left:1.4em;font-size:16.5px;color:var(--ink-soft);line-height:1.85}
+.tail li{margin-bottom:9px}
+.tail b{color:var(--ink)}
+.colophon,footer{margin-top:38px;padding-top:16px;border-top:3px solid var(--rule-hard);
+  font-size:13px;letter-spacing:.08em;color:var(--ink-faint);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.8}
+
+/* ---------- 通用元素 ---------- */
+h1,h2,h3{color:var(--ink)}
+a{color:var(--ink);text-decoration:underline}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:8px}
+hr{border:none;border-top:1px solid var(--rule);margin:32px 0}
+
+/* ---------- 小屏 ---------- */
+@media (max-width:640px){
+  body{font-size:16.5px;padding:0 14px 70px}
+  .masthead{margin:0 -14px 26px;padding:30px 18px 20px}
+  .entry{padding:20px 16px 18px}
+  .entry-no{font-size:28px}
+  .e-name{font-size:22px}
+  .c-title{font-size:21px}
+  .spec-cell{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--rule-soft)}
+  .spec-cell:last-child{border-bottom:none}
+  pre{white-space:pre-wrap}
+}
+
+/* ---------- 打印 / 墨水瓶导出 ---------- */
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .masthead{margin:0 0 18px;padding:24px 0 16px;background:#fff}
+  .entry,.tail,.card,.cross,.figure{break-inside:avoid;page-break-inside:avoid}
+  .entry-no{color:#d0d0d0}
+  pre{white-space:pre-wrap;border-left:3px solid #000}
+  a{text-decoration:underline}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header class="masthead">
+  <div class="mh-top">
+    <b>LEION · DAILY TERMINAL</b>
+    <span>NO.87 · 2026-12-23 · 10:44 GMT+8</span>
+  </div>
+  <h1>存量音箱与智能屏换成自研固件，桌面侧补上陪伴机身与机械臂运行时</h1>
+  <p class="mh-sub">本期五项：Echo Show 四款智能屏与十款 Echo 音箱的 Alpine 固件、Waveshare 开发板上的纯 ESPHome 语音卫星、二十四美元的桌面小机器人，以及把 SO-101 桌面臂变成自然语言执行器的运行时。</p>
+  <div class="spec-strip">
+    <div class="spec-cell"><span class="spec-k">入选</span><span class="spec-v">5 项</span></div>
+    <div class="spec-cell"><span class="spec-k">扇区</span><span class="spec-v">语音终端 · 桌面机器人</span></div>
+    <div class="spec-cell"><span class="spec-k">许可</span><span class="spec-v">MIT 4 · Apache-2.0 1</span></div>
+    <div class="spec-cell"><span class="spec-k">采集</span><span class="spec-v">GitHub 全站实测</span></div>
+  </div>
+</header>
+
+<div class="lede">
+  <span class="tag">本期主线</span>
+  <p>语音这一头换了做法。前几周还在拿开发板加麦克风阵列自己攒，这一期冒出来的项目直接对着存量整机动手：Echo Show 5 与 8 的四款智能屏、十款 Echo 音箱，Fire OS 与 Alexa 整套被换掉，机内跑一个 Alpine Linux 和单个守护进程，对外按 Home Assistant 的原生加密接口说话，只在检查签名更新与对时的时候联网。同一套守护进程源码按机型分别编译，代号表列得比厂商的型号表还细，哪款在日用、哪款只在一台上跑过都标了出来。真正压成本的地方在这里：二手市场上这批设备几十块一台，屏幕、麦克风阵列、功放与外壳都是现成的。</p>
+  <p>桌面这一头分成两类。一类是陪伴机身，二十四美元的主控加一块 OLED、一个双轴云台和摄像头，唤醒词、语音识别、语言模型与合成全部放在本机服务里，机身固件只管画表情和转头，空闲时不产生调用费用。另一类是把桌面臂变成执行器，十三个语义工具盖住观察、定位、量尺寸、抓取、放置与验收，正逆运动学与双相机三维定点收在能力层，仿真与真机共用一套观测与动作契约，换任务只换语言。</p>
+</div>
+
+<div class="entry">
+  <span class="entry-no">01</span>
+  <div class="e-head">
+    <h2 class="e-name">TECHO5 <span>HuskerMinion/techo5</span></h2>
+    <div class="e-meta">
+      <span class="tag star">★ 1906</span>
+      <span class="tag">语音终端</span>
+      <span class="tag">部署：固件</span>
+      <span class="tag up">商业化：中</span>
+      <span class="tag">MIT</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>把 Echo Show 5 一代二代、Echo Show 8 一代二代这四款智能屏的 Fire OS 与 Alexa 整体换掉，机内跑 Alpine Linux 加单个守护进程 <code>echod</code>，接 Home Assistant 当带触屏的本地语音卫星。</p>
+  <p class="e-line"><b>亮点</b>两个唤醒词可以各接一个助手，自带十一个唤醒词含 Alexa、Okay Nabu 与 Hey Jarvis，也能自己训；屏幕上有十三套主题、十六种表盘与十五种语言，仪表盘、摄像头、日历、闹钟与雨图都在；音乐走 Music Assistant、AirPlay 2、Spotify Connect、DLNA、蓝牙与网络电台；闹钟不依赖 Home Assistant，断网也自己响；固件用 ed25519 签名包写进备用槽，起不来自动回退；同源还有给 Meta Portal 与 Android 平板的 Panel 应用，不必解锁设备。v1.6.86 于 2026-12-22 发布，最近推送 2026-12-23。</p>
+  <p class="e-line"><b>商业化</b>二手 Echo Show 存量很大，固件这一层能直接做整机翻新与场景定制预装，酒店客房、养老房间这类要本地语音又不要公有云的场合正好对口；MIT 允许闭源改造后再分发，保留版权声明即可。</p>
+  <div class="risk"><b>风险与坑</b>作者自己写明这是业余项目不是产品，51 枚未关议题；刷机要在设备上换成自研引导，机型与批次差异大，砖机风险自担；语音链路的效果取决于自建 Home Assistant 管线，STT 与 TTS 的算力得自己出；同类固件在 Echo Dot 上已经有三四个分支，选型时先看谁的机型表覆盖自己手上的设备。</div>
+  <p class="e-line"><b>版本</b>v1.6.86（2026-12-22）· 最近推送 2026-12-23 · 创建 2026-09-14</p>
+</div>
+
+<div class="entry">
+  <span class="entry-no">02</span>
+  <div class="e-head">
+    <h2 class="e-name">TECHO5 Dot <span>HuskerMinion/techo5-dot</span></h2>
+    <div class="e-meta">
+      <span class="tag star">★ 546</span>
+      <span class="tag">语音终端</span>
+      <span class="tag">部署：固件</span>
+      <span class="tag up">商业化：中</span>
+      <span class="tag">MIT</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>同一套守护进程按机型分建，覆盖十款 Echo 音箱：Dot 二三四五代、Echo 二四代、Echo Input 与 Echo Pop，每款一个代号，装完就是本地语音卫星。</p>
+  <p class="e-line"><b>亮点</b>唤醒词在设备上跑，音频只走 Home Assistant 的原生加密接口，联网只用于检查 ed25519 签名更新与对时；守护进程源自 EchoLocal（Yuri Gelfand，MIT），它的唤醒词引擎、音频客户端与服务框架大部分还留在里面，出处写在 NOTICE 里；机型表逐条标了状态与安装文档，Dot 二代、Dot 五代与四代带钟版写在日用中，三代 2019 改款只有手工安装且暂时没有蓝牙音频。dot-v1.0.113 于 2026-12-22 发布，最近推送 2026-12-23。</p>
+  <p class="e-line"><b>商业化</b>覆盖的正是二手市场里最便宜的一批设备，几十块一台，批量翻新做多房间语音的成本压得很低；教育与适老场景要的是数量与本地化，这类音箱比新造整机划算。</p>
+  <div class="risk"><b>风险与坑</b>机型状态参差，能不能用取决于具体代次，采购前得对着代号表逐个核；音箱没有屏幕，交互只剩语音与指示灯，能力上限低于智能屏那一路；27 枚未关议题，问题集中在刷机与音频路由；上游 EchoLocal 与另外几个分支走的是同一条路，长期会分叉。</div>
+  <p class="e-line"><b>版本</b>dot-v1.0.113（2026-12-22）· 最近推送 2026-12-23 · 创建 2026-09-16</p>
+</div>
+
+<div class="entry">
+  <span class="entry-no">03</span>
+  <div class="e-head">
+    <h2 class="e-name">ESP32-S3-AUDIO 语音卫星 <span>MichalZaniewicz/esphome-waveshare-esp32-s3-audio-va</span></h2>
+    <div class="e-meta">
+      <span class="tag star">★ 131</span>
+      <span class="tag">语音终端</span>
+      <span class="tag">部署：固件</span>
+      <span class="tag up">商业化：中</span>
+      <span class="tag">MIT</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>Waveshare ESP32-S3-AUDIO-Board 上的纯 ESPHome 语音卫星，双麦阵列、ES8311 编解码、三个按键与七灯 RGB 环，不写一行自研 C 固件。</p>
+  <p class="e-line"><b>亮点</b>扬声器回环当回声参考，放音乐、播报或闹钟响的时候唤醒词照样生效，说到一半还能被打断；混音器把媒体与播报两条管线合起来，门铃播报压低音乐而不是互相抢；LED 环由一个状态机驱动，开机、断网、监听、思考、回复、计时、响铃各是一种灯效，14 种动画与强调色都能在 Home Assistant 里选；回复可以投到家里其它播放器甚至 Echo；接了 Voice Support 之后误唤醒在进入 Assist 之前就被丢掉。v1.5.0 于 2026-12-22 发布，同日仍在推送。</p>
+  <p class="e-line"><b>商业化</b>一块开发板加一份配置就是可交付的语音入口，做小批量定制与方案演示都够用；配置可读可改，交付后客户能自己维护，这一点对集成商是加分项；MIT 无附加条件。</p>
+  <div class="risk"><b>风险与坑</b>绑定单一开发板与单一模组，换板要把引脚与音频链重写一遍；端侧不做识别，唤醒之后的 STT、语言模型与合成都压在 Home Assistant 那边，家里没有算力就转不动；作者单人维护，4 枚未关议题看着轻，实际支持面窄。</div>
+  <p class="e-line"><b>版本</b>v1.5.0（2026-12-22）· 最近推送 2026-12-22 · 创建 2026-07-17</p>
+</div>
+
+<div class="entry">
+  <span class="entry-no">04</span>
+  <div class="e-head">
+    <h2 class="e-name">desk-robot <span>cgro00/desk-robot</span></h2>
+    <div class="e-meta">
+      <span class="tag star">★ 295</span>
+      <span class="tag">桌面机器人</span>
+      <span class="tag">部署：固件</span>
+      <span class="tag up">商业化：中</span>
+      <span class="tag">MIT</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>二十四美元的 XIAO ESP32S3 Sense 做主控，OLED 表情、双轴云台、摄像头与麦克风装成一个会转头看人的桌面小机器人，判断与语音都放在本机的 Python 服务里。</p>
+  <p class="e-line"><b>亮点</b>唤醒词、语音识别、语言模型与语音合成在本机串成一条链，机身固件只管画表情、转云台、推音视频，机器人空闲时不产生调用费用；十二种表情、眨眼与不理人时打盹，人脸跟随与按指令转头都在服务端算；能像人一样判断用户什么时候说完，而不是等固定静音；还有专注监督、看家提醒与在脸上画画这类小玩法。v2.2 于 2026-11-24 发布，同日推送。</p>
+  <p class="e-line"><b>商业化</b>三维打印件、接线图与 Python 服务全在仓库里，一套完整的陪伴类桌面样板，教育套件与展厅演示都能直接拿；机身成本压到二十几美元，毛利空间在软件与内容，不在硬件；MIT 允许做套件销售。</p>
+  <div class="risk"><b>风险与坑</b>语音与视觉依赖本机算力或外部模型，断网基本退化成摆件；V1 已冻结成快照，两版结构不兼容，照旧教程买料会装不上；10 枚未关议题，作者单人；摄像头与麦克风常开，产品化前要把隐私边界与开关做成硬开关。</div>
+  <p class="e-line"><b>版本</b>v2.2（2026-11-24）· 最近推送 2026-11-24 · 创建 2026-09-18</p>
+</div>
+
+<div class="entry">
+  <span class="entry-no">05</span>
+  <div class="e-head">
+    <h2 class="e-name">Desk Harness <span>NikeSong/desk-harness</span></h2>
+    <div class="e-meta">
+      <span class="tag star">★ 117</span>
+      <span class="tag">桌面机器人</span>
+      <span class="tag">部署：源码</span>
+      <span class="tag up">商业化：中</span>
+      <span class="tag">Apache-2.0</span>
+    </div>
+  </div>
+  <p class="e-line"><b>定位</b>把 SO-101 桌面机械臂变成自然语言驱动的执行系统，模型只负责决策与调用工具，找物体、算坐标、做逆运动学、处理失败与写日志由运行时承担。</p>
+  <p class="e-line"><b>亮点</b>工具层十三个动作，观察桌面、定位、量尺寸、换观察方向、抓取、放置、推动、开合爪、记录计划、看图验收都算语义工具，模型不直接输出关节角；能力层拆出正逆运动学、夹爪末端位姿、主相机与腕部相机位姿、单相机桌面定点与双相机三维定点、开放词汇检测、尺寸测量、运动诊断与接触线索；仿真与真机共用同一套观测与动作契约，换任务只换语言，换模型或换臂只换配置；业务控制台把智能体过程与两路相机画面并排显示，录像覆盖整轮。创建 2026-12-13，最近推送 2026-12-20。</p>
+  <p class="e-line"><b>商业化</b>桌面臂进实验室与产线的瓶颈在集成而不在算法，这类运行时可以按工位交付；对接入自有模型或自有视觉服务的团队来说，比从零写工具层省得多；Apache-2.0 允许闭源集成。</p>
+  <div class="risk"><b>风险与坑</b>只有九天历史、1 个 fork、无 release，可靠性完全未经验证；LICENSE 正文是 Apache 2.0，GitHub 元数据没识别出来，走商务流程前按正文核一遍；工作空间限于 SO-101 可达的桌面范围，双臂与大件都不在范围内；决策依赖外部视觉模型与大模型，调用成本与延迟随规模走。</div>
+  <p class="e-line"><b>版本</b>无 release · 最近推送 2026-12-20 · 创建 2026-12-13</p>
+</div>
+
+<div class="tail">
+  <h2>本期取舍</h2>
+  <p>语音两条是同一件事的两种做法。<b>TECHO5</b> 把存量整机做成家族，智能屏四款、音箱十款，共用一个守护进程按机型分建，屏、麦、功放与外壳都是现成的，代价是刷机风险与机型差异；<b>Waveshare 语音卫星</b>反过来从一块开发板从零搭，纯 ESPHome 配置，改起来清楚，覆盖面只有这一块板。要改造存量设备，前者省料钱；要交付新硬件，后者省调试。</p>
+  <p>桌面两项分工不同。<b>desk-robot</b> 是陪伴向，二十几美元做出表情、云台与对话，结构件与服务全开源，适合做样机与教学套件，短板是靠本机算力撑着；<b>Desk Harness</b> 是干活向，把桌面臂的能力层按观测、几何、运动、接触拆细，仿真与真机共用契约，适合做集成底座，短板是太新。前者卖套件与内容，后者卖工位调通。</p>
+</div>
+
+<footer>
+  <span>整理：Leion</span>
+  <span>2026-12-23 10:44 GMT+8</span>
+</footer>
+
+</div>
+</body>
+</html>
